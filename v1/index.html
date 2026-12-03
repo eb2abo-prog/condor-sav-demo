@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khadamaty Mobile</title>
+<meta name="description" content="بوابة خدمات موبايل كوندور: تتبع المخزون، متابعة حالة ما بعد البيع، خدمات ما قبل البيع والضمان.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0b5cd5; --brand-2:#0a47a6; --brand-soft:#e8f0fd;
+  --ok:#15803d; --ok-soft:#dcfce7; --warn:#b45309; --warn-soft:#fef3c7; --bad:#b91c1c; --bad-soft:#fee2e2;
+  --bg:#f4f6fa; --card:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --brand:#4d8ef7; --brand-2:#77a9ff; --brand-soft:#16233b;
+    --ok:#4ade80; --ok-soft:#12301f; --warn:#fbbf24; --warn-soft:#3a2b0d; --bad:#f87171; --bad-soft:#3b1515;
+    --bg:#0b1020; --card:#131a2b; --text:#e5e9f2; --muted:#94a3b8; --line:#243049;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:88px}
+header.top{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;padding:18px 16px 56px;border-radius:0 0 28px 28px}
+.brandrow{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo .mark{width:38px;height:38px;border-radius:12px;background:#fff;color:var(--brand-2);display:grid;place-items:center;font-weight:800;font-size:20px}
+.lang{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px}
+.hello{margin-top:18px}
+.hello h1{font-size:22px;font-weight:800}
+.hello p{opacity:.85;font-size:14px}
+.point{display:inline-flex;gap:6px;align-items:center;margin-top:10px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:13px}
+main{padding:0 16px;margin-top:-40px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:16px;margin-bottom:14px}
+.search{display:flex;gap:8px}
+input,select{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;background:var(--brand);color:#fff;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--brand-soft);color:var(--brand)}
+.btn.block{width:100%}
+.label{font-size:13px;color:var(--muted);margin-bottom:6px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);cursor:pointer;text-align:right;font:inherit;color:inherit}
+.svc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);margin-bottom:10px}
+.svc b{display:block;font-size:15px}
+.svc small{color:var(--muted);font-size:12px}
+h2.sec{font-size:16px;margin:18px 2px 10px;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.row:last-child{border-bottom:0}
+.muted{color:var(--muted);font-size:13px}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-ok{background:var(--ok-soft);color:var(--ok)} .b-warn{background:var(--warn-soft);color:var(--warn)} .b-bad{background:var(--bad-soft);color:var(--bad)} .b-info{background:var(--brand-soft);color:var(--brand)}
+.timeline{list-style:none;position:relative;margin-top:8px}
+.timeline li{position:relative;padding:0 26px 18px 0}
+.timeline li::before{content:"";position:absolute;right:6px;top:8px;bottom:-8px;width:2px;background:var(--line)}
+.timeline li:last-child::before{display:none}
+.timeline li .dot{position:absolute;right:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--line);border:3px solid var(--card)}
+.timeline li.done .dot{background:var(--ok)}
+.timeline li.now .dot{background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.timeline li.done::before{background:var(--ok)}
+.timeline b{font-size:14px}
+.page{display:none;animation:fade .2s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#fff;font:inherit;font-size:14px;margin-bottom:6px;cursor:pointer}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav.tabs .in{display:flex;max-width:480px;width:100%}
+nav.tabs button{flex:1;background:none;border:0;font:inherit;font-size:11px;color:var(--muted);padding:8px 0 12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav.tabs button.on{color:var(--brand);font-weight:700}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.phone{display:flex;gap:12px;align-items:center}
+.phone .img{width:56px;height:72px;border-radius:12px;background:linear-gradient(160deg,var(--brand-soft),var(--line));display:grid;place-items:center;color:var(--brand);flex-shrink:0}
+.result{display:none;margin-top:14px}
+.result.show{display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.kpi{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:20px}
+.kpi span{font-size:11px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ========== HOME ========== -->
+<section class="page on" id="home">
+  <header class="top">
+    <div class="brandrow">
+      <div class="logo"><span class="mark">خ</span>خدماتي موبايل · Condor</div>
+      <button class="lang" onclick="toast('النسخة الفرنسية قادمة')">FR</button>
+    </div>
+    <div class="hello">
+      <h1>خدمات موبايل كوندور</h1>
+      <p>تابع هاتفك من الشراء إلى الصيانة في مكان واحد</p>
+      <span class="point"><svg style="width:16px;height:16px"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>نقطة الخدمة: بوسعادة · الرمز TUT</span>
+    </div>
+  </header>
+  <main>
+    <div class="card">
+      <span class="label">تتبع سريع: رقم التذكرة أو IMEI</span>
+      <div class="search">
+        <input id="quick" placeholder="مثال: SAV-24817 أو 35xxxxxxxxxxxxx" inputmode="text">
+        <button class="btn" onclick="quick()">تتبع</button>
+      </div>
+    </div>
+
+    <h2 class="sec">الخدمات</h2>
+    <div class="grid">
+      <button class="svc" onclick="go('stock')"><div class="ic"><svg><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div><b>متابعة المخزون</b><small>توفر الموديلات حسب النقطة</small></button>
+      <button class="svc" onclick="go('sav')"><div class="ic"><svg><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><b>ما بعد البيع</b><small>حالة جهازك في الصيانة</small></button>
+      <button class="svc" onclick="go('pre')"><div class="ic"><svg><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><b>ما قبل البيع</b><small>الموديلات والأسعار والحجز</small></button>
+      <button class="svc" onclick="go('war')"><div class="ic"><svg><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><b>الضمان</b><small>تحقق من ضمان هاتفك</small></button>
+    </div>
+
+    <h2 class="sec">معلومات النقطة</h2>
+    <div class="card">
+      <div class="row"><span class="muted">العنوان</span><span>وسط المدينة، بوسعادة</span></div>
+      <div class="row"><span class="muted">أوقات العمل</span><span>السبت – الخميس · 08:30 – 17:00</span></div>
+      <div class="row"><span class="muted">الرقم الأخضر</span><b dir="ltr">3075</b></div>
+      <div class="row"><span class="muted">الحالة الآن</span><span class="badge b-ok">مفتوح</span></div>
+    </div>
+    <div class="card"><div class="row"><span>تحتاج مساعدة؟</span><a class="btn" href="tel:3075" style="text-decoration:none">اتصل بالرقم الأخضر 3075</a></div></div>
+    <p class="note">نسخة تجريبية للتصميم · بيانات المخزون والتذاكر وهمية</p>
+  </main>
+</section>
+
+<!-- ========== STOCK ========== -->
+<section class="page" id="stock">
+  <header class="top">
+    <button class="back" onclick="go('home')">→ رجوع</button>
+    <div class="hello"><h1>متابعة المخزون</h1><p>توفر الهواتف وقطع الغيار في نقاط الخدمة</p></div>
+  </header>
+  <main>
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi"><b>128</b><span>هاتف متوفر</span></div>
+        <div class="kpi"><b>6</b><span>موديل ناقص</span></div>
+        <div class="kpi"><b>342</b><span>قطعة غيار</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="label">نقطة الخدمة</span>
+      <select><option>بوسعادة · TUT</option><option>المسيلة · MSL</option><option>برج بوعريريج · BBA (المركز الرئيسي)</option><option>الجزائر العاصمة · ALG</option><option>سطيف · STF</option></select>
+      <div class="chips" style="margin-top:12px" id="stockChips">
+        <button class="chip on" onclick="chip(this,'all')">الكل</button>
+        <button class="chip" onclick="chip(this,'phone')">هواتف</button>
+        <button class="chip" onclick="chip(this,'part')">قطع غيار</button>
+        <button class="chip" onclick="chip(this,'acc')">إكسسوارات</button>
+      </div>
+    </div>
+    <div class="card" id="stockList"></div>
+  </main>
+</section>
+
+<!-- ========== SAV ========== -->
+<section class="page" id="sav">
+  <header class="top">
+    <button class="back" onclick="go('home')">→ رجوع</button>
+    <div class="hello"><h1>متابعة ما بعد البيع</h1><p>أدخل رقم التذكرة لمعرفة حالة جهازك</p></div>
+  </header>
+  <main>
+    <div class="card">
+      <span class="label">رقم التذكرة</span>
+      <div class="search"><input id="savIn" value="SAV-24817"><button class="btn" onclick="sav()">بحث</button></div>
+      <div class="result" id="savRes">
+        <div class="phone" style="margin:6px 0 12px">
+          <div class="img"><svg><rect x="7" y="2" width="10" height="20" rx="2"/></svg></div>
+          <div><b>Condor Allure X</b><div class="muted">IMEI ••••4471 · الشاشة لا تعمل</div><span class="badge b-info">قيد الإصلاح</span></div>
+        </div>
+        <ul class="timeline">
+          <li class="done"><span class="dot"></span><b>استلام الجهاز</b><div class="muted">نقطة بوسعادة · 28 نوفمبر</div></li>
+          <li class="done"><span class="dot"></span><b>التشخيص</b><div class="muted">تغيير الشاشة · مشمول بالضمان</div></li>
+          <li class="now"><span class="dot"></span><b>قيد الإصلاح</b><div class="muted">في المركز التقني · منذ 2 ديسمبر</div></li>
+          <li><span class="dot"></span><b>جاهز للاستلام</b><div class="muted">الموعد المتوقع: 5 ديسمبر</div></li>
+          <li><span class="dot"></span><b>تم التسليم</b></li>
+        </ul>
+        <button class="btn ghost block" onclick="toast('سيصلك إشعار عبر SMS عند الجاهزية')">نبّهني عند الجاهزية</button>
+      </div>
+    </div>
+    <h2 class="sec">طلب صيانة جديد</h2>
+    <div class="card">
+      <span class="label">IMEI</span><input placeholder="15 رقمًا" inputmode="numeric">
+      <span class="label" style="margin-top:10px">وصف العطل</span>
+      <select><option>الشاشة</option><option>البطارية</option><option>الشحن</option><option>الكاميرا</option><option>البرمجيات</option><option>أخرى</option></select>
+      <button class="btn block" style="margin-top:12px" onclick="toast('تم إنشاء التذكرة SAV-24903')">إنشاء تذكرة</button>
+    </div>
+  </main>
+</section>
+
+<!-- ========== PRE-SALES ========== -->
+<section class="page" id="pre">
+  <header class="top">
+    <button class="back" onclick="go('home')">→ رجوع</button>
+    <div class="hello"><h1>خدمات ما قبل البيع</h1><p>اختر هاتفك واحجزه في أقرب نقطة</p></div>
+  </header>
+  <main id="preList"></main>
+</section>
+
+<!-- ========== WARRANTY ========== -->
+<section class="page" id="war">
+  <header class="top">
+    <button class="back" onclick="go('home')">→ رجوع</button>
+    <div class="hello"><h1>خدمات الضمان</h1><p>تحقق من ضمان هاتفك أو فعّله</p></div>
+  </header>
+  <main>
+    <div class="card">
+      <span class="label">رقم IMEI (اطلب *#06# لمعرفته)</span>
+      <div class="search"><input id="warIn" value="356789104524471" inputmode="numeric"><button class="btn" onclick="war()">تحقق</button></div>
+      <div class="result" id="warRes">
+        <div class="row"><span class="muted">الموديل</span><b>Condor Allure X</b></div>
+        <div class="row"><span class="muted">تاريخ الشراء</span><span>12 مارس 2026</span></div>
+        <div class="row"><span class="muted">نهاية الضمان</span><span>12 مارس 2027</span></div>
+        <div class="row"><span class="muted">الحالة</span><span class="badge b-ok">ساري · 99 يومًا متبقية</span></div>
+        <div style="height:8px;background:var(--line);border-radius:99px;margin:12px 0 4px;overflow:hidden"><div style="width:73%;height:100%;background:var(--ok)"></div></div>
+        <div class="muted">مرّ 73% من مدة الضمان</div>
+      </div>
+    </div>
+    <h2 class="sec">ما يشمله الضمان</h2>
+    <div class="card">
+      <div class="row"><span>عيوب التصنيع واللوحة الأم</span><span class="badge b-ok">مشمول</span></div>
+      <div class="row"><span>البطارية (6 أشهر)</span><span class="badge b-ok">مشمول</span></div>
+      <div class="row"><span>الكسر وسوء الاستعمال</span><span class="badge b-bad">غير مشمول</span></div>
+      <div class="row"><span>دخول السوائل</span><span class="badge b-bad">غير مشمول</span></div>
+      <div class="row"><span>قطع الغيار المستبدلة (أصلية)</span><span class="badge b-ok">3 أشهر لكل قطعة</span></div>
+    </div>
+    <button class="btn block" onclick="go('sav')">طلب صيانة بالضمان</button>
+    <p class="note">شروط الضمان هنا مثال فقط</p>
+  </main>
+</section>
+
+</div>
+
+<nav class="tabs"><div class="in">
+  <button data-p="home" class="on" onclick="go('home')"><svg><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
+  <button data-p="stock" onclick="go('stock')"><svg><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>المخزون</button>
+  <button data-p="sav" onclick="go('sav')"><svg><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>الصيانة</button>
+  <button data-p="pre" onclick="go('pre')"><svg><rect x="7" y="2" width="10" height="20" rx="2"/></svg>المنتجات</button>
+  <button data-p="war" onclick="go('war')"><svg><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>الضمان</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const stock=[
+ {n:'Condor Allure X',t:'phone',q:24},{n:'Condor Plume P9',t:'phone',q:3},{n:'Condor Griffe T12',t:'phone',q:0},
+ {n:'شاشة Allure X',t:'part',q:15},{n:'بطارية Plume P9',t:'part',q:2},{n:'شاحن سريع 33W',t:'acc',q:40},{n:'سماعات لاسلكية',t:'acc',q:0}
+];
+const products=[
+ {n:'Condor Allure X',s:'8GB · 256GB · 108MP',p:'54 900',tag:'الأكثر طلبًا'},
+ {n:'Condor Plume P9',s:'6GB · 128GB · 50MP',p:'32 500',tag:'جديد'},
+ {n:'Condor Griffe T12',s:'4GB · 64GB · 5000mAh',p:'21 900',tag:''}
+];
+function badge(q){return q===0?'<span class="badge b-bad">نفد</span>':q<5?`<span class="badge b-warn">محدود · ${q}</span>`:`<span class="badge b-ok">متوفر · ${q}</span>`}
+function renderStock(f){document.getElementById('stockList').innerHTML=stock.filter(x=>f==='all'||x.t===f).map(x=>`<div class="row"><span>${x.n}</span>${badge(x.q)}</div>`).join('')}
+function renderPre(){document.getElementById('preList').innerHTML=products.map(x=>`<div class="card"><div class="phone"><div class="img"><svg><rect x="7" y="2" width="10" height="20" rx="2"/></svg></div><div style="flex:1"><b>${x.n}</b> ${x.tag?`<span class="badge b-info">${x.tag}</span>`:''}<div class="muted">${x.s}</div><div style="font-weight:800;color:var(--brand)"><bdi dir="ltr">${x.p}</bdi> دج</div></div></div><div class="grid" style="margin-top:12px"><button class="btn ghost" onclick="toast('سيتصل بك مستشار المبيعات')">استشارة</button><button class="btn" onclick="toast('تم حجز ${x.n} في نقطة TUT')">احجز الآن</button></div></div>`).join('')+'<p class="note">الأسعار والموديلات للتجربة فقط</p>'}
+function chip(el,f){document.querySelectorAll('#stockChips .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderStock(f)}
+function go(p){document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id===p));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));window.scrollTo(0,0)}
+function sav(){document.getElementById('savRes').classList.add('show')}
+function war(){document.getElementById('warRes').classList.add('show')}
+function quick(){const v=document.getElementById('quick').value.trim();if(/^\d{15}$/.test(v)){go('war');war()}else{go('sav');sav()}}
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+renderStock('all');renderPre();
+const h=location.hash.slice(1);if(h){go(h);if(h==='sav')sav();if(h==='war')war()}
+</script>
+</body>
+</html>
