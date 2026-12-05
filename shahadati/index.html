@@ -1,113 +1,263 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12204d">
-</head>
-<body>
-<title>منصة شهادتي</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b4ea2"></head><body><title>منصة شهادتي</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE formal, a university's printed matter in Condor colours
-   IDEA a course catalogue and a diploma: navy masthead, white paper, fine rules, a blue seal
-   PICTURE the landscape diploma, and the course table on the home page
-   COLOUR paper #f7f8fb, ink #1b1a17, Condor navy #12204d, Condor blue #0b4ea2, green for passed
-   TYPE Amiri / Noto Naskh for Arabic titles and reading, EB Garamond for Latin, Plex Sans Arabic for UI
-   LAYOUT masthead + sub band; content in 1180px; lesson = article + contents aside; phone: one column, nav in a scroll row */
-:root{color-scheme:light;--paper:#f7f8fb;--card:#fff;--paper2:#e9edf4;--ink:#1b1a17;--mut:#5f6472;--bl:#0b4ea2;--nv:#12204d;--rule:#d5dbe6;--ok:#1f7a4a;--bad:#b3261e}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0e1220;--card:#151a2b;--paper2:#0a0d18;--ink:#e8ecf5;--mut:#a3abbd;--bl:#7fa8ec;--rule:#2a3346;--ok:#5fcf93;--bad:#ff8a80}}
-:root[data-theme=dark]{color-scheme:dark;--paper:#0e1220;--card:#151a2b;--paper2:#0a0d18;--ink:#e8ecf5;--mut:#a3abbd;--bl:#7fa8ec;--rule:#2a3346;--ok:#5fcf93;--bad:#ff8a80}
+/* VOICE bright and proud: Condor's academy, confident and warm
+   IDEA a vivid Condor-blue campus: luminous hero, white rounded cards, a gold accent for success
+   PICTURE the exam hall (timer ring, question tiles, instant feedback) and the landscape diploma
+   COLOUR sky paper #f2f6fd, ink #0f1b3d, Condor navy #12204d, Condor blue #0b4ea2, bright blue #1f7bf2, gold #f0a81c, green ok, red miss
+   TYPE Amiri for titles, Noto Naskh for reading, IBM Plex Sans Arabic for UI, EB Garamond for Latin
+   LAYOUT gradient masthead; content in 1180px; lesson = article + steps aside; exam = topbar + question card + navigator; phone: one column */
+:root{color-scheme:light;--paper:#f2f6fd;--card:#fff;--paper2:#e6edf9;--ink:#0f1b3d;--mut:#5b6479;--bl:#0b4ea2;--bl2:#1f7bf2;--sky:#e7f0ff;--nv:#12204d;--gold:#f0a81c;--goldi:#3b2a00;--rule:#e0e7f3;--ok:#16a34a;--oks:#e8f7ee;--bad:#dc2626;--bads:#fdecec;--sh:0 1px 2px rgba(15,27,61,.06),0 8px 24px rgba(15,27,61,.08);--r:18px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0b1122;--card:#131b31;--paper2:#0a0f1d;--ink:#e9eefb;--mut:#a3adc4;--bl:#7fb0ff;--bl2:#5c9bff;--sky:#18264a;--rule:#243152;--ok:#4ade80;--oks:#123322;--bad:#f87171;--bads:#3a1717;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#0b1122;--card:#131b31;--paper2:#0a0f1d;--ink:#e9eefb;--mut:#a3adc4;--bl:#7fb0ff;--bl2:#5c9bff;--sky:#18264a;--rule:#243152;--ok:#4ade80;--oks:#123322;--bad:#f87171;--bads:#3a1717;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}
 *{box-sizing:border-box;min-width:0}
 html{direction:rtl}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
+bdi{unicode-bidi:isolate}
 .in{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
 @media(min-width:1300px){.in{padding-left:24px;padding-right:24px}}
-header{background:#12204d;color:#fff;padding-top:env(safe-area-inset-top,0px)}
-.mast{display:flex;align-items:center;gap:16px;padding-block:14px}
+/* masthead */
+header{background:linear-gradient(100deg,#0d1f52 0%,#0b4ea2 60%,#1f7bf2 100%);color:#fff;padding-top:env(safe-area-inset-top,0px);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 160px at 15% -40%,rgba(255,255,255,.25),transparent 70%);pointer-events:none}
+.mast{display:flex;align-items:center;gap:16px;padding-block:14px;position:relative;z-index:1}
 .mast img{height:26px}
 .nm{border-inline-start:1px solid rgba(255,255,255,.35);padding-inline-start:16px;line-height:1.2;text-decoration:none}
 .nm b{font:700 21px Amiri,serif;display:block}
 .nm i{font:italic 13px "EB Garamond",serif;opacity:.85;display:block}
-nav.top{margin-inline-start:auto;display:flex;gap:22px;font-size:14px}
-nav.top a{color:#fff;text-decoration:none;opacity:.8;padding-block:4px;white-space:nowrap;border-bottom:2px solid transparent}
-nav.top a.on{opacity:1;border-bottom-color:#fff}
-.sub{background:#0b4ea2;color:#dbe6f7;font:13px "EB Garamond",serif;letter-spacing:.08em}
-.sub .in{padding-block:5px;direction:ltr;text-align:right}
-main{padding-block:34px 60px}
-h1{font:700 clamp(30px,4.4vw,50px)/1.15 Amiri,serif;margin:0 0 10px}
-h2{font:700 clamp(24px,3vw,32px)/1.25 Amiri,serif;margin:0 0 6px}
+nav.top{margin-inline-start:auto;display:flex;gap:6px;font-size:14px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px}
+nav.top a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;white-space:nowrap;opacity:.9}
+nav.top a:hover{background:rgba(255,255,255,.14)}
+nav.top a.on{background:#fff;color:#0b2a6b;opacity:1;font-weight:600}
+main{padding-block:28px 64px}
+h1{font:700 clamp(30px,4.4vw,48px)/1.2 Amiri,serif;margin:0 0 10px}
+h2{font:700 clamp(23px,3vw,30px)/1.3 Amiri,serif;margin:0 0 6px}
 h3{font:700 19px/1.4 Amiri,serif;margin:0}
-.lead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:30px}
-.lead p{margin:0;color:var(--mut);font-size:17px;max-width:54ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px "IBM Plex Sans Arabic",sans-serif;padding:10px 22px;min-height:44px;border:1px solid var(--bl);background:var(--bl);color:#fff;text-decoration:none;cursor:pointer}
-:root[data-theme=dark] .btn{color:#0e1220}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0e1220}}
-.btn.o{background:transparent;color:var(--bl)}
-.btn:disabled{opacity:.5;cursor:wait}
-.btn:focus-visible,a:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px "IBM Plex Sans Arabic",sans-serif;padding:10px 22px;min-height:46px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--bl),var(--bl2));color:#fff;text-decoration:none;cursor:pointer;box-shadow:0 6px 16px rgba(11,78,162,.28);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(11,78,162,.32)}
+.btn.g{background:linear-gradient(135deg,#f6c14b,#f0a81c);color:var(--goldi);box-shadow:0 6px 16px rgba(240,168,28,.35)}
+.btn.o{background:var(--card);color:var(--bl);box-shadow:inset 0 0 0 1.5px var(--bl)}
+.btn.w{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.btn.sm{min-height:36px;padding:4px 14px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+:root[data-theme=dark] .btn:not(.o):not(.g):not(.w){color:#06122b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.o):not(.g):not(.w){color:#06122b}}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
-.box{border:1px solid var(--rule);background:var(--card);padding:20px 22px}
-.pr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.box{border:1px solid var(--rule);background:var(--card);padding:20px 22px;border-radius:var(--r);box-shadow:var(--sh)}
 .code{font:600 14px "EB Garamond",serif;color:var(--bl);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 12px "IBM Plex Sans Arabic",sans-serif;padding:3px 10px;border-radius:999px;background:var(--sky);color:var(--bl);white-space:nowrap}
+.tag.ok{background:var(--oks);color:var(--ok)}.tag.no{background:var(--bads);color:var(--bad)}.tag.gd{background:#fff4dc;color:#8a5a00}
 .s{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;font-size:14px}
 .s.ok{color:var(--ok);font-weight:600}.s.no{color:var(--bad);font-weight:600}.s.cur{color:var(--bl);font-weight:600}
-.bar{height:4px;background:var(--rule);margin-top:14px}.bar i{display:block;height:100%;background:var(--bl)}
-.sect{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:36px 0 8px}
-.sect small{font:italic 14px "EB Garamond",serif;color:var(--mut);direction:ltr}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{font:600 12px "IBM Plex Sans Arabic",sans-serif;color:var(--mut);text-align:right;padding:8px 10px;border-bottom:2px solid var(--ink)}
-td{padding:14px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
-td b{font:700 18px Amiri,serif;display:block}
-td small{color:var(--mut)}
-tr.go{cursor:pointer}tr.go:hover td{background:color-mix(in srgb,var(--bl) 5%,transparent)}
-.lesson{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:44px;align-items:start}
-.crumb{font-size:13px;color:var(--mut);margin-bottom:6px}
+.bar{height:8px;background:var(--paper2);margin-top:14px;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--bl2),var(--bl));border-radius:99px}
+.sect{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:40px 0 14px}
+.sect small{font:italic 15px "EB Garamond",serif;color:var(--mut);direction:ltr}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:clamp(24px,4vw,48px);color:#fff;background:radial-gradient(500px 300px at 85% 10%,rgba(94,176,255,.55),transparent 70%),linear-gradient(135deg,#0b2a6b 0%,#0b4ea2 50%,#1f7bf2 100%);box-shadow:0 24px 60px rgba(11,78,162,.28);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='white' stroke-opacity='.08'><path d='M40 6 L48 32 L74 40 L48 48 L40 74 L32 48 L6 40 L32 32Z'/><circle cx='40' cy='40' r='9'/></g></svg>");pointer-events:none}
+.hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.18);left:-160px;bottom:-300px;box-shadow:0 0 0 60px rgba(255,255,255,.04),0 0 0 120px rgba(255,255,255,.03);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{color:#fff}
+.hero p{margin:0;color:#dce8ff;font-size:17px;max-width:54ch}
+.phones{position:relative;height:300px;background:radial-gradient(circle at 50% 70%,#dbe8ff,#ffffff 70%);border-radius:26px;box-shadow:0 20px 50px rgba(0,10,40,.35),inset 0 0 0 6px rgba(255,255,255,.35);overflow:hidden}
+.phones img{position:absolute;height:240px;width:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s}
+.phones img:nth-child(1){left:50%;top:22px;transform:translateX(-50%);z-index:2;height:260px}
+.phones img:nth-child(2){left:2%;top:50px;transform:rotate(-9deg)}
+.phones img:nth-child(3){right:2%;top:50px;transform:rotate(9deg)}
+.phones .lbl{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#0b2a6b;font:600 13px 'IBM Plex Sans Arabic';z-index:3}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-28px;position:relative;z-index:2;padding-inline:clamp(12px,3vw,32px)}
+.stat{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:14px 16px;border:1px solid var(--rule)}
+.stat b{display:block;font:700 26px/1.1 "EB Garamond",serif;color:var(--bl)}
+.stat span{font-size:13px;color:var(--mut)}
+/* course cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.cc{background:var(--card);border:1px solid var(--rule);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:right;font:inherit;color:inherit;padding:0}
+.cc:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,27,61,.14)}
+.cc .cv{height:160px;position:relative;background:radial-gradient(circle at 50% 100%,#d6e5ff,#f4f8ff 65%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.cc .cv::before{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,#0b4ea2,#1f7bf2,#f0a81c)}
+.cc .cv img{height:146px;width:auto;position:relative;mix-blend-mode:multiply;transform:translateY(8px);transition:transform .3s}
+.cc:hover .cv img{transform:translateY(0) scale(1.04)}
+.cc .cv .code{position:absolute;top:12px;right:14px;color:#fff;background:#0b4ea2;padding:2px 10px;border-radius:999px;font-size:13px}
+.cc .cv .st{position:absolute;top:12px;left:14px}
+.cc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cc .bd h3{font-size:21px}
+.cc .bd p{margin:0;color:var(--mut);font-size:14px;flex:1}
+.cc .mt{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.cc .mt span{display:inline-flex;gap:5px;align-items:center}
+.cc .go{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:var(--bl);font-weight:600;font-size:14px}
+.ico{width:16px;height:16px;flex-shrink:0;vertical-align:-3px}
+.cc .sc.ok{color:var(--ok)}
+/* record */
+.rec .pr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start}
+.lesson article{background:var(--card);border:1px solid var(--rule);border-radius:24px;box-shadow:var(--sh);padding:clamp(20px,3.4vw,40px)}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:8px}
 .crumb a{color:var(--bl)}
 .by{font:italic 15px "EB Garamond",serif;color:var(--mut);border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
 .txt{font:18px/1.95 "Noto Naskh Arabic",serif}
 .txt p{margin:0 0 14px}
-.txt ul{padding-inline-start:22px}.txt li{margin-bottom:8px}
-.txt img{float:left;width:170px;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--rule);padding:6px;margin:4px 22px 10px 0}
+.txt ul,.txt ol{padding-inline-start:22px}.txt li{margin-bottom:8px}
+.txt img{float:left;width:190px;aspect-ratio:1;object-fit:contain;background:#f2f7ff;mix-blend-mode:normal;border-radius:18px;padding:10px;margin:4px 22px 10px 0}
 .txt::after{content:"";display:block;clear:both}
-aside.toc{border-top:2px solid var(--ink);padding-top:10px;font-size:14px;position:sticky;top:16px}
-aside.toc h4{font:700 17px Amiri,serif;margin:0 0 8px}
-aside.toc ol{margin:0;padding-inline-start:20px}
-aside.toc li{padding:7px 0;border-bottom:1px solid var(--rule)}
-aside.toc li.on{color:var(--bl);font-weight:600}
-aside.toc li.dn{color:var(--mut)}
-.q{border:1px solid var(--rule);background:var(--card);padding:16px 18px;margin-bottom:14px}
-.q.right{border-color:var(--ok)}.q.wrong{border-color:var(--bad)}
-.q p{margin:0 0 8px;font-weight:600}
-.q label{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px;cursor:pointer}
-.q input{accent-color:var(--bl);width:18px;height:18px;flex-shrink:0}
-.why{font-size:14px;color:var(--mut);margin-top:4px}
-.score{font:700 clamp(48px,7vw,72px)/1 "EB Garamond",serif}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
-.prod{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:start}
-.prod img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--rule);padding:6px}
+aside.toc{background:var(--card);border:1px solid var(--rule);border-radius:20px;box-shadow:var(--sh);padding:18px;font-size:14px;position:sticky;top:16px}
+aside.toc h4{font:700 18px Amiri,serif;margin:0 0 10px}
+aside.toc ol{margin:0;padding:0;list-style:none;counter-reset:s}
+aside.toc li{counter-increment:s;display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--rule)}
+aside.toc li::before{content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--paper2);color:var(--mut);font:600 13px "EB Garamond",serif;flex-shrink:0}
+aside.toc li.on{color:var(--bl);font-weight:600}aside.toc li.on::before{background:var(--bl);color:#fff}
+aside.toc li.dn::before{content:"✓";background:var(--oks);color:var(--ok)}
+aside.toc li.qz::before{content:"?"}
+/* exam: intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hall{border-radius:26px;padding:clamp(22px,3.4vw,40px);color:#fff;background:radial-gradient(420px 240px at 90% 0%,rgba(94,176,255,.5),transparent 70%),linear-gradient(140deg,#0b2a6b,#0b4ea2 60%,#1f7bf2);box-shadow:0 20px 50px rgba(11,78,162,.25);position:relative;overflow:hidden}
+.hall h1{color:#fff}
+.hall p,.lead .hall p{color:#dce8ff;margin:0}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.rules div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 14px}
+.rules b{display:block;font:700 26px/1.1 "EB Garamond",serif}
+.rules span{font-size:13px;color:#dce8ff}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* exam: running */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
+.etop{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--rule);border-radius:20px;box-shadow:var(--sh);padding:12px 16px}
+.etop .tt{flex:1;line-height:1.3}
+.etop .tt b{display:block;font:700 18px Amiri,serif}
+.etop .tt span{font-size:13px;color:var(--mut)}
+.ring{--p:0;--c:var(--bl);width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--paper2) 0);display:grid;place-items:center;flex-shrink:0;transition:--p .3s}
+.ring>span{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:600 14px "EB Garamond",serif;direction:ltr;font-variant-numeric:tabular-nums}
+.ring.warn{--c:var(--gold)}.ring.crit{--c:var(--bad)}
+.ring.crit>span{color:var(--bad)}
+.streak{display:inline-flex;align-items:center;gap:4px;font:600 13px "IBM Plex Sans Arabic";color:#8a5a00;background:#fff4dc;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.streak[hidden]{display:none}
+.segs{grid-column:1/-1;display:flex;gap:4px;margin-top:-12px}
+.segs i{flex:1;height:6px;border-radius:99px;background:var(--paper2);transition:background .3s}
+.segs i.cur{background:var(--bl2)}.segs i.ok{background:var(--ok)}.segs i.no{background:var(--bad)}
+.qcard{background:var(--card);border:1px solid var(--rule);border-radius:26px;box-shadow:var(--sh);padding:clamp(20px,3.2vw,36px)}
+.qcard.anim{animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{font:600 13px "IBM Plex Sans Arabic";color:var(--mut)}
+.qtext{font:700 clamp(20px,2.4vw,25px)/1.6 "Noto Naskh Arabic",serif;margin:0 0 18px}
+.persona{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}
+.persona .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f6c14b,#f0a81c);display:grid;place-items:center;flex-shrink:0;color:#3b2a00}
+.persona .bub{background:var(--sky);border-radius:4px 20px 20px 20px;padding:12px 16px;position:relative}
+.persona .bub small{display:block;color:var(--bl);font-weight:600;font-size:12px;margin-bottom:2px}
+.persona .bub p{margin:0;font:600 18px/1.7 "Noto Naskh Arabic",serif}
+.qimg{display:flex;justify-content:center;margin:0 0 20px}
+.qimg span{display:block;background:radial-gradient(circle at 50% 70%,#dbe8ff,#f7faff 70%);border-radius:24px;padding:12px 40px}
+.qimg img{height:220px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:right;font:500 16px/1.6 "IBM Plex Sans Arabic";color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:16px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--bl2);background:var(--sky);transform:translateX(-2px)}
+.opt .lt{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--paper2);color:var(--bl);font:700 16px "Noto Naskh Arabic",serif;flex-shrink:0;transition:background .15s,color .15s}
+.opt .ck{width:22px;height:22px;border-radius:7px;border:2px solid var(--rule);flex-shrink:0;display:grid;place-items:center;color:#fff;font-size:13px}
+.opt.sel{border-color:var(--bl2);background:var(--sky)}
+.opt.sel .lt{background:var(--bl2);color:#fff}
+.opt.sel .ck{background:var(--bl2);border-color:var(--bl2)}
+.opt.sel .ck::after{content:"✓"}
+.opt.right{border-color:var(--ok);background:var(--oks)}
+.opt.right .lt,.opt.right .ck{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bads)}
+.opt.wrong .lt,.opt.wrong .ck{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.opt .mk{margin-inline-start:auto;font-weight:700}
+.opt.right .mk{color:var(--ok)}.opt.wrong .mk{color:var(--bad)}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.tf .opt{flex-direction:column;justify-content:center;padding:22px 10px;font:700 20px "Noto Naskh Arabic",serif;text-align:center}
+.opts.tf .opt .lt{width:52px;height:52px;border-radius:50%;font-size:24px}
+.opts.pick{grid-template-columns:repeat(4,1fr)}
+.opts.pick .opt{flex-direction:column;padding:10px 8px 12px;gap:8px}
+.opts.pick .opt .stg{display:block;width:100%;background:#f4f8ff;border-radius:12px;padding:6px}
+.opts.pick .opt img{height:140px;width:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+.opts.pick .opt .lt{width:30px;height:30px}
+.opt.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(5px)}50%{transform:translateX(-5px)}75%{transform:translateX(3px)}}
+.opt.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.03)}}
+.fb{margin-top:18px;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;animation:rise .3s ease}
+.fb.ok{background:var(--oks);color:var(--ok)}.fb.no{background:var(--bads);color:var(--bad)}
+.fb .fi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:#fff;font-weight:700}
+.fb.ok .fi{background:var(--ok)}.fb.no .fi{background:var(--bad)}
+.fb b{display:block;font-size:16px}
+.fb p{margin:2px 0 0;color:var(--ink);font-size:15px}
+.qact{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.qact .s{white-space:normal}
+.qside{background:var(--card);border:1px solid var(--rule);border-radius:20px;box-shadow:var(--sh);padding:16px;position:sticky;top:16px}
+.qside h4{font:700 16px Amiri,serif;margin:0 0 10px}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.dots button{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--rule);background:var(--card);font:600 14px "EB Garamond",serif;color:var(--mut);cursor:pointer;padding:0}
+.dots button.cur{border-color:var(--bl2);color:var(--bl);box-shadow:0 0 0 3px color-mix(in srgb,var(--bl2) 25%,transparent)}
+.dots button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dots button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.qside .row{margin-top:14px}
+/* results */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.rcard{border-radius:26px;padding:28px;text-align:center;color:#fff;background:linear-gradient(150deg,#0b2a6b,#0b4ea2 60%,#1f7bf2);box-shadow:0 20px 50px rgba(11,78,162,.25);position:relative;overflow:hidden}
+.rcard.fail{background:linear-gradient(150deg,#2a1636,#5b2141 60%,#a43a4f)}
+.big{--p:0;width:180px;height:180px;margin:6px auto 14px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.16) 0);display:grid;place-items:center;transition:--p 1s}
+.big>div{width:148px;height:148px;border-radius:50%;background:#0d2a66;display:grid;place-items:center;align-content:center}
+.rcard.fail .big>div{background:#3c1a37}
+.big b{font:700 50px/1 "EB Garamond",serif;direction:ltr}
+.big span{font-size:12px;color:#dce8ff}
+.rcard h2{color:#fff}
+.rcard p{color:#dce8ff;margin:4px 0 0}
+.rstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.rstats div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 6px}
+.rstats b{display:block;font:700 22px/1.1 "EB Garamond",serif;direction:ltr}
+.rstats span{font-size:12px;color:#dce8ff}
+.brk .ln{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.brk .ln .bar{margin:0}
+.rv{margin-top:16px}
+.rv details{border:1px solid var(--rule);border-radius:14px;padding:10px 14px;margin-bottom:8px;background:var(--card)}
+.rv summary{cursor:pointer;display:flex;gap:10px;align-items:center;font-weight:500;list-style:none}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;flex-shrink:0}
+.rv .mk.ok{background:var(--ok)}.rv .mk.no{background:var(--bad)}
+.rv .ans{font-size:14px;color:var(--mut);margin-top:8px}
+.rv .ans b{color:var(--ink)}
+/* tech */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.pc{background:var(--card);border:1px solid var(--rule);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.pc .top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:16px 18px;background:linear-gradient(160deg,var(--sky),var(--card) 70%)}
+.pc .top .stg{display:block;background:#f4f8ff;border-radius:16px;padding:6px}
+.pc .top img{width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;display:block}
+.pc .top h3{direction:ltr;text-align:right;font:600 22px "EB Garamond",serif}
+.pc .bd{padding:4px 18px 16px}
 .kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .kv span:first-child{color:var(--mut);flex-shrink:0}
 .kv span:last-child{text-align:left}
-details{margin-top:10px;border-top:1px solid var(--rule);padding-top:8px;font-size:14px}
-summary{cursor:pointer;font-weight:600;color:var(--bl)}
-details ul{margin:8px 0 0;padding-inline-start:18px;color:var(--mut)}
-details li{margin-bottom:6px}details b{color:var(--ink)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.chips button{font:inherit;font-size:14px;padding:5px 14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
-.chips button.on{background:var(--nv);border-color:var(--nv);color:#fff}
-.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 28px}
-.gl div{padding:10px 0;border-bottom:1px solid var(--rule)}
-.gl b{display:block;font-family:"EB Garamond",serif;color:var(--bl);font-size:17px}
-input[type=text]{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);min-height:46px;width:100%;max-width:360px}
-input[type=text]:focus{outline:2px solid var(--bl);border-color:transparent}
-.field{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut);flex:1;min-width:200px;max-width:360px}
+details.more{margin-top:10px;font-size:14px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--bl)}
+details.more ul{margin:8px 0 0;padding-inline-start:18px;color:var(--mut)}
+details.more li{margin-bottom:6px}details.more b{color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chips button{font:inherit;font-size:14px;padding:6px 16px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;border-radius:999px}
+.chips button.on{background:var(--bl);border-color:var(--bl);color:#fff}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.gl div{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--rule)}
+.gl b{display:block;font-family:"EB Garamond",serif;color:var(--bl);font-size:18px;direction:ltr;text-align:right}
+/* forms */
+input[type=text]{font:inherit;font-size:16px;padding:10px 16px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);min-height:48px;width:100%;max-width:380px;border-radius:14px}
+input[type=text]:focus{outline:none;border-color:var(--bl2);box-shadow:0 0 0 4px color-mix(in srgb,var(--bl2) 20%,transparent)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut);flex:1;min-width:200px;max-width:380px}
 .msg{font-size:14px;margin-top:10px}
 .msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.lead p{color:var(--mut)}
+.vstat{display:flex;gap:14px;align-items:center;border-radius:18px;padding:14px 18px;margin-top:16px}
+.vstat.ok{background:var(--oks);color:var(--ok)}.vstat.no{background:var(--bads);color:var(--bad)}
+.vstat svg{width:34px;height:34px;flex-shrink:0}
+.vstat b{display:block;font-size:17px}
+.vstat span{color:var(--ink);font-size:14px}
+.mode{font-size:13px;color:var(--mut);margin-top:10px}
 /* diploma: always landscape, sized by its container */
 .dipwrap{background:var(--paper2);padding:28px 22px;margin-top:20px}
 .dipc{max-width:980px;margin:0 auto;container-type:inline-size}
@@ -148,11 +298,14 @@ input[type=text]:focus{outline:2px solid var(--bl);border-color:transparent}
 .seal2 svg{width:100%;height:100%;display:block}
 .seal2 img{position:absolute;left:50%;top:51%;width:3.6cqw;transform:translate(-50%,-50%)}
 .hint{display:none;font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+.dipwrap{border-radius:22px}
+.dip .sigl{font:1cqw "EB Garamond",serif;color:#5f6472;letter-spacing:.02em}
 footer{border-top:1px solid var(--rule);padding-block:26px;color:var(--mut);font-size:13px}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer i{font-family:"EB Garamond",serif}
-@media(max-width:900px){.lead,.lesson{grid-template-columns:1fr}.lead{gap:24px}aside.toc{position:static;order:-1}nav.top{margin-inline-start:0;overflow-x:auto;width:100%;gap:18px;padding-bottom:2px}.mast{flex-wrap:wrap;row-gap:8px}.txt img{width:120px}}
-@media(max-width:560px){.hide-s{display:none}.dipwrap{padding:14px 6px}.hint{display:block}.prod{grid-template-columns:96px minmax(0,1fr)}.nm i{display:none}main{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.hero,.lead,.lesson,.intro,.exam,.res{grid-template-columns:1fr}.phones{height:220px}.phones img{height:190px}.phones img:nth-child(1){height:210px}aside.toc{position:static;order:-1}.qside{position:static}nav.top{margin-inline-start:0;overflow-x:auto;width:100%}.mast{flex-wrap:wrap;row-gap:10px}.stats{grid-template-columns:repeat(2,1fr);margin-top:14px;padding:0}.txt img{width:130px}.dots{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:560px){.dipwrap{padding:14px 6px}.hint{display:block}.pc .top{grid-template-columns:90px minmax(0,1fr)}.nm i{display:none}main{padding-top:18px}.hero{border-radius:22px}.phones{display:none}.opts.pick{grid-template-columns:1fr 1fr}.opts.pick .opt img{height:110px}.qimg span{padding:10px 20px}.qimg img{height:170px}.etop{gap:10px;padding:10px 12px}.ring{width:52px;height:52px}.ring>span{width:42px;height:42px;font-size:13px}.etop .tt b{font-size:16px}.rules b{font-size:22px}.brk .ln{grid-template-columns:100px minmax(0,1fr) 40px}.dots{grid-template-columns:repeat(9,1fr);gap:5px}.dots button{border-radius:9px;font-size:12px}}
 </style>
 
 <header>
@@ -161,11 +314,9 @@ footer i{font-family:"EB Garamond",serif}
   <a class="nm" href="#home" data-nav><b>أكاديمية كوندور</b><i>Condor Academy of Retail Excellence</i></a>
   <nav class="top" id="nav"></nav>
  </div>
- <div class="sub"><div class="in">PROGRAMME «CHAHADATI» · ACADEMIC YEAR 2026–2027</div></div>
 </header>
 <main class="in" id="app"></main>
-<footer><div class="in"><span>أكاديمية كوندور · برنامج «شهادتي» لمستشاري البيع</span><i>Condor Multimedia &amp; Mobile</i></div></footer>
-
+<footer><div class="in"><span>أكاديمية كوندور · برنامج «شهادتي» لمستشاري بيع الهواتف والتابلت</span><i>Condor Mobile · Condor Multimedia</i></div></footer>
 <script>
 //---------------------------------------------------------------------
 //
@@ -2468,176 +2619,314 @@ var qrcode = function() {
 </script>
 <script>
 {
-const MODS=[
-{id:'m1',t:'فن البيع وخدمة الزبون',d:'استقبال الزبون، فهم حاجته، وتقديم المنتج المناسب بثقة.',
+/*SOURCE-START*/
+// Source of truth for courses, lessons and questions, answer keys included.
+// build.js splits it: courses (no answers) go to the page, keys stay on the server.
+// Question types: mcq (one answer), tf (true/false), img (photo shown, pick the model),
+// pick (pick the right photo), scn (customer scenario), multi (select all that apply).
+var IMG={
+ '80pro':'catalog/80pro-1.webp','gt80pro':'catalog/gt80pro-1.webp','80air':'catalog/80air-2.webp','80lite':'catalog/80lite-1.webp',
+ 'nova80pro':'catalog/nova80pro-1.webp','nova80':'catalog/nova80-1.webp','nova80i':'catalog/nova80i-1.webp','nova80a':'catalog/nova80a-1.webp',
+ 'mate70':'catalog/mate70.webp','gt70':'catalog/gt70.webp','nova70pro':'catalog/nova70pro.webp','nova70':'catalog/nova70.webp',
+ 'nova70s':'catalog/nova70s.webp','nova70i':'catalog/nova70i.webp','nova70se':'catalog/nova70se.webp','a5':'catalog/a5.webp','pad10':'catalog/pad10.webp'
+};
+var SOURCE=[
+{id:'c101',code:'CND 101',t:'فن البيع في عالم الهواتف',d:'استقبال الزبون، اكتشاف حاجته، وتقديم الهاتف المناسب بثقة.',min:25,cover:'80pro',
  L:[
- {t:'استقبال الزبون',b:'<p>أول 30 ثانية تحدد انطباع الزبون عن المحل وعن العلامة.</p><ul><li>رحّب بالزبون بابتسامة واسمح له بالتجول دون ضغط.</li><li>اقترب عندما يتوقف أمام منتج، وقدّم نفسك باسمك.</li><li>حافظ على مظهر مرتب ومنطقة عرض نظيفة.</li></ul>'},
- {t:'اكتشاف حاجة الزبون',b:'<p>اطرح أسئلة مفتوحة قبل أن تقترح أي منتج:</p><ul><li>«لمن هذا الجهاز؟ وكيف ستستعمله؟»</li><li>«ما الذي لم يعجبك في جهازك القديم؟»</li><li>«ما هي الميزانية التي تفكر فيها؟»</li></ul><p>استمع أكثر مما تتكلم، وأعد صياغة ما قاله الزبون لتتأكد أنك فهمته.</p>'},
- {t:'تقديم المنتج ومعالجة الاعتراضات',b:'<p>حوّل كل خاصية تقنية إلى فائدة: «بطارية 5000 mAh» تصبح «يكفيك يوماً كاملاً دون شحن».</p><ul><li>اعرض منتجين أو ثلاثة فقط حتى لا يتشتت الزبون.</li><li>عند الاعتراض على السعر: ذكّر بالضمان وخدمة ما بعد البيع.</li><li>لا تعد بشيء غير صحيح عن المنتج.</li></ul>'}
+ {t:'استقبال الزبون',b:'<p>أول 30 ثانية تحدد انطباع الزبون عن المحل وعن العلامة.</p><ul><li>رحّب بالزبون بابتسامة واتركه يتجول دون ضغط.</li><li>اقترب عندما يمسك هاتفاً أو يتوقف أمام الواجهة، وقدّم نفسك باسمك.</li><li>أبقِ هواتف العرض مشحونة ونظيفة وشاشاتها تعمل.</li></ul>'},
+ {t:'اكتشاف حاجة الزبون',b:'<p>اطرح أسئلة مفتوحة قبل أن تقترح أي هاتف:</p><ul><li>«لمن هذا الهاتف؟ وكيف ستستعمله يومياً؟»</li><li>«ما الذي لم يعجبك في هاتفك الحالي؟»</li><li>«هل تصوّر كثيراً؟ هل تلعب؟ كم تبقى بطاريتك؟»</li><li>«ما الميزانية التي تفكر فيها؟»</li></ul><p>استمع أكثر مما تتكلم، ثم أعد صياغة ما قاله لتتأكد أنك فهمته.</p>'},
+ {t:'تقديم الهاتف وإتمام البيع',b:'<p>حوّل كل خاصية إلى فائدة: «بطارية 6200mAh» تصبح «يكفيك يومين كاملين».</p><ul><li>اعرض هاتفين أو ثلاثة فقط حتى لا يتشتت الزبون.</li><li>ضع الهاتف في يده: التجربة تبيع أكثر من الكلام.</li><li>اقترح ملحقاً مفيداً (واقي شاشة، غطاء) بعد قرار الشراء لا قبله.</li><li>لا تعد بشيء غير صحيح عن الهاتف.</li></ul>'}
  ],
  Q:[
- {q:'ما أفضل طريقة لبدء الحديث مع زبون دخل المحل؟',a:['عرض أغلى منتج مباشرة','الترحيب به وتركه يتجول ثم الاقتراب عند اهتمامه','سؤاله عن ميزانيته فوراً','انتظاره حتى يطلب المساعدة دائماً'],c:1,w:'الترحيب دون ضغط يبني الثقة.'},
- {q:'أي سؤال يساعد أكثر على فهم حاجة الزبون؟',a:['هل تريد هذا الهاتف؟','كيف ستستعمل الجهاز يومياً؟','هل تدفع نقداً؟','هل تعرف علامتنا؟'],c:1,w:'الأسئلة المفتوحة تكشف الاستعمال الحقيقي.'},
- {q:'«بطارية 5000 mAh» كفائدة للزبون تعني:',a:['الهاتف أثقل','يكفيك يوماً كاملاً تقريباً دون شحن','الشاشة أكبر','الكاميرا أفضل'],c:1,w:'نحوّل الرقم التقني إلى فائدة يفهمها الزبون.'},
- {q:'كم منتجاً يُنصح بعرضه في نفس الوقت؟',a:['منتج واحد فقط','2 إلى 3 منتجات','كل المنتجات المتوفرة','10 منتجات'],c:1,w:'خيارات قليلة تسهّل القرار.'},
- {q:'الزبون يقول إن السعر مرتفع. ما الرد الأنسب؟',a:['تجاهل الملاحظة','تخفيض السعر دون إذن','توضيح القيمة: الضمان وخدمة ما بعد البيع والمواصفات','نصحه بالشراء من مكان آخر'],c:2,w:'نركّز على القيمة لا على السعر وحده.'}
+ {id:'101-1',t:'scn',who:'زبونة في الثلاثينات',q:'«أريد هاتفاً جديداً، لكن لا أعرف ماذا أختار.» ما أفضل خطوة أولى؟',a:['أعرض عليها أغلى هاتف في المحل','أسألها كيف تستعمل هاتفها يومياً وما الذي يزعجها في هاتفها الحالي','أعطيها ورقة المواصفات وأتركها تقرر','أقترح الهاتف الأكثر مبيعاً مباشرة'],c:1,w:'الأسئلة المفتوحة تكشف الحاجة الحقيقية قبل أي اقتراح.'},
+ {id:'101-2',t:'tf',q:'يُنصح بعرض أكبر عدد ممكن من الهواتف على الزبون حتى يرى كل الخيارات.',c:1,w:'خطأ: هاتفان أو ثلاثة فقط تسهّل القرار.'},
+ {id:'101-3',t:'mcq',q:'«بطارية 6200mAh» كفائدة للزبون تعني:',a:['الهاتف أثقل','يكفيه يومين تقريباً دون شحن','الشاشة أكبر','الكاميرا أوضح'],c:1,w:'نحوّل الرقم التقني إلى فائدة يفهمها الزبون.'},
+ {id:'101-4',t:'multi',q:'أي من هذه أسئلة مفتوحة تساعد على فهم حاجة الزبون؟ (اختر كل ما ينطبق)',a:['كيف تستعمل هاتفك يومياً؟','هل تريد هذا الهاتف؟','ما الذي لا يعجبك في هاتفك الحالي؟','هل تدفع نقداً؟'],c:[0,2],w:'السؤالان الأول والثالث يفتحان الحديث، أما الآخران فجوابهما نعم أو لا.'},
+ {id:'101-5',t:'scn',who:'شاب يجرّب هاتفاً في الواجهة',q:'الزبون يمسك هاتف العرض منذ دقيقة ويقلّب الكاميرا. ماذا تفعل؟',a:['أنتظر حتى يناديني','أقترب، أقدّم نفسي، وأقترح أن نجرّب الكاميرا معاً','أخبره أن هاتف العرض ليس للتجربة','أعرض عليه هاتفاً آخر أرخص'],c:1,w:'لحظة الاهتمام هي أفضل وقت للاقتراب، والتجربة تبيع.'},
+ {id:'101-6',t:'tf',q:'يُستحسن اقتراح الملحقات (غطاء، واقي شاشة) بعد أن يقرر الزبون الشراء.',c:0,w:'صحيح: الاقتراح قبل القرار قد يشتته أو يرفع السعر في ذهنه.'},
+ {id:'101-7',t:'mcq',q:'ما الذي يقنع الزبون أكثر في الغالب؟',a:['قراءة المواصفات عليه','وضع الهاتف في يده وتجربة ما يهمه','الحديث عن المنافسين','تخفيض السعر فوراً'],c:1,w:'التجربة المباشرة لما يهم الزبون أقوى من أي شرح.'},
+ {id:'101-8',t:'scn',who:'زبون مستعجل',q:'«ليس لدي وقت، أعطني هاتفاً جيداً بسرعة.» ما الرد الأنسب؟',a:['هذا أغلى هاتف، خذه','سؤالان سريعان: ميزانيتك تقريباً؟ وما أهم شيء لك: البطارية، الكاميرا أم الألعاب؟','عد عندما يكون لديك وقت','كل الهواتف جيدة، اختر أي واحد'],c:1,w:'حتى مع العجلة، سؤالان قصيران يكفيان لاقتراح صحيح.'}
  ]},
-{id:'m2',t:'الهواتف الذكية: فهم المواصفات',d:'المعالج، الذاكرة، الكاميرا، البطارية والشبكة، وكيف تشرحها ببساطة.',
+{id:'c102',code:'CND 102',t:'مواصفات الهاتف والتابلت',d:'المعالج، الذاكرة، الشاشة، الكاميرا، البطارية والشبكة، وكيف تشرحها ببساطة.',min:30,cover:'80air',
  L:[
- {t:'المعالج والذاكرة',b:'<ul><li><b>المعالج</b>: «عقل» الهاتف، عدد الأنوية وترددها (GHz) يؤثران على السرعة.</li><li><b>RAM</b>: ذاكرة العمل، كلما زادت (4، 6، 8 GB) فتح الهاتف تطبيقات أكثر في نفس الوقت دون بطء.</li><li><b>التخزين</b> (64، 128، 256 GB): مساحة الصور والتطبيقات. اسأل الزبون عن عدد صوره وفيديوهاته.</li></ul>'},
- {t:'الشاشة والكاميرا',b:'<ul><li><b>حجم الشاشة</b> يقاس بالإنش قطرياً، والدقة (HD+ ،FHD+) تحدد وضوح الصورة.</li><li><b>معدل التحديث</b> 90 أو 120 Hz يجعل التمرير أنعم.</li><li><b>الكاميرا</b>: عدد الميغابكسل ليس كل شيء؛ حجم المستشعر والمعالجة والوضع الليلي مهمة أيضاً.</li></ul>'},
- {t:'البطارية والشبكة',b:'<ul><li><b>سعة البطارية</b> تقاس بـ mAh، و<b>الشحن السريع</b> يقاس بالواط (W).</li><li><b>4G</b> متوفرة في كل الولايات، و<b>5G</b> تجهيز للمستقبل حسب تغطية المتعامل.</li><li><b>Dual SIM</b>: شريحتان في هاتف واحد، ميزة مطلوبة جداً.</li></ul>'}
+ {t:'المعالج والذاكرة',b:'<ul><li><b>المعالج</b>: «عقل» الهاتف. دقة التصنيع (مثل <bdi>6nm</bdi>) كلما صغرت قلّ الاستهلاك والحرارة.</li><li><b>RAM</b>: ذاكرة العمل. كلما زادت فتح الهاتف تطبيقات أكثر دون بطء. بعض الهواتف تضيف رام افتراضية من التخزين.</li><li><b>التخزين</b> (<bdi>64</bdi>، <bdi>128</bdi>، <bdi>256GB</bdi>): مساحة الصور والتطبيقات. اسأل الزبون عن صوره وفيديوهاته.</li></ul>'},
+ {t:'الشاشة والكاميرا',b:'<ul><li><b>AMOLED</b>: ألوان حقيقية وأسود عميق وسطوع عالٍ. <b>IPS</b>: أرخص وجيدة للاستعمال اليومي.</li><li><b>معدل التحديث</b> <bdi>90Hz</bdi> أو <bdi>120Hz</bdi>: تمرير وحركة أنعم.</li><li><b>الكاميرا</b>: عدد الميغابكسل ليس كل شيء؛ المعالجة والوضع الليلي مهمان أيضاً. صوّر أمام الزبون وأره النتيجة.</li></ul>'},
+ {t:'البطارية، الشبكة، والمتانة',b:'<ul><li><b>البطارية</b> تقاس بـ <bdi>mAh</bdi>، و<b>الشحن السريع</b> بالواط (<bdi>W</bdi>).</li><li><b>5G</b>: إنترنت أسرع حيث تتوفر التغطية، والهاتف يعمل بـ <bdi>4G</bdi> عادياً في غيرها.</li><li><b>IP68 / IP69K</b>: مقاومة الماء والغبار والرذاذ القوي.</li><li><b>التابلت</b>: شاشة كبيرة (<bdi>10.1″</bdi>) وبطارية أكبر، مثالي للدراسة والفيديو.</li></ul>'}
  ],
  Q:[
- {q:'ما الذي يحدد قدرة الهاتف على تشغيل عدة تطبيقات معاً دون بطء؟',a:['سعة البطارية','ذاكرة RAM','حجم الشاشة','عدد الكاميرات'],c:1,w:'RAM هي ذاكرة العمل.'},
- {q:'زبون يصوّر كثيراً من الفيديوهات. أي خاصية تهمه أكثر؟',a:['سعة تخزين كبيرة','شاشة صغيرة','بطارية صغيرة','Dual SIM'],c:0,w:'الفيديوهات تستهلك مساحة كبيرة.'},
- {q:'وحدة قياس سعة البطارية هي:',a:['GHz','mAh','GB','Hz'],c:1,w:'ميلي أمبير ساعي.'},
- {q:'معدل تحديث 120 Hz يعني:',a:['شحن أسرع','تمرير وحركة أنعم على الشاشة','صور أوضح بالكاميرا','شبكة أسرع'],c:1,w:'الشاشة تتجدد 120 مرة في الثانية.'},
- {q:'هل عدد الميغابكسل وحده يحدد جودة الصورة؟',a:['نعم دائماً','لا، المستشعر والمعالجة مهمان أيضاً','فقط في الليل','فقط للكاميرا الأمامية'],c:1,w:'الجودة نتيجة عدة عوامل.'}
+ {id:'102-1',t:'mcq',q:'ما الذي يحدد قدرة الهاتف على تشغيل عدة تطبيقات معاً دون بطء؟',a:['سعة البطارية','ذاكرة RAM','حجم الشاشة','عدد الكاميرات'],c:1,w:'RAM هي ذاكرة العمل.'},
+ {id:'102-2',t:'mcq',q:'وحدة قياس سعة البطارية هي:',a:['GHz','mAh','GB','Hz'],c:1,w:'ميلي أمبير ساعي.'},
+ {id:'102-3',t:'tf',q:'عدد الميغابكسل وحده يحدد جودة صورة الكاميرا.',c:1,w:'خطأ: المعالجة والمستشعر والوضع الليلي مهمة أيضاً.'},
+ {id:'102-4',t:'mcq',q:'ما ميزة شاشة AMOLED مقارنة بـ IPS؟',a:['أرخص دائماً','ألوان حقيقية وأسود عميق وسطوع أعلى','لا تحتاج شحناً','تدعم 5G'],c:1,w:'AMOLED تضيء كل بكسل وحده.'},
+ {id:'102-5',t:'scn',who:'طالب جامعي',q:'«أصوّر محاضراتي فيديو وأحفظ كل شيء على الهاتف.» أي خاصية تهمه أكثر؟',a:['تخزين كبير مثل 256GB','شاشة صغيرة','Dual SIM','شحن 10W'],c:0,w:'الفيديوهات تستهلك مساحة كبيرة.'},
+ {id:'102-6',t:'multi',q:'أي من هذه تتعلق بالبطارية والشحن؟ (اختر كل ما ينطبق)',a:['5100 mAh','33W','120Hz','IP68'],c:[0,1],w:'mAh للسعة و W لسرعة الشحن.'},
+ {id:'102-7',t:'tf',q:'هاتف 5G يعمل بشكل عادي بـ 4G في منطقة لا تغطيها شبكة 5G.',c:0,w:'صحيح، ويصبح جاهزاً عند وصول التغطية.'},
+ {id:'102-8',t:'mcq',q:'معيار IP68 / IP69K يعني أن الهاتف:',a:['يشحن لاسلكياً','مقاوم للماء والغبار','يدعم بطاقتين','أخف وزناً'],c:1,w:'معايير الحماية من الماء والغبار.'},
+ {id:'102-9',t:'scn',who:'أم لتلميذين',q:'«أريد جهازاً للدراسة ومشاهدة الدروس بشاشة كبيرة.» ماذا تقترح؟',a:['هاتف صغير','تابلت مثل Pad 10 بشاشة 10.1″','هاتف ألعاب','أي هاتف بكاميرا 100MP'],c:1,w:'الشاشة الكبيرة والبطارية الكبيرة تناسبان الدراسة.'}
  ]},
-{id:'m3',t:'التلفزيونات والأجهزة المنزلية',d:'دقة الشاشة، التلفزيون الذكي، المكيفات وتقنية Inverter وفئة الطاقة.',
+{id:'c201',code:'CND 201',t:'تشكيلة كوندور 80 و 5G',d:'80 Pro، GT 80 Pro، 80 Air، 80 Lite وسلسلة Nova 80: لمن يناسب كل هاتف.',min:30,cover:'gt80pro',
  L:[
- {t:'التلفزيون: الدقة والحجم',b:'<ul><li><b>HD</b> (<bdi dir="ltr">1366×768</bdi>)، <b>Full HD</b> (<bdi dir="ltr">1920×1080</bdi>)، <b>4K UHD</b> (<bdi dir="ltr">3840×2160</bdi>).</li><li>مسافة المشاهدة المريحة تقريباً 1.5 مرة قطر الشاشة لتلفاز 4K.</li><li>للغرف الكبيرة اقترح 50 إنش فما فوق.</li></ul>'},
- {t:'التلفزيون الذكي',b:'<ul><li><b>Smart TV / Android TV / Google TV</b>: تطبيقات مثل يوتيوب ونتفليكس مباشرة دون جهاز إضافي.</li><li><b>HDR</b> يحسّن التباين والألوان في المحتوى المتوافق.</li><li>اشرح منافذ HDMI و USB وإمكانية ربط الهاتف بالشاشة.</li></ul>'},
- {t:'المكيفات والطاقة',b:'<ul><li>القدرة تقاس بـ <b>BTU</b>: تقريباً 9000 BTU لغرفة 10 إلى 15 م²، و12000 BTU لغرفة 15 إلى 25 م².</li><li><b>Inverter</b>: يغيّر سرعة الضاغط بدل التشغيل والإيقاف، فيوفر الكهرباء ويقلل الضجيج.</li><li><b>فئة الطاقة</b> (A++ ،A+ ،A): كلما ارتفعت قلّ الاستهلاك.</li></ul>'}
+ {t:'الفئة العليا: <bdi>80 Pro</bdi> و <bdi>GT 80 Pro</bdi>',img:'80pro',b:'<p><b><bdi>80 Pro</bdi></b>: شاشة <bdi>3D AMOLED</bdi> بتردد <bdi>120Hz</bdi> وسطوع <bdi>1500 nits</bdi>، أنحف هاتف في التشكيلة (<bdi>6.88mm</bdi>)، ومقاوم <bdi>IP68</bdi> و<bdi>IP69K</bdi>. لمن؟ من يريد هاتفاً فاخراً ونحيفاً.</p><p><b><bdi>GT 80 Pro</bdi></b>: نفس الشاشة، مع إضاءة <bdi>AI Light</bdi> وتصميم رياضي. لمن؟ اللاعبون والشباب.</p>'},
+ {t:'هواتف <bdi>5G</bdi>: <bdi>80 Air</bdi> و <bdi>80 Lite</bdi>',img:'80air',b:'<p><b><bdi>80 Air 5G</bdi></b>: معالج <bdi>6nm</bdi>، بطارية <bdi>6200mAh</bdi> تكفي أكثر من يومين، شاشة <bdi>AMOLED 120Hz</bdi>، وسماكة <bdi>7.8mm</bdi>.</p><p><b><bdi>80 Lite 5G</bdi></b>: مدخل الـ <bdi>5G</bdi> بأقل ميزانية، شاشة <bdi>120Hz</bdi>. لمن؟ الطلبة والشباب.</p>'},
+ {t:'سلسلة <bdi>Nova 80</bdi>',img:'nova80',b:'<ul><li><b><bdi>Nova 80 Pro</bdi></b>: شاشة ثانية دائرية <bdi>1.1″</bdi> للوقت والإشعارات، وكاميرا <bdi>48MP</bdi>. لمحبي السيلفي والتميّز.</li><li><b><bdi>Nova 80</bdi></b>: مقاومة <bdi>IP68/IP69K</bdi> وتصوير تحت الماء. للعمال في الميدان والرياضيين.</li><li><b><bdi>Nova 80i</bdi></b>: ذاكرة <bdi>256GB</bdi> بسعر اقتصادي وشاشة <bdi>6.88″</bdi>.</li><li><b><bdi>Nova 80A</bdi></b>: أرخص هاتف في السلسلة 80، لأول هاتف وكبار السن.</li></ul>'}
  ],
  Q:[
- {q:'ما دقة شاشة 4K UHD؟',a:['1366×768','1920×1080','3840×2160','1280×720'],c:2,w:'4K تعني حوالي 4000 بكسل أفقياً.'},
- {q:'ما فائدة تقنية Inverter في المكيف؟',a:['تبريد أسرع فقط','توفير الكهرباء وتقليل الضجيج','تشغيل بدون كهرباء','تنقية الماء'],c:1,w:'الضاغط يعمل بسرعة متغيرة.'},
- {q:'غرفة مساحتها 20 م². أي قدرة مكيف تناسبها تقريباً؟',a:['9000 BTU','12000 BTU','24000 BTU','5000 BTU'],c:1,w:'12000 BTU لغرفة 15 إلى 25 م² تقريباً.'},
- {q:'ماذا يعني Smart TV للزبون؟',a:['شاشة أكبر','تطبيقات الإنترنت مباشرة على التلفاز','صوت أقوى','استهلاك أقل'],c:1,w:'لا حاجة لجهاز إضافي.'},
- {q:'فئة طاقة A++ مقارنة بـ A:',a:['تستهلك أكثر','تستهلك أقل','نفس الاستهلاك','لا علاقة لها بالاستهلاك'],c:1,w:'كلما ارتفعت الفئة قلّ الاستهلاك.'}
+ {id:'201-1',t:'img',img:'80air',q:'ما اسم هذا الهاتف؟',a:['80 Air 5G','Nova 80i','80 Pro','Nova 70s'],c:0,w:'80 Air 5G بكاميرتين في وحدة مستطيلة.'},
+ {id:'201-2',t:'pick',q:'أين صورة GT 80 Pro؟',a:[{img:'gt80pro',l:'A'},{img:'nova80',l:'B'},{img:'80lite',l:'C'},{img:'nova80i',l:'D'}],c:0,w:'GT 80 Pro بتصميم رياضي وإضاءة AI Light.'},
+ {id:'201-3',t:'mcq',q:'أي هاتف يأتي ببطارية 6200mAh تكفي أكثر من يومين؟',a:['Nova 80i','80 Air 5G','80 Pro','Nova 80A'],c:1,w:'80 Air 5G مع معالج 6nm.'},
+ {id:'201-4',t:'scn',who:'عامل بناء',q:'«أعمل في الورشة، الغبار والماء في كل مكان، وميزانيتي متوسطة.» ماذا تقترح؟',a:['Nova 80 المقاوم IP68/IP69K','Nova 80A','80 Lite 5G','Nova 80i'],c:0,w:'Nova 80 مقاوم للماء والغبار ويصوّر تحت الماء.'},
+ {id:'201-5',t:'tf',q:'80 Pro و GT 80 Pro يشتركان في نفس نوع الشاشة: AMOLED بتردد 120Hz.',c:0,w:'صحيح، والفرق في تصميم GT وإضاءة AI Light.'},
+ {id:'201-6',t:'img',img:'nova80pro',q:'هذا الهاتف فيه شاشة ثانية دائرية على الظهر. ما اسمه؟',a:['Nova 80 Pro','80 Pro','Mate 70','Nova 80'],c:0,w:'Nova 80 Pro بشاشة دائرية 1.1″.'},
+ {id:'201-7',t:'scn',who:'طالبة',q:'«أريد 5G لكن ميزانيتي صغيرة.» أي هاتف تقترح؟',a:['80 Lite 5G','80 Pro','GT 80 Pro','Nova 80 Pro'],c:0,w:'80 Lite 5G هو مدخل 5G في التشكيلة.'},
+ {id:'201-8',t:'multi',q:'أي هذه الهواتف تدعم 5G؟ (اختر كل ما ينطبق)',a:['80 Air','80 Lite','Nova 80i','Nova 80'],c:[0,1],w:'80 Air و 80 Lite هما هاتفا 5G في التشكيلة.'},
+ {id:'201-9',t:'mcq',q:'ما أرخص هاتف في السلسلة 80؟',a:['Nova 80A','Nova 80 Pro','80 Lite 5G','80 Air 5G'],c:0,w:'Nova 80A لأول هاتف وكبار السن.'}
+ ]},
+{id:'c202',code:'CND 202',t:'سلسلة Nova 70 والتابلت Pad 10',d:'Mate 70، GT 70، Nova 70 Pro و Nova 70 و 70s و 70i و 70 SE، ثم التابلت Pad 10 وهاتف A5.',min:30,cover:'mate70',
+ L:[
+ {t:'القمة في السلسلة 70: <bdi>Mate 70</bdi> و <bdi>GT 70</bdi>',img:'mate70',b:'<p><b><bdi>Mate 70</bdi></b>: كاميرا <bdi>100MP</bdi> وأمامية <bdi>32MP</bdi>، رام <bdi>16GB</bdi> (<bdi>8+8</bdi>) و<bdi>256GB</bdi>، وشاشة ثانية <bdi>1.2″</bdi> للسيلفي بالكاميرا الخلفية. لمحبي التصوير.</p><p><b><bdi>GT 70</bdi></b>: كاميرا <bdi>100MP</bdi>، <bdi>HyperEngine</bdi> للألعاب، إضاءة <bdi>AI Light</bdi> وشحن <bdi>30W</bdi>. للاعبين والشباب.</p>'},
+ {t:'<bdi>Nova 70</bdi> بنسخها',img:'nova70',b:'<ul><li><b><bdi>Nova 70 Pro</bdi></b>: شاشة ثانية <bdi>1.2″</bdi> وسيلفي <bdi>32MP</bdi>. لمحبي السيلفي ووسائل التواصل.</li><li><b><bdi>Nova 70</bdi></b>: شاشة ثانية لرؤية المكالمات دون فتح الهاتف، <bdi>256GB</bdi> وكاميرا <bdi>50MP</bdi>.</li><li><b><bdi>Nova 70s</bdi></b>: معالج <bdi>Helio G81</bdi> وألوان عصرية.</li><li><b><bdi>Nova 70i</bdi></b>: كاميرا <bdi>50MP</bdi> وشاشة <bdi>90Hz</bdi> بسعر مناسب.</li><li><b><bdi>Nova 70 SE</bdi></b>: <bdi>128GB</bdi> و<bdi>90Hz</bdi>، لأول هاتف.</li></ul>'},
+ {t:'التابلت <bdi>Pad 10</bdi> وهاتف <bdi>A5</bdi>',img:'pad10',b:'<p><b><bdi>Pad 10</bdi></b>: شاشة <bdi>10.1″</bdi> للدراسة والفيديو، بطارية <bdi>7380mAh</bdi>، <bdi>Android 16</bdi>، وذاكرة تتوسع ببطاقة. لمن؟ التلاميذ والعائلات.</p><p><b><bdi>A5</bdi></b>: سعر الدخول، هاتف ثانٍ للأطفال وكبار السن.</p>'}
+ ],
+ Q:[
+ {id:'202-1',t:'img',img:'mate70',q:'ما اسم هذا الهاتف؟',a:['Mate 70','GT 70','Nova 70','Nova 70i'],c:0,w:'Mate 70 بكاميرا 100MP وشاشة ثانية.'},
+ {id:'202-2',t:'pick',q:'أين صورة التابلت Pad 10؟',a:[{img:'nova70se',l:'A'},{img:'pad10',l:'B'},{img:'a5',l:'C'},{img:'nova70s',l:'D'}],c:1,w:'Pad 10 تابلت بشاشة 10.1″.'},
+ {id:'202-3',t:'mcq',q:'أي هاتفين في السلسلة 70 يأتيان بكاميرا 100MP؟',a:['Mate 70 و GT 70','Nova 70 و Nova 70i','Nova 70s و Nova 70 SE','Nova 70 Pro و A5'],c:0,w:'Mate 70 و GT 70.'},
+ {id:'202-4',t:'scn',who:'شابة تحب السيلفي',q:'«أهم شيء عندي صور السيلفي ومشاركتها.» ماذا تقترح من السلسلة 70؟',a:['Nova 70 Pro بسيلفي 32MP','Nova 70 SE','A5','Pad 10'],c:0,w:'Nova 70 Pro موجّه لمحبي السيلفي.'},
+ {id:'202-5',t:'tf',q:'بطارية التابلت Pad 10 سعتها 7380mAh.',c:0,w:'صحيح، مناسبة لساعات الدراسة والفيديو.'},
+ {id:'202-6',t:'img',img:'gt70',q:'هذا الهاتف موجّه للاعبين مع HyperEngine. ما اسمه؟',a:['GT 70','Mate 70','Nova 70 Pro','80 Lite'],c:0,w:'GT 70 للألعاب.'},
+ {id:'202-7',t:'scn',who:'رجل يشتري لوالده',q:'«أريد هاتفاً بسيطاً ورخيصاً لأبي للمكالمات فقط.» ماذا تقترح؟',a:['A5','Mate 70','GT 70','Nova 70 Pro'],c:0,w:'A5 سعر الدخول، مناسب كهاتف ثانٍ أو لكبار السن.'},
+ {id:'202-8',t:'multi',q:'أي من هذه الهواتف فيها شاشة ثانية على الظهر؟ (اختر كل ما ينطبق)',a:['Mate 70','Nova 70','Nova 70 SE','A5'],c:[0,1],w:'Mate 70 و Nova 70 (و Nova 70 Pro) فيها شاشة ثانية 1.2″.'}
+ ]},
+{id:'c301',code:'CND 301',t:'الرد على اعتراضات الزبون',d:'طريقة احترافية للرد على السعر والمقارنة والشك، مع أمثلة حقيقية من تشكيلة كوندور.',min:30,cover:'nova80pro',
+ L:[
+ {t:'طريقة الرد في 4 خطوات',b:'<ol><li><b>استمع</b> للاعتراض كاملاً دون مقاطعة.</li><li><b>تفهّم</b>: «معك حق أن تسأل عن هذا».</li><li><b>أجب بفائدة</b>: حوّل الاعتراض إلى ما يربحه الزبون.</li><li><b>اقترح بديلاً</b> إن كان الاعتراض حقيقياً: هاتف آخر في التشكيلة يناسبه أكثر.</li></ol><p>لا تتجادل ولا تنتقد المنافسين.</p>'},
+ {t:'اعتراضات السعر والمواصفات',b:'<ul><li>«السعر مرتفع» ← قارن ما يأخذه: شاشة <bdi>AMOLED 120Hz</bdi>، مقاومة <bdi>IP69K</bdi>، <bdi>256GB</bdi>؛ أو اقترح نسخة الذاكرة الأصغر.</li><li>«الشحن بطيء» (<bdi>80 Air</bdi>) ← شحنة واحدة تكفي يومين.</li><li>«الكاميرا <bdi>16MP</bdi> فقط» ← صوّر أمامه وأره النتيجة.</li></ul>'},
+ {t:'الاقتراح البديل الذكي',b:'<ul><li>«<bdi>64GB</bdi> قليلة» على <bdi>80 Lite</bdi> ← انقل الصور للسحابة، أو اقترح <bdi>80 Air</bdi> بـ <bdi>128GB</bdi>.</li><li>«الرام <bdi>3GB</bdi> فقط» على <bdi>Nova 80i</bdi> ← نظام <bdi>Android Go</bdi> الخفيف مع رام افتراضية؛ وللألعاب <bdi>Nova 80</bdi>.</li><li>«الكاميرا <bdi>13MP</bdi>» على <bdi>Nova 70 SE</bdi> ← بفرق صغير <bdi>Nova 70i</bdi> بكاميرا <bdi>50MP</bdi>.</li></ul>'}
+ ],
+ Q:[
+ {id:'301-1',t:'mcq',q:'ما أول خطوة عند سماع اعتراض الزبون؟',a:['الرد فوراً بالمواصفات','الاستماع للاعتراض كاملاً دون مقاطعة','تخفيض السعر','الحديث عن المنافس'],c:1,w:'الاستماع أولاً يجعل الزبون يشعر بالاحترام.'},
+ {id:'301-2',t:'scn',who:'زبون أمام 80 Air',q:'«الشحن يأخذ أكثر من ساعتين، هذا كثير!» ما أفضل رد؟',a:['هذا صحيح، لا أنصحك به','شحنة واحدة تكفيك يومين، فتشحن مرة كل يومين بدل كل يوم','كل الهواتف هكذا','اشترِ شاحناً آخر'],c:1,w:'نحوّل الاعتراض إلى فائدة البطارية الكبيرة.'},
+ {id:'301-3',t:'scn',who:'زبونة أمام 80 Lite',q:'«64GB قليلة لصوري.» ما الرد الأنسب؟',a:['هذا يكفي للجميع','يمكن نقل الصور للسحابة، وإن كنت تحتاجين أكثر فـ 80 Air فيه 128GB','احذفي صورك القديمة','لا يوجد حل'],c:1,w:'نجيب ثم نقترح بديلاً حقيقياً من التشكيلة.'},
+ {id:'301-4',t:'tf',q:'عند الرد على الاعتراض، من الجيد انتقاد هواتف المنافسين لإقناع الزبون.',c:1,w:'خطأ: لا ننتقد المنافسين، نركّز على قيمة هاتفنا.'},
+ {id:'301-5',t:'scn',who:'زبون أمام Nova 80',q:'«الكاميرا 16MP فقط.» ما الرد الأفضل؟',a:['الميزة هنا المتانة والتصوير تحت الماء، ولكاميرا أعلى أقترح Nova 80 Pro بـ 48MP','16MP كافية لا تقلق','الكاميرا لا تهم','كل الكاميرات متشابهة'],c:0,w:'نوضح الميزة الحقيقية ونقترح بديلاً.'},
+ {id:'301-6',t:'scn',who:'زبون أمام 80 Pro',q:'«السعر مرتفع.» ما الرد المناسب؟',a:['أخفّض لك السعر','قارن ما تأخذه: AMOLED 120Hz، مقاومة IP69K و256GB؛ أو نسخة 128GB أقل سعراً','اشترِ هاتفاً أرخص من محل آخر','هذا السعر للجميع'],c:1,w:'نبرز القيمة ثم نقدّم خياراً بديلاً من نفس الهاتف.'},
+ {id:'301-7',t:'multi',q:'أي من هذه خطوات صحيحة في الرد على الاعتراض؟ (اختر كل ما ينطبق)',a:['الاستماع','التفهّم','الجدال','اقتراح بديل'],c:[0,1,3],w:'استمع، تفهّم، أجب بفائدة، واقترح بديلاً. لا جدال.'},
+ {id:'301-8',t:'scn',who:'زبون أمام GT 70',q:'«الهاتف ليس 5G.» ما الرد الأنسب؟',a:['5G غير مهم','للـ 5G أقترح 80 Air، أما GT 70 فيتفوق بكاميرا 100MP وشحن 30W','كل الهواتف 5G','انتظر النسخة القادمة'],c:1,w:'نحترم الحاجة ونقترح البديل المناسب.'}
  ]}
 ];
-const PRODUCTS=[{"k": "80pro", "n": "80 Pro", "img": "catalog/80pro-1.webp", "price": 38900, "sp": [["الشاشة", "AMOLED · 6.78″ · 2400×1080 · 120 Hz"], ["المعالج", "Helio G99 · MT6789V/CDZA"], ["الذاكرة", "8GB RAM · 256GB"], ["البطارية", "5100 mAh · 33 W"], ["الكاميرا", "50 MP + 0.08 MP · أمامية 32 MP"], ["الشبكة والنظام", "4G · Android 15"]], "usp": ["شاشة 3D AMOLED بتردد 120Hz وسطوع 1500 nits: ألوان حقيقية ورؤية واضحة تحت الشمس", "أنحف هاتف في التشكيلة (6.88mm) ومقاوم للماء IP68 وIP69K", "حتى 24GB رام (8+16) و256GB، مع شحن 33W"], "str": ["PWM 1920Hz: وميض أقل وراحة للعين في الإضاءة المنخفضة", "بصمة فوق صوتية أسرع بـ 50% وتعمل باليد المبللة (+30%)", "شاشة خلفية ذكية للإشعارات والصور الشخصية بالكاميرا الخلفية", "AlifOS وتطبيق هداية مدمجان"], "obj": ["«المعالج ليس من فئة الهواتف الرائدة الأغلى» => Helio G100 مع 24GB رام يكفي الألعاب والتعدد بسلاسة، والزبون يدفع مقابل الشاشة والتصميم والمقاومة التي لا يجدها بهذا السعر", "«38 000 دج سعر مرتفع» => قارن ما يأخذه: AMOLED 120Hz، IP69K، شاشة مزدوجة، 256GB وبصمة داخل الشاشة؛ أو اقترح نسخة 128GB بـ 34 000 دج"], "target": "من يريد هاتفاً فاخراً ونحيفاً: الموظفون، صنّاع المحتوى، ومحبو التصميم", "cat": "الفئة العليا"}, {"k": "gt80pro", "n": "GT 80 Pro", "img": "catalog/gt80pro-1.webp", "price": 0, "sp": [["الشاشة", "AMOLED · 6.78″ · 2400×1080 · 120 Hz"], ["المعالج", "Helio G99 · MT6789V/CDZA"], ["الذاكرة", "8GB RAM · 256GB"], ["البطارية", "5100 mAh · 30 W"], ["الكاميرا", "50 MP + 0.08 MP · أمامية 32 MP"], ["الشبكة والنظام", "4G · Android 15"]], "usp": ["شاشة 3D AMOLED بتردد 120Hz وسطوع 1500 nits مثالية للألعاب", "24GB رام (8+16) و256GB مع Helio G100", "إضاءة AI Light وتصميم GT مميّز، مقاوم IP68 وIP69K"], "str": ["PWM 1920Hz: راحة للعين في الألعاب الطويلة", "بطارية 5100mAh مع شحن 33W", "كاميرا 50MP بوضع التصوير تحت الماء", "AlifOS وتطبيق هداية مدمجان"], "obj": ["«ما الفرق مع 80 Pro؟» => نفس الشاشة والمعالج، لكن GT 80 Pro يأتي دائماً بـ 24GB/256GB وإضاءة AI Light وتصميم رياضي للاعبين", "«المعالج ليس من الفئة الرائدة» => Helio G100 مع 24GB رام يشغّل الألعاب الشائعة بسلاسة، والزبون يحصل على شاشة AMOLED ومقاومة IP69K بهذا السعر"], "target": "اللاعبون والشباب ومحبو التصميم الرياضي", "cat": "الفئة العليا"}, {"k": "80air", "n": "80 Air 5G", "img": "catalog/80air-2.webp", "price": 29900, "sp": [["الشاشة", "AMOLED · 6.78″ · 2436×1080 · 120 Hz"], ["المعالج", "T765 (8200)"], ["الذاكرة", "8GB RAM · 128GB"], ["البطارية", "6200 mAh · 10 W"], ["الكاميرا", "16 MP + 0.08 MP · أمامية 8 MP"], ["الشبكة والنظام", "5G · Android 16"]], "usp": ["5G بمعالج 6nm حديث: إنترنت أسرع وبدون سخونة", "بطارية 6200mAh: أكثر من يومين، 22 ساعة فيديو، 8 ساعات ألعاب", "شاشة AMOLED FHD+ بتردد 120Hz وزجاج Panda Glass"], "str": ["نواتان A76 للألعاب و6 نوى A55 للتعدد بدون بطء", "معالج 6nm = استهلاك أقل للبطارية وحرارة أقل", "تصميم نحيف 7.8mm رغم البطارية الكبيرة"], "obj": ["«الشحن يأخذ وقتاً (حوالي 2h20)» => شحنة واحدة تكفي يومين؛ الزبون يشحن مرة كل يومين بدل مرة في اليوم", "«الكاميرا 16MP فقط» => الصورة تعتمد على المعالجة لا على عدد الميغابكسل؛ صوّر أمامه وأره النتيجة على شاشة AMOLED", "«لا توجد تغطية 5G في منطقتي» => الهاتف يعمل بـ 4G بشكل عادي، ويصبح جاهزاً للـ 5G عند وصولها؛ هاتف لسنوات"], "target": "الشباب، محبو الفيديو والألعاب، ومن يريد هاتفاً جاهزاً للمستقبل", "cat": "5G"}, {"k": "80lite", "n": "80 Lite 5G", "img": "catalog/80lite-1.webp", "price": 22400, "sp": [["الشاشة", "IPS · 6.67″ · 120 Hz · Panda Glass"], ["المعالج", "Unisoc T765 · 6nm"], ["الذاكرة", "4GB RAM · 64GB"], ["البطارية", "5000 mAh"], ["الكاميرا", "13 MP · أمامية 5 MP"], ["الشبكة والنظام", "5G · Android 16"]], "usp": ["5G بسعر 21 500 دج", "شاشة 6.67″ بتردد 120Hz وزجاج Panda Glass", "Android 16 وضمان 24 شهراً"], "str": ["نفس معالج 80 Air (T765 · 6nm)", "بطارية 5000mAh", "بصمة جانبية سريعة"], "obj": ["«64GB قليلة» => الصور والفيديو يمكن نقلها للسحابة؛ ومن يحتاج ذاكرة أكبر اقترح عليه 80 Air (128GB)", "«شاشة IPS وليست AMOLED» => بتردد 120Hz وهو نادر في هذا السعر، وAMOLED موجودة في 80 Air"], "target": "من يريد 5G بأقل ميزانية: الطلبة والشباب", "cat": "5G"}, {"k": "nova80pro", "n": "Nova 80 Pro", "img": "catalog/nova80pro-1.webp", "price": 23700, "sp": [["الشاشة", "IPS · 6.67″ · 720×1600 · 90 Hz"], ["المعالج", "Helio G85 · MT6769V/CBZA"], ["الذاكرة", "6GB RAM · 128GB"], ["البطارية", "5100 mAh · 18 W"], ["الكاميرا", "48 MP + 0.08 MP + 0.08 MP · أمامية 8 MP"], ["الشبكة والنظام", "4G · Android 15"]], "usp": ["شاشة ثانية دائرية 1.1″: الوقت، البطارية، الخطوات، المكالمات والإشعارات", "سيلفي بالكاميرا الخلفية 48MP مع معاينة على الشاشة الثانية", "مقاوم للماء والغبار IP68 وIP69K مع وضع التصوير تحت الماء"], "str": ["عشرات واجهات الساعة وملصقات حيوانات متحركة على الشاشة الثانية", "التصوير بالإيماءات: ابتسامة أو عدّ تنازلي", "شاشة HAA مريحة للعين"], "obj": ["«الشاشة HD+ وليست FHD» => شاشة HAA مريحة للعين واستهلاك أقل للبطارية؛ ومن يريد AMOLED اقترح 80 Pro"], "target": "الشباب ومحبو السيلفي والتميّز", "cat": "Nova 80"}, {"k": "nova80", "n": "Nova 80", "img": "catalog/nova80-1.webp", "price": 20400, "sp": [["الشاشة", "IPS · 6.67″ · 720×1600 · 90 Hz"], ["المعالج", "Helio G85 · MT6769V/CBZA"], ["الذاكرة", "4GB RAM · 128GB"], ["البطارية", "5100 mAh · 10 W"], ["الكاميرا", "16 MP + 0.08 MP + 0.08 MP · أمامية 8 MP"], ["الشبكة والنظام", "4G · Android 15"]], "usp": ["مقاومة حقيقية للماء والغبار IP68/IP69K مع تصوير تحت الماء", "تصميم نحيف 7.8mm وخفيف 198g", "بطارية 5100mAh وشحن 18W"], "str": ["نادر أن تجد IP69K في هذه الفئة السعرية", "يتحمل ظروفاً قاسية من 40- إلى 60+ درجة", "أربعة ألوان"], "obj": ["«الكاميرا 16MP» => الميزة هنا هي التصوير تحت الماء والمتانة؛ لكاميرا أعلى اقترح Nova 80 Pro (48MP)"], "target": "العمال في الميدان، الرياضيون، الصيادون، ومن يعيش في ظروف صعبة", "cat": "Nova 80"}, {"k": "nova80i", "n": "Nova 80i", "img": "catalog/nova80i-1.webp", "price": 18400, "sp": [["الشاشة", "IPS · 6.88″ · 720×1640 · 60 Hz"], ["المعالج", "SC9863A1_T603 · up to 1.6 GHz"], ["الذاكرة", "3GB RAM · 256GB"], ["البطارية", "5100 mAh · 10 W"], ["الكاميرا", "16 MP · أمامية 5 MP"], ["الشبكة والنظام", "4G · Android 15 Go"]], "usp": ["ذاكرة 256GB بسعر هاتف اقتصادي", "أكبر شاشة في الفئة: 6.88″", "بطارية 5100mAh ومضخّم إشارة بالذكاء الاصطناعي"], "str": ["مناسب لمن يملأ ذاكرته بسرعة (واتساب، فيديو)", "يعمل في الحر والبرد الشديدين"], "obj": ["«الرام 3GB فقط» => 3GB + 5GB افتراضية مع Android 15 Go الخفيف، كافية للاستعمال اليومي؛ للألعاب اقترح Nova 80"], "target": "من يريد ذاكرة كبيرة بميزانية محدودة، كبار السن، الاستعمال اليومي", "cat": "Nova 80"}, {"k": "pad10", "n": "Pad 10", "img": "catalog/pad10.webp", "price": 17800, "sp": [["الشاشة", "IPS Incell · 10.1″ · 800×1280 · 60 Hz"], ["المعالج", "MTK G36 · 4×2.2 + 4×1.8 GHz"], ["الذاكرة", "4GB RAM · 64GB"], ["البطارية", "7380 mAh · 10 W"], ["الكاميرا", "5 MP · أمامية 2 MP"], ["الشبكة والنظام", "Android 16"]], "usp": ["شاشة 10.1″ للدراسة والفيديو", "بطارية 7380mAh", "Android 16 وذاكرة حتى 1TB بالبطاقة"], "str": [], "obj": [], "target": "التلاميذ والعائلات", "cat": "لوحة"}];
-const GLOSS=[['mAh','سعة البطارية'],['GB','وحدة الذاكرة والتخزين'],['GHz','تردد المعالج'],['Hz','عدد مرات تحديث الشاشة في الثانية'],['HDR','تباين وألوان أفضل'],['BTU','قدرة التبريد للمكيف'],['Inverter','ضاغط بسرعة متغيرة يوفر الطاقة'],['Dual SIM','شريحتان في هاتف واحد'],['4K UHD','دقة 3840×2160 بكسل'],['NFC','الدفع والاتصال باللمس']];
-const P=k=>PRODUCTS.find(p=>p.k===k);
-const pimg=k=>`<img src="${P(k).img}" alt="${P(k).n}" loading="lazy">`;
-MODS.push({id:'m4',t:'تشكيلة هواتف كوندور الحالية',d:'تعرّف على الهواتف الحالية: لمن يناسب كل هاتف، ونقاط قوته، وكيف ترد على اعتراضات الزبون.',
- L:[
- {t:'الفئة العليا: <bdi>80 Pro</bdi> و <bdi>GT 80 Pro</bdi>',b:`${pimg('80pro')}<p><b><bdi>80 Pro</bdi></b>: ${P('80pro').usp.join('. ')}.</p><p><b>لمن؟</b> ${P('80pro').target}.</p><p><b><bdi>GT 80 Pro</bdi></b>: ${P('gt80pro').usp[2]}. <b>لمن؟</b> ${P('gt80pro').target}.</p>`},
- {t:'هواتف <bdi>5G</bdi>: <bdi>80 Air</bdi> و <bdi>80 Lite</bdi>',b:`${pimg('80air')}<p><b><bdi>80 Air 5G</bdi></b>: ${P('80air').usp.join('. ')}.</p><p><b><bdi>80 Lite 5G</bdi></b>: ${P('80lite').usp.join('. ')}.</p><p><b>لمن؟</b> 80 Air: ${P('80air').target}. 80 Lite: ${P('80lite').target}.</p>`},
- {t:'سلسلة <bdi>Nova 80</bdi>',b:`${pimg('nova80')}<ul><li><b><bdi>Nova 80 Pro</bdi></b>: ${P('nova80pro').usp[0]}. لمن؟ ${P('nova80pro').target}.</li><li><b><bdi>Nova 80</bdi></b>: ${P('nova80').usp[0]}. لمن؟ ${P('nova80').target}.</li><li><b><bdi>Nova 80i</bdi></b>: ${P('nova80i').usp[0]}. لمن؟ ${P('nova80i').target}.</li></ul>`}
- ],
- Q:[
- {q:'أي هاتف يأتي ببطارية 6200mAh تكفي أكثر من يومين؟',a:['Nova 80i','80 Air 5G','80 Pro','Pad 10'],c:1,w:'80 Air 5G: بطارية 6200mAh مع معالج 6nm.'},
- {q:'زبون يعمل في الميدان ويريد هاتفاً مقاوماً للماء والغبار بسعر متوسط. ماذا تقترح؟',a:['Nova 80','Pad 10','80 Lite 5G','Nova 80i'],c:0,w:'Nova 80 مقاوم IP68/IP69K ويصوّر تحت الماء.'},
- {q:'ما الذي يميّز GT 80 Pro عن 80 Pro؟',a:['شاشة أصغر','إضاءة AI Light وتصميم رياضي للاعبين','لا يدعم AMOLED','بطارية أصغر بكثير'],c:1,w:'نفس الشاشة والمعالج، مع تصميم GT للاعبين.'},
- {q:'زبون يريد 5G بأقل ميزانية. أي هاتف تقترح؟',a:['80 Lite 5G','80 Pro','GT 80 Pro','Nova 80 Pro'],c:0,w:'80 Lite 5G هو مدخل 5G في التشكيلة.'},
- {q:'ما نوع شاشة 80 Pro؟',a:['IPS HD+ بتردد 60Hz','AMOLED بتردد 120Hz','LCD بتردد 90Hz','Incell HD+'],c:1,w:'3D AMOLED بتردد 120Hz وسطوع عالٍ.'}
- ]});
-const PASS=70;
-const CODES={m1:'CND 101',m2:'CND 102',m3:'CND 201',m4:'CND 202'};
-const MIN={m1:20,m2:25,m3:25,m4:30};
-let S={name:'',latin:'',res:{},certs:{}};
-try{const r=localStorage.getItem('shahadati');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem('shahadati',JSON.stringify(S))}catch(e){}};
+if(typeof module!=='undefined')module.exports={SOURCE,IMG};
+
+/*SOURCE-END*/
+const PRODUCTS=[{"k": "80pro", "n": "80 Pro", "img": "catalog/80pro-1.webp", "price": 38900, "sp": [["الشاشة", "AMOLED · 6.78″ · 2400×1080 · 120 Hz"], ["المعالج", "Helio G99 · MT6789V/CDZA"], ["الذاكرة", "8GB RAM · 256GB"], ["البطارية", "5100 mAh · 33 W"], ["الكاميرا", "50 MP + 0.08 MP · أمامية 32 MP"], ["الشبكة والنظام", "4G · Android 15"]], "usp": ["شاشة 3D AMOLED بتردد 120Hz وسطوع 1500 nits: ألوان حقيقية ورؤية واضحة تحت الشمس", "أنحف هاتف في التشكيلة (6.88mm) ومقاوم للماء IP68 وIP69K", "حتى 24GB رام (8+16) و256GB، مع شحن 33W"], "str": ["PWM 1920Hz: وميض أقل وراحة للعين في الإضاءة المنخفضة", "بصمة فوق صوتية أسرع بـ 50% وتعمل باليد المبللة (+30%)", "شاشة خلفية ذكية للإشعارات والصور الشخصية بالكاميرا الخلفية", "AlifOS وتطبيق هداية مدمجان"], "obj": ["«المعالج ليس من فئة الهواتف الرائدة الأغلى» => Helio G100 مع 24GB رام يكفي الألعاب والتعدد بسلاسة، والزبون يدفع مقابل الشاشة والتصميم والمقاومة التي لا يجدها بهذا السعر", "«38 000 دج سعر مرتفع» => قارن ما يأخذه: AMOLED 120Hz، IP69K، شاشة مزدوجة، 256GB وبصمة داخل الشاشة؛ أو اقترح نسخة 128GB بـ 34 000 دج"], "target": "من يريد هاتفاً فاخراً ونحيفاً: الموظفون، صنّاع المحتوى، ومحبو التصميم", "cat": "الفئة العليا"}, {"k": "gt80pro", "n": "GT 80 Pro", "img": "catalog/gt80pro-1.webp", "price": 0, "sp": [["الشاشة", "AMOLED · 6.78″ · 2400×1080 · 120 Hz"], ["المعالج", "Helio G99 · MT6789V/CDZA"], ["الذاكرة", "8GB RAM · 256GB"], ["البطارية", "5100 mAh · 30 W"], ["الكاميرا", "50 MP + 0.08 MP · أمامية 32 MP"], ["الشبكة والنظام", "4G · Android 15"]], "usp": ["شاشة 3D AMOLED بتردد 120Hz وسطوع 1500 nits مثالية للألعاب", "24GB رام (8+16) و256GB مع Helio G100", "إضاءة AI Light وتصميم GT مميّز، مقاوم IP68 وIP69K"], "str": ["PWM 1920Hz: راحة للعين في الألعاب الطويلة", "بطارية 5100mAh مع شحن 33W", "كاميرا 50MP بوضع التصوير تحت الماء", "AlifOS وتطبيق هداية مدمجان"], "obj": ["«ما الفرق مع 80 Pro؟» => نفس الشاشة والمعالج، لكن GT 80 Pro يأتي دائماً بـ 24GB/256GB وإضاءة AI Light وتصميم رياضي للاعبين", "«المعالج ليس من الفئة الرائدة» => Helio G100 مع 24GB رام يشغّل الألعاب الشائعة بسلاسة، والزبون يحصل على شاشة AMOLED ومقاومة IP69K بهذا السعر"], "target": "اللاعبون والشباب ومحبو التصميم الرياضي", "cat": "الفئة العليا"}, {"k": "80air", "n": "80 Air 5G", "img": "catalog/80air-2.webp", "price": 29900, "sp": [["الشاشة", "AMOLED · 6.78″ · 2436×1080 · 120 Hz"], ["المعالج", "T765 (8200)"], ["الذاكرة", "8GB RAM · 128GB"], ["البطارية", "6200 mAh · 10 W"], ["الكاميرا", "16 MP + 0.08 MP · أمامية 8 MP"], ["الشبكة والنظام", "5G · Android 16"]], "usp": ["5G بمعالج 6nm حديث: إنترنت أسرع وبدون سخونة", "بطارية 6200mAh: أكثر من يومين، 22 ساعة فيديو، 8 ساعات ألعاب", "شاشة AMOLED FHD+ بتردد 120Hz وزجاج Panda Glass"], "str": ["نواتان A76 للألعاب و6 نوى A55 للتعدد بدون بطء", "معالج 6nm = استهلاك أقل للبطارية وحرارة أقل", "تصميم نحيف 7.8mm رغم البطارية الكبيرة"], "obj": ["«الشحن يأخذ وقتاً (حوالي 2h20)» => شحنة واحدة تكفي يومين؛ الزبون يشحن مرة كل يومين بدل مرة في اليوم", "«الكاميرا 16MP فقط» => الصورة تعتمد على المعالجة لا على عدد الميغابكسل؛ صوّر أمامه وأره النتيجة على شاشة AMOLED", "«لا توجد تغطية 5G في منطقتي» => الهاتف يعمل بـ 4G بشكل عادي، ويصبح جاهزاً للـ 5G عند وصولها؛ هاتف لسنوات"], "target": "الشباب، محبو الفيديو والألعاب، ومن يريد هاتفاً جاهزاً للمستقبل", "cat": "5G"}, {"k": "80lite", "n": "80 Lite 5G", "img": "catalog/80lite-1.webp", "price": 22400, "sp": [["الشاشة", "IPS · 6.67″ · 120 Hz · Panda Glass"], ["المعالج", "Unisoc T765 · 6nm"], ["الذاكرة", "4GB RAM · 64GB"], ["البطارية", "5000 mAh"], ["الكاميرا", "13 MP · أمامية 5 MP"], ["الشبكة والنظام", "5G · Android 16"]], "usp": ["5G بسعر 21 500 دج", "شاشة 6.67″ بتردد 120Hz وزجاج Panda Glass", "Android 16 وضمان 24 شهراً"], "str": ["نفس معالج 80 Air (T765 · 6nm)", "بطارية 5000mAh", "بصمة جانبية سريعة"], "obj": ["«64GB قليلة» => الصور والفيديو يمكن نقلها للسحابة؛ ومن يحتاج ذاكرة أكبر اقترح عليه 80 Air (128GB)", "«شاشة IPS وليست AMOLED» => بتردد 120Hz وهو نادر في هذا السعر، وAMOLED موجودة في 80 Air"], "target": "من يريد 5G بأقل ميزانية: الطلبة والشباب", "cat": "5G"}, {"k": "nova80pro", "n": "Nova 80 Pro", "img": "catalog/nova80pro-1.webp", "price": 23700, "sp": [["الشاشة", "IPS · 6.67″ · 720×1600 · 90 Hz"], ["المعالج", "Helio G85 · MT6769V/CBZA"], ["الذاكرة", "6GB RAM · 128GB"], ["البطارية", "5100 mAh · 18 W"], ["الكاميرا", "48 MP + 0.08 MP + 0.08 MP · أمامية 8 MP"], ["الشبكة والنظام", "4G · Android 15"]], "usp": ["شاشة ثانية دائرية 1.1″: الوقت، البطارية، الخطوات، المكالمات والإشعارات", "سيلفي بالكاميرا الخلفية 48MP مع معاينة على الشاشة الثانية", "مقاوم للماء والغبار IP68 وIP69K مع وضع التصوير تحت الماء"], "str": ["عشرات واجهات الساعة وملصقات حيوانات متحركة على الشاشة الثانية", "التصوير بالإيماءات: ابتسامة أو عدّ تنازلي", "شاشة HAA مريحة للعين"], "obj": ["«الشاشة HD+ وليست FHD» => شاشة HAA مريحة للعين واستهلاك أقل للبطارية؛ ومن يريد AMOLED اقترح 80 Pro"], "target": "الشباب ومحبو السيلفي والتميّز", "cat": "Nova 80"}, {"k": "nova80", "n": "Nova 80", "img": "catalog/nova80-1.webp", "price": 20400, "sp": [["الشاشة", "IPS · 6.67″ · 720×1600 · 90 Hz"], ["المعالج", "Helio G85 · MT6769V/CBZA"], ["الذاكرة", "4GB RAM · 128GB"], ["البطارية", "5100 mAh · 10 W"], ["الكاميرا", "16 MP + 0.08 MP + 0.08 MP · أمامية 8 MP"], ["الشبكة والنظام", "4G · Android 15"]], "usp": ["مقاومة حقيقية للماء والغبار IP68/IP69K مع تصوير تحت الماء", "تصميم نحيف 7.8mm وخفيف 198g", "بطارية 5100mAh وشحن 18W"], "str": ["نادر أن تجد IP69K في هذه الفئة السعرية", "يتحمل ظروفاً قاسية من 40- إلى 60+ درجة", "أربعة ألوان"], "obj": ["«الكاميرا 16MP» => الميزة هنا هي التصوير تحت الماء والمتانة؛ لكاميرا أعلى اقترح Nova 80 Pro (48MP)"], "target": "العمال في الميدان، الرياضيون، الصيادون، ومن يعيش في ظروف صعبة", "cat": "Nova 80"}, {"k": "nova80i", "n": "Nova 80i", "img": "catalog/nova80i-1.webp", "price": 18400, "sp": [["الشاشة", "IPS · 6.88″ · 720×1640 · 60 Hz"], ["المعالج", "SC9863A1_T603 · up to 1.6 GHz"], ["الذاكرة", "3GB RAM · 256GB"], ["البطارية", "5100 mAh · 10 W"], ["الكاميرا", "16 MP · أمامية 5 MP"], ["الشبكة والنظام", "4G · Android 15 Go"]], "usp": ["ذاكرة 256GB بسعر هاتف اقتصادي", "أكبر شاشة في الفئة: 6.88″", "بطارية 5100mAh ومضخّم إشارة بالذكاء الاصطناعي"], "str": ["مناسب لمن يملأ ذاكرته بسرعة (واتساب، فيديو)", "يعمل في الحر والبرد الشديدين"], "obj": ["«الرام 3GB فقط» => 3GB + 5GB افتراضية مع Android 15 Go الخفيف، كافية للاستعمال اليومي؛ للألعاب اقترح Nova 80"], "target": "من يريد ذاكرة كبيرة بميزانية محدودة، كبار السن، الاستعمال اليومي", "cat": "Nova 80"}, {"k": "nova80a", "n": "Nova 80A", "img": "catalog/nova80a-1.webp", "price": 15400, "sp": [["الشاشة", "IPS · 6.88″ · 720×1640 · 60 Hz"], ["المعالج", "SC9863A1_T603 · up to 1.6 GHz"], ["الذاكرة", "3GB RAM · 64GB"], ["البطارية", "5100 mAh · 10 W"], ["الكاميرا", "8 MP · أمامية 5 MP"], ["الشبكة والنظام", "4G · Android 15 Go"]], "usp": ["أرخص هاتف في السلسلة 80", "شاشة 6.88″ كبيرة وواضحة للقراءة", "بطارية 5100mAh تدوم طويلاً"], "str": [], "obj": ["«الكاميرا متواضعة» => موجّه للمكالمات والواتساب والفيديو؛ لكاميرا أفضل اقترح Nova 80i (16MP)"], "target": "أول هاتف، كبار السن، ميزانية محدودة", "cat": "Nova 80"}, {"k": "mate70", "n": "Mate 70", "img": "catalog/mate70.webp", "price": 30100, "sp": [["الشاشة", "LCD · 6.78″ · 2460×1080"], ["المعالج", "MT6769V/CZZA"], ["الذاكرة", "8GB RAM · 256GB"], ["البطارية", "5000 mAh · 27 W"], ["الكاميرا", "100 MP + 0.08 MP · أمامية 32 MP"], ["الشبكة والنظام", "4G · Android 14"]], "usp": ["كاميرا 100MP وأمامية 32MP", "16GB رام (8+8) و256GB", "شاشة ثانية 1.2″ مع سيلفي بالكاميرا الخلفية"], "str": ["شحن 30W", "شاشة FHD+ 6.78″", "HyperEngine لأداء الألعاب"], "obj": ["«Android 14 وليس أحدث» => الهاتف قوي في العتاد (100MP، 16GB)، ومن يريد Android 15 مع AMOLED اقترح 80 Pro"], "target": "محبو التصوير ومن يريد أقوى هاتف في السلسلة 70", "cat": "Nova 70"}, {"k": "gt70", "n": "GT 70", "img": "catalog/gt70.webp", "price": 26600, "sp": [["الشاشة", "120 Hz"], ["المعالج", "MTK G91"], ["البطارية", "5000 mAh · 30 W"]], "usp": ["كاميرا 100MP وأمامية 32MP", "HyperEngine وتصميم ألعاب مع AI Light", "12GB رام و256GB وشحن 30W"], "str": [], "obj": ["«ليس 5G» => للـ 5G اقترح 80 Air؛ GT 70 يتفوق بالكاميرا 100MP وشحن 30W"], "target": "اللاعبون والشباب", "cat": "Nova 70"}, {"k": "nova70pro", "n": "Nova 70 Pro", "img": "catalog/nova70pro.webp", "price": 24200, "sp": [["الذاكرة", "6GB RAM · 256GB"]], "usp": ["شاشة ثانية 1.2″ للإشعارات والمكالمات", "سيلفي 32MP", "12GB رام و256GB"], "str": [], "obj": [], "target": "محبو السيلفي ووسائل التواصل", "cat": "Nova 70"}, {"k": "nova70", "n": "Nova 70", "img": "catalog/nova70.webp", "price": 22000, "sp": [["الشاشة", "Incell · 6.6″ · 720×1612"], ["المعالج", "UMS9230"], ["الذاكرة", "6GB RAM · 256GB"], ["البطارية", "5000 mAh · 18 W"], ["الكاميرا", "50 MP + 0.08 MP + 0.08 MP · أمامية 8 MP"], ["الشبكة والنظام", "4G · Android 14"]], "usp": ["شاشة ثانية 1.2″: ترى المكالمات والإشعارات بدون فتح الهاتف", "256GB في النسختين", "كاميرا 50MP وشحن 18W"], "str": [], "obj": [], "target": "الشباب ومن يحب التميّز بسعر متوسط", "cat": "Nova 70"}, {"k": "nova70s", "n": "Nova 70s", "img": "catalog/nova70s.webp", "price": 18900, "sp": [["الذاكرة", "4GB RAM · 128GB"]], "usp": ["معالج Helio G81 أقوى من فئة T606", "كاميرا 50MP", "ألوان عصرية: وردي، أخضر، تيتانيوم"], "str": [], "obj": [], "target": "الشابات والشباب", "cat": "Nova 70"}, {"k": "nova70i", "n": "Nova 70i", "img": "catalog/nova70i.webp", "price": 17300, "sp": [["الشاشة", "Incell · 6.6″ · 720×1612"], ["المعالج", "UMS9230"], ["الذاكرة", "4GB RAM · 128GB"], ["البطارية", "5000 mAh · 10 W"], ["الكاميرا", "13 MP + 0.03 MP + 0.03 MP · أمامية 8 MP"], ["الشبكة والنظام", "4G · Android · version not specified"]], "usp": ["كاميرا 50MP بـ 16 400 دج", "Dynamic Island وشاشة 90Hz", "بطارية 5000mAh"], "str": [], "obj": [], "target": "الاستعمال اليومي بسعر مناسب", "cat": "Nova 70"}, {"k": "nova70se", "n": "Nova 70 SE", "img": "catalog/nova70se.webp", "price": 16200, "sp": [["الشاشة", "Incell · 6.6″ · 720×1612"], ["المعالج", "UMS9230"], ["الذاكرة", "3GB RAM · 128GB"], ["البطارية", "5000 mAh · 10 W"], ["الكاميرا", "13 MP + 0.08 MP + 0.8 MP · أمامية 8 MP"], ["الشبكة والنظام", "4G · Android · version not specified"]], "usp": ["128GB وشاشة 90Hz بـ 15 300 دج", "خمسة ألوان", "بطارية 5000mAh"], "str": [], "obj": ["«الكاميرا 13MP» => لكاميرا 50MP أضف 1 100 دج فقط واقترح Nova 70i"], "target": "أول هاتف وميزانية محدودة", "cat": "Nova 70"}, {"k": "a5", "n": "A5", "img": "catalog/a5.webp", "price": 12400, "sp": [], "usp": ["سعر الدخول: 11 500 دج", "هدية في الباكس 1 إلى 3"], "str": [], "obj": [], "target": "هاتف ثانٍ، الأطفال، كبار السن", "cat": "هواتف الدخول"}, {"k": "pad10", "n": "Pad 10", "img": "catalog/pad10.webp", "price": 17800, "sp": [["الشاشة", "IPS Incell · 10.1″ · 800×1280 · 60 Hz"], ["المعالج", "MTK G36 · 4×2.2 + 4×1.8 GHz"], ["الذاكرة", "4GB RAM · 64GB"], ["البطارية", "7380 mAh · 10 W"], ["الكاميرا", "5 MP · أمامية 2 MP"], ["الشبكة والنظام", "Android 16"]], "usp": ["شاشة 10.1″ للدراسة والفيديو", "بطارية 7380mAh", "Android 16 وذاكرة حتى 1TB بالبطاقة"], "str": [], "obj": [], "target": "التلاميذ والعائلات", "cat": "تابلت"}];
+const GLOSS=[['mAh','سعة البطارية: كلما زادت دام الشحن أطول'],['W (واط)','سرعة الشحن: 33W أسرع من 18W'],['RAM','ذاكرة العمل: تشغيل عدة تطبيقات دون بطء'],['ROM / GB','مساحة التخزين للصور والتطبيقات'],['Hz','عدد مرات تحديث الشاشة في الثانية: 120Hz أنعم'],['AMOLED','شاشة بألوان حقيقية وأسود عميق وسطوع عالٍ'],['IPS','شاشة اقتصادية جيدة للاستعمال اليومي'],['nm','دقة تصنيع المعالج: الأصغر أقل حرارة واستهلاكاً'],['5G','الجيل الخامس: إنترنت أسرع حيث تتوفر التغطية'],['IP68 / IP69K','مقاومة الماء والغبار والرذاذ القوي'],['MP','ميغابكسل: دقة الكاميرا، والمعالجة مهمة أيضاً'],['Dual SIM','شريحتان في هاتف واحد'],['NFC','الاتصال والدفع باللمس'],['OTA','تحديث النظام عبر الإنترنت']];
+const PASS=70,SECS=45;
+const API=(window.SHAHADATI_API||'').replace(/\/$/,'');
+let S={name:'',latin:'',res:{},certs:{},lid:''};
+try{const r=localStorage.getItem('shahadati.v6');if(r)S=Object.assign(S,JSON.parse(r));else{const o=JSON.parse(localStorage.getItem('shahadati')||'null');if(o&&o.certs){S.certs=o.certs;S.name=o.name||'';S.latin=o.latin||''}}}catch(e){}
+const save=()=>{try{localStorage.setItem('shahadati.v6',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bd=a=>/[؀-ۿ]/.test(a)?a:'<bdi dir="ltr">'+a+'</bdi>';
+// wrap Latin runs (model names, specs) so they read correctly inside Arabic
+const bx=s=>esc(s).replace(/[A-Za-z0-9][A-Za-z0-9 .+\/″×%()-]*[A-Za-z0-9″%)]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 const today=()=>new Date().toLocaleDateString('ar-DZ',{year:'numeric',month:'long',day:'numeric'});
 const todayEn=()=>new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}).toUpperCase();
-const passed=m=>S.res[m]&&S.res[m].score>=PASS;
-const allPassed=()=>MODS.every(m=>passed(m.id));
-const nPassed=()=>MODS.filter(m=>passed(m.id)).length;
-const avg=()=>Math.round(MODS.reduce((a,m)=>a+(S.res[m.id]?S.res[m.id].score:0),0)/MODS.length);
+const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const rnd=n=>{const a=new Uint32Array(n);crypto.getRandomValues(a);return Array.from(a)};
+const rid=n=>rnd(n).map(x=>AB[x%AB.length]).join('');
+const shuffle=a=>{const r=rnd(a.length);for(let i=a.length-1;i>0;i--){const j=r[i]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+if(!S.lid){S.lid=rid(32);save()}
 const C=window.claude;
-const dbP=C&&C.use?C.use('db').catch(()=>null):Promise.resolve(null);
+const dbP=C&&C.use&&!API?C.use('db').catch(()=>null):Promise.resolve(null);
 const dlP=C&&C.use?C.use('downloads').catch(()=>null):Promise.resolve(null);
-const NAV=[['home','الدورات'],['tech','المكتبة التقنية'],['cert','سجلّي وشهادتي'],['certs','الشهادات']];
+const LET=['أ','ب','ج','د','هـ','و'];
+const TYPES={mcq:'اختيار من متعدد',tf:'صحيح أم خطأ',img:'تعرّف على الجهاز',pick:'اختر الصورة الصحيحة',scn:'موقف مع زبون',multi:'إجابات متعددة'};
+const I={
+ clock:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ book:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
+ q:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>',
+ arrow:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>',
+ flame:'<svg class="ico" viewBox="0 0 24 24" fill="#f0a81c"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>',
+ person:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+ shieldx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg>'
+};
+let COURSES=[];
+const CUR=()=>COURSES.find(c=>c.id===view.cid);
+const imgOf=k=>(typeof IMG!=='undefined'&&IMG[k])||'catalog/'+k+'.webp';
+const passed=id=>S.res[id]&&S.res[id].score>=PASS;
+const allPassed=()=>COURSES.length&&COURSES.every(c=>passed(c.id));
+const nPassed=()=>COURSES.filter(c=>passed(c.id)).length;
+const avg=()=>Math.round(COURSES.reduce((a,c)=>a+(S.res[c.id]?S.res[c.id].score:0),0)/COURSES.length);
+const NUMW={3:'الثلاث',4:'الأربع',5:'الخمس',6:'الست'};
+
+/* ---------- engines: same interface for the demo (in page) and the server ---------- */
+const strip=c=>({id:c.id,code:c.code,t:c.t,d:c.d,min:c.min,cover:c.cover,L:c.L,n:c.Q.length,types:[...new Set(c.Q.map(q=>q.t))]});
+const keyOf=(q,perm)=>q.t==='multi'?q.c.map(k=>perm.indexOf(k)).sort():perm.indexOf(q.c);
+const Local={att:{},
+ courses:async()=>SOURCE.map(strip),
+ start:async cid=>{const c=SOURCE.find(x=>x.id===cid);const qs=shuffle(c.Q.slice()).map(q=>({q,perm:q.t==='tf'?[0,1]:shuffle([...q.a.keys()])}));const aid=rid(16),limit=SECS*qs.length;
+  Local.att[aid]={cid,qs,ans:{},t0:Date.now(),limit};
+  return {aid,limit,qs:qs.map(({q,perm})=>({id:q.id,t:q.t,q:q.q,who:q.who||'',img:q.img||'',a:q.t==='tf'?null:perm.map(j=>q.a[j])}))}},
+ answer:async(aid,qid,sel)=>{const A=Local.att[aid];if(!A)throw new Error('attempt');if(A.ans[qid])return A.ans[qid];const x=A.qs.find(o=>o.q.id===qid);const c=keyOf(x.q,x.perm);
+  const late=Date.now()>A.t0+(A.limit+5)*1000;const ok=!late&&(Array.isArray(c)?Array.isArray(sel)&&sel.slice().sort().join()===c.join():sel===c);
+  return A.ans[qid]={ok,c,w:x.q.w}},
+ finish:async aid=>{const A=Local.att[aid];const total=A.qs.length,correct=A.qs.filter(o=>A.ans[o.q.id]&&A.ans[o.q.id].ok).length;const keys={};A.qs.forEach(o=>{if(!A.ans[o.q.id])keys[o.q.id]={c:keyOf(o.q,o.perm),w:o.q.w}});delete Local.att[aid];
+  return {score:Math.round(correct/total*100),correct,total,keys}},
+ issue:async({name,latin})=>{if(!allPassed())throw new Error('not_passed');const c={id:'CND-'+new Date().getFullYear()+'-'+rid(10),name,latin,date:today(),dateEn:todayEn(),avg:avg(),own:true,mods:COURSES.map(x=>({c:x.code,t:x.t,s:S.res[x.id].score}))};
+  const db=await dbP;if(db){try{await db.doc('certs/'+c.id).set(c)}catch(e){}}return c},
+ verify:async id=>{const c=await findCert(id);return c?{status:c.revoked?'revoked':'valid',cert:c,mode:'demo'}:{status:'notfound'}}
+};
+const call=(p,b)=>fetch(API+p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'http'),{code:j.error});return j});
+const Remote={
+ courses:()=>call('/courses'),
+ start:cid=>call('/attempt',{lid:S.lid,course:cid}),
+ answer:(aid,qid,sel)=>call('/answer',{aid,qid,sel}),
+ finish:aid=>call('/finish',{aid}),
+ issue:b=>call('/certificate',{lid:S.lid,name:b.name,latin:b.latin}),
+ verify:id=>call('/verify/'+encodeURIComponent(id)).then(r=>Object.assign(r,{mode:'server'})),
+ me:()=>call('/me?lid='+encodeURIComponent(S.lid))
+};
+const E=API?Remote:Local;
+
+/* ---------- shell ---------- */
+const NAV=[['home','الدورات'],['tech','المكتبة التقنية'],['cert','سجلّي وشهادتي'],['certs','التحقق من شهادة']];
 document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${n[1]}</a>`).join('');
 const app=document.getElementById('app');
-let view={mod:null,step:0,quiz:false,result:null},cat='الكل',found=null;
-const status=m=>{const r=S.res[m.id];return !r?['لم تبدأ','']:passed(m.id)?['ناجح · '+r.score+'%','ok']:['أعد المحاولة · '+r.score+'%','no']};
-const SEAL=`<svg class="seal" viewBox="0 0 200 200" direction="ltr" style="direction:ltr" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#0b4ea2"/><circle cx="100" cy="100" r="88" fill="none" stroke="#eef3fb" stroke-width="1.5"/><circle cx="100" cy="100" r="62" fill="none" stroke="#eef3fb" stroke-width="1"/><path id="sr" d="M100 100 m-75 0 a75 75 0 1 1 150 0 a75 75 0 1 1 -150 0" fill="none"/><text fill="#eef3fb" font-family="EB Garamond,serif" font-size="15" letter-spacing="3.2" direction="ltr"><textPath href="#sr">CONDOR ACADEMY · SALES EXCELLENCE · MMXXVI ·</textPath></text><g fill="none" stroke="#eef3fb" stroke-width="2.2" stroke-linecap="round"><path d="M70 128 C60 110 62 88 76 72"/><path d="M130 128 C140 110 138 88 124 72"/></g><g fill="#eef3fb"><ellipse cx="66" cy="114" rx="7" ry="3.2" transform="rotate(-60 66 114)"/><ellipse cx="65" cy="100" rx="7" ry="3.2" transform="rotate(-80 65 100)"/><ellipse cx="68" cy="86" rx="7" ry="3.2" transform="rotate(-105 68 86)"/><ellipse cx="134" cy="114" rx="7" ry="3.2" transform="rotate(60 134 114)"/><ellipse cx="135" cy="100" rx="7" ry="3.2" transform="rotate(80 135 100)"/><ellipse cx="132" cy="86" rx="7" ry="3.2" transform="rotate(105 132 86)"/></g><path d="M100 66 l20 8 v18 c0 14-9 24-20 30 c-11-6-20-16-20-30 v-18z" fill="#eef3fb"/><text x="100" y="100" text-anchor="middle" font-family="EB Garamond,serif" font-size="22" font-weight="600" fill="#0b4ea2">C</text><text x="100" y="140" text-anchor="middle" direction="ltr" font-family="EB Garamond,serif" font-size="7.5" letter-spacing="1" fill="#eef3fb">VERITAS IN VENDENDO</text></svg>`;
-
+let view={cid:null,step:0,mode:'lesson',result:null},cat='الكل',QZ=null,timer=null;
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
 function route(){
  let h=(location.hash||(/[?&]n=/.test(location.search)?'#certs':'#home')).slice(1);if(h==='verify')h='certs';if(h==='lessons')h='home';
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(h==='course'&&a.getAttribute('href')==='#home')));
- if(h!=='course')view={mod:null,step:0,quiz:false,result:null};
+ if(h!=='course'){stopTimer();QZ=null;view={cid:null,step:0,mode:'lesson',result:null}}
  ({home,course,tech,cert,certs}[h]||home)();
  scrollTo(0,0);
 }
-function openMod(id){view={mod:id,step:0,quiz:false,result:null};if(location.hash!=='#course')location.hash='#course';else course()}
-function bindOpen(){app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openMod(b.dataset.open))}
-function record(){return `<div class="box"><h3 style="margin-bottom:10px">سجلّك الأكاديمي</h3>${MODS.map(m=>{const s=status(m);return `<div class="pr"><span class="code">${CODES[m.id]}</span><span>${m.t}</span><span class="s ${s[1]}">${S.res[m.id]?S.res[m.id].score+'%':'—'}</span></div>`}).join('')}<div class="bar"><i style="width:${nPassed()/MODS.length*100}%"></i></div><div class="s" style="margin-top:8px">${nPassed()} من ${MODS.length} دورات مُجتازة</div></div>`}
+function openCourse(id,mode){stopTimer();QZ=null;view={cid:id,step:0,mode:mode||'lesson',result:null};if(location.hash!=='#course')location.hash='#course';else{course();scrollTo(0,0)}}
+function bindOpen(){app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCourse(b.dataset.open,b.dataset.mode))}
+const stTag=c=>{const r=S.res[c.id];return !r?'<span class="tag">لم تبدأ</span>':passed(c.id)?`<span class="tag ok">ناجح · ${r.score}%</span>`:`<span class="tag no">أعد المحاولة · ${r.score}%</span>`};
+function record(){return `<div class="box rec"><h3 style="margin-bottom:10px">سجلّك الأكاديمي</h3>${COURSES.map(c=>`<div class="pr"><span class="code">${c.code}</span><span>${c.t}</span><span class="s ${passed(c.id)?'ok':S.res[c.id]?'no':''}">${S.res[c.id]?S.res[c.id].score+'%':'—'}</span></div>`).join('')}<div class="bar"><i style="width:${nPassed()/COURSES.length*100}%"></i></div><div class="s" style="margin-top:8px">${nPassed()} من ${COURSES.length} دورات مُجتازة</div></div>`}
 function home(){
- const nx=MODS.find(m=>!passed(m.id));
- app.innerHTML=`<div class="lead"><div><h1>${S.name?'مرحباً '+esc(S.name):'برنامج شهادتي لمستشاري البيع'}</h1><p>أربع دورات قصيرة في فن البيع وتقنيات الهواتف والأجهزة، تنتهي بشهادة اجتياز صادرة عن كوندور ومختومة بخاتمها. النجاح في كل دورة من ${PASS}%.</p>
- <div class="row">${nx?`<button class="btn" data-open="${nx.id}">${S.res[nx.id]?'أعد':'ابدأ'} دورة <span class="code" style="color:inherit">${CODES[nx.id]}</span></button>`:`<a class="btn" href="#cert">احصل على شهادتك</a>`}<a class="btn o" href="#certs">البحث عن شهادة</a></div></div>${record()}</div>
- <div class="sect"><h2>فهرس الدورات</h2><small>Course Catalogue</small></div>
- <div class="scroll"><table><thead><tr><th>الرمز</th><th>الدورة</th><th class="hide-s">المدة</th><th>الحالة</th></tr></thead><tbody>
- ${MODS.map(m=>{const s=status(m);return `<tr class="go" data-open="${m.id}" tabindex="0"><td><span class="code">${CODES[m.id]}</span></td><td><b>${m.t}</b><small>${m.d}</small></td><td class="hide-s s">${m.L.length} دروس · ${MIN[m.id]} د</td><td><span class="s ${s[1]}">${s[0]}</span></td></tr>`}).join('')}
- </tbody></table></div>`;
+ const nx=COURSES.find(c=>!passed(c.id)),nq=COURSES.reduce((a,c)=>a+c.n,0),np=typeof PRODUCTS!=='undefined'?PRODUCTS.length:0;
+ app.innerHTML=`<section class="hero"><div><span class="eyebrow">برنامج «شهادتي» · الهواتف والتابلت</span><h1>${S.name?'مرحباً '+esc(S.name):'كن مستشار البيع الذي يثق به الزبون'}</h1>
+ <p>${COURSES.length} دورات قصيرة في فن البيع ومواصفات هواتف كوندور وتابلت Pad 10، باختبارات تفاعلية مؤقتة، تنتهي بشهادة اجتياز من كوندور موبايل وكوندور ملتيميديا. النجاح في كل دورة من ${PASS}%.</p>
+ <div class="row">${nx?`<button class="btn g" data-open="${nx.id}">${S.res[nx.id]?'أعد':'ابدأ'} دورة <span class="code" style="color:inherit">${nx.code}</span></button>`:`<a class="btn g" href="#cert">احصل على شهادتك</a>`}<a class="btn w" href="#certs">التحقق من شهادة</a></div></div>
+ <div class="phones" aria-hidden="true"><img src="${imgOf('gt80pro')}" alt=""><img src="${imgOf('80air')}" alt=""><img src="${imgOf('nova80pro')}" alt=""><span class="lbl">تشكيلة كوندور 2026</span></div></section>
+ <div class="stats"><div class="stat"><b>${COURSES.length}</b><span>دورات</span></div><div class="stat"><b>${nq}</b><span>سؤالاً تفاعلياً</span></div><div class="stat"><b>${np}</b><span>جهازاً في المكتبة</span></div><div class="stat"><b>${nPassed()}/${COURSES.length}</b><span>دوراتك المُجتازة</span></div></div>
+ <div class="sect"><h2>الدورات</h2><small>Course Catalogue</small></div>
+ <div class="cards">${COURSES.map(c=>`<button class="cc" data-open="${c.id}"><div class="cv"><span class="code">${c.code}</span><span class="st">${stTag(c)}</span><img src="${imgOf(c.cover)}" alt="" loading="lazy"></div><div class="bd"><h3>${bx(c.t)}</h3><p>${bx(c.d)}</p><div class="mt"><span>${I.book}${c.L.length} دروس</span><span>${I.q}${c.n} سؤالاً</span><span>${I.clock}${Math.ceil(c.n*SECS/60)} د للاختبار</span></div><div class="go"><span>${S.res[c.id]?'افتح الدورة':'ابدأ الدورة'}</span>${I.arrow}</div></div></button>`).join('')}</div>
+ <div class="sect"><h2>طريقك إلى الشهادة</h2><small>Your Path</small></div>
+ <div class="lead">${record()}<div class="box"><h3 style="margin-bottom:8px">كيف تعمل الشهادة</h3><ol style="margin:0;padding-inline-start:20px;color:var(--mut)"><li>اقرأ دروس كل دورة.</li><li>اجتز اختبارها المؤقت بـ ${PASS}% أو أكثر.</li><li>بعد اجتياز الدورات ${NUMW[COURSES.length]||''}، اكتب اسمك واحصل على شهادة برقم فريد ورمز QR للتحقق.</li></ol><div class="row"><a class="btn o" href="#cert">سجلّي وشهادتي</a></div></div></div>`;
  bindOpen();
- app.querySelectorAll('tr.go').forEach(r=>r.onkeydown=e=>{if(e.key==='Enter')openMod(r.dataset.open)});
 }
-function toc(m,act){return `<aside class="toc"><h4>محتوى الدورة</h4><ol>${m.L.map((l,k)=>`<li class="${!view.quiz&&k===view.step?'on':k<view.step||view.quiz?'dn':''}">${l.t}</li>`).join('')}<li class="${view.quiz?'on':''}">الاختبار · ${m.Q.length} أسئلة</li></ol><div class="row" style="margin-top:16px"><a class="btn o" href="#home">كل الدورات</a></div></aside>`}
+function toc(c){const m=view.mode;return `<aside class="toc"><h4>محتوى الدورة</h4><ol>${c.L.map((l,k)=>`<li class="${m==='lesson'&&k===view.step?'on':k<view.step||m!=='lesson'?'dn':''}">${l.t}</li>`).join('')}<li class="qz ${m!=='lesson'?'on':''}">الاختبار · ${c.n} سؤالاً</li></ol><div class="row" style="margin-top:16px"><a class="btn o sm" href="#home">كل الدورات</a>${m==='lesson'?`<button class="btn sm" data-open="${c.id}" data-mode="intro">إلى الاختبار</button>`:''}</div></aside>`}
 function course(){
- if(!view.mod){home();return}
- const m=MODS.find(x=>x.id===view.mod);
- if(view.quiz)return quiz(m);
- const l=m.L[view.step],last=view.step===m.L.length-1;
- app.innerHTML=`<div class="lesson"><article><div class="crumb"><a href="#home">الدورات</a> · <span class="code">${CODES[m.id]}</span> · ${m.t}</div>
- <h1>${l.t}</h1><div class="by" dir="ltr" style="text-align:right">Lesson ${['I','II','III','IV'][view.step]} of ${m.L.length}</div>
- <div class="txt">${l.b}</div>
- <div class="row">${view.step>0?'<button class="btn o" id="prev">الدرس السابق</button>':''}${last?'<button class="btn" id="go">ابدأ الاختبار</button>':'<button class="btn" id="next">الدرس التالي</button>'}</div></article>${toc(m)}</div>`;
+ const c=CUR();if(!c){location.hash='#home';return}
+ if(view.mode==='intro')return intro(c);
+ if(view.mode==='exam')return exam();
+ if(view.mode==='result')return result(c);
+ const l=c.L[view.step],last=view.step===c.L.length-1;
+ app.innerHTML=`<div class="lesson"><article><div class="crumb"><a href="#home">الدورات</a> · <span class="code">${c.code}</span> · ${c.t}</div>
+ <h1>${l.t}</h1><div class="by" dir="ltr" style="text-align:right">Lesson ${['I','II','III','IV','V'][view.step]} of ${c.L.length}</div>
+ <div class="txt">${l.img?`<img src="${imgOf(l.img)}" alt="">`:''}${l.b}</div>
+ <div class="row">${view.step>0?'<button class="btn o" id="prev">الدرس السابق</button>':''}${last?'<button class="btn g" id="go">إلى قاعة الاختبار</button>':'<button class="btn" id="next">الدرس التالي</button>'}</div></article>${toc(c)}</div>`;
  const p=document.getElementById('prev'),nx=document.getElementById('next'),g=document.getElementById('go');
  if(p)p.onclick=()=>{view.step--;course();scrollTo(0,0)};
  if(nx)nx.onclick=()=>{view.step++;course();scrollTo(0,0)};
- if(g)g.onclick=()=>{view.quiz=true;view.result=null;course();scrollTo(0,0)};
+ if(g)g.onclick=()=>{view.mode='intro';course();scrollTo(0,0)};
+ bindOpen();
 }
-function quiz(m){
- const R=view.result;
- app.innerHTML=`<div class="lesson"><article><div class="crumb"><a href="#home">الدورات</a> · <span class="code">${CODES[m.id]}</span> · ${m.t}</div>
- <h1>الاختبار</h1><div class="by">${m.Q.length} أسئلة · النجاح من ${PASS}%</div>
- ${R?`<div class="box" style="margin-bottom:18px"><div class="score" style="color:${R.score>=PASS?'var(--ok)':'var(--bad)'}">${R.score}%</div><h3 style="margin-top:6px">${R.score>=PASS?'مبروك، اجتزت هذه الدورة':'لم تبلغ '+PASS+'% بعد، راجع الإجابات وأعد المحاولة'}</h3><div class="row"><button class="btn o" id="again">إعادة الاختبار</button>${allPassed()?'<a class="btn" href="#cert">احصل على شهادتك</a>':'<button class="btn" id="nextc">الدورة التالية</button>'}</div></div>`:''}
- <form id="qf">${m.Q.map((q,k)=>{const st=R?(R.ans[k]===q.c?'right':'wrong'):'';return `<div class="q ${st}"><p>${k+1}. ${q.q}</p>${q.a.map((a,j)=>`<label><input type="radio" name="q${k}" value="${j}" ${R&&R.ans[k]===j?'checked':''} ${R?'disabled':''}>${bd(a)}${R&&j===q.c?' <b style="color:var(--ok)">✓</b>':''}</label>`).join('')}${R?`<div class="why">${q.w}</div>`:''}</div>`}).join('')}
- ${R?'':'<p class="msg no" id="miss" hidden>أجب عن كل الأسئلة قبل التصحيح.</p><button class="btn" type="submit">تصحيح الاختبار</button>'}</form></article>${toc(m)}</div>`;
- const f=document.getElementById('qf');
- f.onsubmit=e=>{e.preventDefault();const ans=m.Q.map((_,k)=>{const x=f.querySelector(`input[name=q${k}]:checked`);return x?+x.value:null});
-  if(ans.includes(null)){document.getElementById('miss').hidden=false;return}
-  const score=Math.round(ans.filter((a,k)=>a===m.Q[k].c).length/m.Q.length*100);
-  const prev=S.res[m.id];if(!prev||score>=prev.score)S.res[m.id]={score,date:today()};save();
-  view.result={score,ans};course();scrollTo(0,0)};
- const a=document.getElementById('again');if(a)a.onclick=()=>{view.result=null;course()};
- const nc=document.getElementById('nextc');if(nc)nc.onclick=()=>{const nx=MODS.find(x=>!passed(x.id));if(nx)openMod(nx.id);else location.hash='#home';scrollTo(0,0)};
+function intro(c){
+ const r=S.res[c.id],lim=c.n*SECS;
+ app.innerHTML=`<div class="crumb"><a href="#home">الدورات</a> · <span class="code">${c.code}</span> · ${c.t}</div><div class="intro"><section class="hall"><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">قاعة الاختبار · <span class="code" style="color:#fff">${c.code}</span></span><h1 style="margin-top:12px">${bx(c.t)}</h1><p>اختبار مؤقت بأسئلة متنوعة. تظهر الإجابة الصحيحة وشرحها مباشرة بعد كل سؤال، ولا يمكن تغيير الإجابة بعد تأكيدها.</p>
+ <div class="rules"><div><b>${c.n}</b><span>سؤالاً بترتيب عشوائي</span></div><div><b dir="ltr" style="text-align:right">${Math.floor(lim/60)}:${String(lim%60).padStart(2,'0')}</b><span>دقيقة للاختبار كله</span></div><div><b>${PASS}%</b><span>علامة النجاح</span></div><div><b>${r?r.score+'%':'—'}</b><span>أفضل نتيجة لك</span></div></div>
+ <div class="row"><button class="btn g" id="start">ابدأ الاختبار</button><button class="btn w" id="back">مراجعة الدروس</button></div><p class="msg" id="smsg" style="color:#fff"></p></section>
+ <div class="box"><h3>أنواع الأسئلة في هذا الاختبار</h3><div class="types">${c.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}</div>
+ <ul style="color:var(--mut);padding-inline-start:20px;margin:16px 0 0"><li><b style="color:var(--ink)">موقف مع زبون</b>: زبون يكلّمك، اختر أفضل رد.</li><li><b style="color:var(--ink)">تعرّف على الجهاز</b> و<b style="color:var(--ink)">اختر الصورة</b>: صور حقيقية من تشكيلة كوندور.</li><li><b style="color:var(--ink)">إجابات متعددة</b>: اختر كل الإجابات الصحيحة ثم «تأكيد».</li><li>سلسلة الإجابات الصحيحة المتتالية تظهر أعلى الاختبار.</li><li>على الحاسوب: الأرقام 1 إلى 4 للاختيار، و Enter للتأكيد والمتابعة.</li></ul></div></div>`;
+ document.getElementById('back').onclick=()=>{view.mode='lesson';view.step=0;course();scrollTo(0,0)};
+ const st=document.getElementById('start');
+ st.onclick=async()=>{st.disabled=true;try{const a=await E.start(c.id);QZ={cid:c.id,aid:a.aid,qs:a.qs,i:0,ans:{},sel:{},deadline:Date.now()+a.limit*1000,limit:a.limit,t0:Date.now(),streak:0,best:0,confirm:false};view.mode='exam';course();scrollTo(0,0);startTimer()}catch(e){st.disabled=false;document.getElementById('smsg').textContent='تعذّر بدء الاختبار. تحقق من الاتصال وأعد المحاولة.'}};
+}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function startTimer(){stopTimer();const tick=()=>{if(!QZ)return stopTimer();const left=Math.max(0,Math.ceil((QZ.deadline-Date.now())/1000));const t=document.getElementById('tleft'),r=document.getElementById('tring');if(t){t.textContent=fmt(left);const p=left/QZ.limit*100;r.style.setProperty('--p',p);r.classList.toggle('warn',p<=30&&p>10);r.classList.toggle('crit',p<=10)}if(left<=0)finishExam(true)};tick();timer=setInterval(tick,250)}
+const optText=(q,i)=>q.t==='tf'?['صحيح','خطأ'][i]:q.t==='pick'?'الصورة '+LET[i]:q.a[i];
+function splitScn(q){const m=/^«(.+?)»\s*(.*)$/.exec(q.q);return m?{say:'«'+m[1]+'»',ask:m[2]||'كيف ترد؟'}:{say:q.q,ask:'ما التصرف الأنسب؟',sit:true}}
+function exam(){
+ const q=QZ.qs[QZ.i],st=QZ.ans[q.id],total=QZ.qs.length,done=Object.keys(QZ.ans).length,sel=QZ.sel[q.id]||[];
+ const cls=k=>{if(!st)return sel.includes(k)?'sel':'';const right=Array.isArray(st.c)?st.c.includes(k):st.c===k;const mine=Array.isArray(st.sel)?st.sel.includes(k):st.sel===k;return right?'right'+(mine?' pop':''):mine?'wrong shake':''};
+ const mk=k=>{if(!st)return '';const right=Array.isArray(st.c)?st.c.includes(k):st.c===k;const mine=Array.isArray(st.sel)?st.sel.includes(k):st.sel===k;return right?'<span class="mk">✓</span>':mine?'<span class="mk">✗</span>':''};
+ let head='',opts='';
+ if(q.t==='scn'){const s=splitScn(q);head=`<div class="persona"><div class="av">${I.person}</div><div class="bub"><small>${esc(q.who||'زبون')}${s.sit?' · الموقف':''}</small><p>${bx(s.say)}</p></div></div><p class="qtext">${bx(s.ask)}</p>`}
+ else head=(q.t==='img'?`<div class="qimg"><span><img src="${imgOf(q.img)}" alt="صورة الجهاز"></span></div>`:'')+`<p class="qtext">${bx(q.q)}</p>`;
+ if(q.t==='tf')opts=`<div class="opts tf">${[0,1].map(k=>`<button class="opt ${cls(k)}" data-k="${k}" ${st?'disabled':''}><span class="lt">${k?'✗':'✓'}</span>${k?'خطأ':'صحيح'}${mk(k)}</button>`).join('')}</div>`;
+ else if(q.t==='pick')opts=`<div class="opts pick">${q.a.map((a,k)=>`<button class="opt ${cls(k)}" data-k="${k}" ${st?'disabled':''}><span class="stg"><img src="${imgOf(a.img)}" alt="الصورة ${LET[k]}"></span><span class="lt">${LET[k]}</span>${mk(k)}</button>`).join('')}</div>`;
+ else opts=`<div class="opts">${q.a.map((a,k)=>`<button class="opt ${cls(k)}" data-k="${k}" ${st?'disabled':''}>${q.t==='multi'?'<span class="ck"></span>':`<span class="lt">${LET[k]}</span>`}<span>${bx(a)}</span>${mk(k)}</button>`).join('')}</div>`;
+ const fb=st?`<div class="fb ${st.ok?'ok':'no'}" role="status"><span class="fi">${st.ok?'✓':'✗'}</span><div><b>${st.ok?['إجابة صحيحة','ممتاز','أحسنت'][QZ.i%3]:st.late?'انتهى الوقت':'إجابة غير صحيحة'}</b><p>${bx(st.w||'')}</p></div></div>`:'';
+ const firstOpen=QZ.qs.findIndex(x=>!QZ.ans[x.id]);
+ const act=!st?(q.t==='multi'?`<button class="btn" id="confirm" ${sel.length?'':'disabled'}>تأكيد الإجابة</button>`:'<span class="s">اختر إجابة واحدة. لا يمكن تغييرها بعد الاختيار.</span>')
+  :firstOpen<0?'<button class="btn g" id="finish">عرض النتيجة</button>':`<button class="btn" id="next">${QZ.i<total-1&&!QZ.ans[QZ.qs[QZ.i+1].id]?'السؤال التالي':'السؤال غير المجاب التالي'}</button>`;
+ app.innerHTML=`<div class="exam"><div class="etop"><div class="ring" id="tring" title="الوقت المتبقي" style="--p:${Math.max(0,(QZ.deadline-Date.now())/10/QZ.limit)}"><span id="tleft">${fmt(Math.max(0,Math.ceil((QZ.deadline-Date.now())/1000)))}</span></div><div class="tt"><b>${bx(CUR().t)}</b><span><span class="code">${CUR().code}</span> · الوقت المتبقي للاختبار</span></div><span class="streak" ${QZ.streak<2?'hidden':''}>${I.flame} ${QZ.streak} صحيحة متتالية</span><div class="ring" style="--p:${done/total*100}" title="الأسئلة المجاب عنها"><span>${done}/${total}</span></div></div>
+ <div class="segs">${QZ.qs.map((x,k)=>`<i class="${QZ.ans[x.id]?(QZ.ans[x.id].ok?'ok':'no'):k===QZ.i?'cur':''}"></i>`).join('')}</div>
+ <section class="qcard ${QZ.shown!==QZ.i?'anim':''}"><div class="qhead"><span class="tag">${TYPES[q.t]}</span><span class="qnum">السؤال ${QZ.i+1} من ${total}</span></div>${head}${opts}${fb}<div class="qact">${QZ.i>0?`<button class="btn o sm" id="prevq">السابق</button>`:'<span></span>'}${act}</div></section>
+ <aside class="qside"><h4>خريطة الأسئلة</h4><div class="dots">${QZ.qs.map((x,k)=>`<button data-j="${k}" class="${QZ.ans[x.id]?(QZ.ans[x.id].ok?'ok':'no'):''} ${k===QZ.i?'cur':''}" aria-label="السؤال ${k+1}">${k+1}</button>`).join('')}</div>
+ <div class="legend"><span><i style="background:var(--ok)"></i>صحيحة</span><span><i style="background:var(--bad)"></i>خاطئة</span><span><i style="border:1.5px solid var(--rule)"></i>لم تُجب</span></div>
+ <div class="row"><button class="btn o sm" id="end">${QZ.confirm?'اضغط مرة أخرى لإنهاء الاختبار':'إنهاء الاختبار'}</button></div>${QZ.confirm&&firstOpen>=0?'<p class="s" style="white-space:normal;margin:8px 0 0">الأسئلة غير المجاب عنها تُحسب خاطئة.</p>':''}</aside></div>`;
+ QZ.shown=QZ.i;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.k));
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{QZ.i=+b.dataset.j;QZ.confirm=false;exam()});
+ const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+ on('confirm',()=>submit(sel.slice()));
+ on('next',()=>{const n=QZ.qs.findIndex((x,k)=>k>QZ.i&&!QZ.ans[x.id]);QZ.i=n>=0?n:firstOpen;exam()});
+ on('prevq',()=>{QZ.i--;exam()});
+ on('finish',()=>finishExam(false));
+ on('end',()=>{if(QZ.confirm||firstOpen<0)finishExam(false);else{QZ.confirm=true;exam()}});
+}
+function pickOpt(k){const q=QZ.qs[QZ.i];if(QZ.ans[q.id]||QZ.busy)return;if(q.t==='multi'){const s=QZ.sel[q.id]=QZ.sel[q.id]||[];const i=s.indexOf(k);if(i>=0)s.splice(i,1);else s.push(k);exam();return}submit(k)}
+async function submit(sel){const q=QZ.qs[QZ.i];if(QZ.busy)return;QZ.busy=true;
+ try{const r=await E.answer(QZ.aid,q.id,sel);QZ.ans[q.id]={sel,ok:r.ok,c:r.c,w:r.w,late:r.late};QZ.streak=r.ok?QZ.streak+1:0;QZ.best=Math.max(QZ.best,QZ.streak)}catch(e){}
+ QZ.busy=false;QZ.confirm=false;if(view.mode==='exam')exam()}
+async function finishExam(timeout){
+ if(!QZ||QZ.finishing)return;QZ.finishing=true;stopTimer();const c=CUR();
+ let r;try{r=await E.finish(QZ.aid)}catch(e){const ok=QZ.qs.filter(x=>QZ.ans[x.id]&&QZ.ans[x.id].ok).length;r={score:Math.round(ok/QZ.qs.length*100),correct:ok,total:QZ.qs.length,keys:{},offline:true}}
+ const used=Math.min(QZ.limit,Math.round((Date.now()-QZ.t0)/1000));
+ const byType={};QZ.qs.forEach(x=>{const b=byType[x.t]=byType[x.t]||[0,0];b[1]++;if(QZ.ans[x.id]&&QZ.ans[x.id].ok)b[0]++});
+ const prev=S.res[c.id];if(!prev||r.score>=prev.score)S.res[c.id]={score:r.score,date:today()};save();
+ view.result={...r,used,timeout,byType,best:QZ.best,qs:QZ.qs,ans:QZ.ans,keys:r.keys||{}};QZ=null;view.mode='result';course();scrollTo(0,0);
+}
+function result(c){
+ const R=view.result,ok=R.score>=PASS,nx=COURSES.find(x=>!passed(x.id));
+ app.innerHTML=`<div class="crumb"><a href="#home">الدورات</a> · <span class="code">${c.code}</span> · ${c.t}</div><div class="res"><section class="rcard ${ok?'':'fail'}"><div class="big" style="--p:${R.score}"><div><b>${R.score}%</b><span>${R.correct} من ${R.total} صحيحة</span></div></div>
+ <h2>${ok?'مبروك، اجتزت الدورة':'لم تبلغ '+PASS+'% بعد'}</h2><p>${R.timeout?'انتهى وقت الاختبار. ':''}${ok?(allPassed()?'أكملت كل الدورات، شهادتك جاهزة للإصدار.':'تابع إلى الدورة التالية.'):'راجع الشرح أدناه ثم أعد المحاولة: ستتغير الأسئلة وترتيب الإجابات.'}</p>
+ <div class="rstats"><div><b>${fmt(R.used)}</b><span>الوقت المستعمل</span></div><div><b>${R.best}</b><span>أطول سلسلة صحيحة</span></div><div><b>${PASS}%</b><span>علامة النجاح</span></div></div>
+ <div class="row" style="justify-content:center">${ok?(allPassed()?'<a class="btn g" href="#cert">احصل على شهادتك</a>':nx?`<button class="btn g" data-open="${nx.id}">الدورة التالية <span class="code" style="color:inherit">${nx.code}</span></button>`:''):`<button class="btn g" data-open="${c.id}" data-mode="intro">إعادة الاختبار</button>`}<button class="btn w" data-open="${c.id}">مراجعة الدروس</button></div>${R.offline?'<p class="msg" style="color:#fff">تعذّر الاتصال بالخادم، النتيجة محسوبة على الجهاز فقط.</p>':''}</section>
+ <div><div class="box brk"><h3 style="margin-bottom:8px">النتيجة حسب نوع السؤال</h3>${Object.entries(R.byType).map(([t,b])=>`<div class="ln"><span>${TYPES[t]}</span><div class="bar"><i style="width:${b[0]/b[1]*100}%"></i></div><span class="s">${b[0]}/${b[1]}</span></div>`).join('')}</div>
+ <div class="rv"><h3 style="margin:18px 0 10px;font:700 19px Amiri,serif">مراجعة الإجابات</h3>${R.qs.map((q,k)=>{const a=R.ans[q.id],key=a||R.keys[q.id]||{};const cs=key.c==null?[]:[].concat(key.c);const mine=a?[].concat(a.sel):[];return `<details ${a&&a.ok?'':'open'}><summary><span class="mk ${a&&a.ok?'ok':'no'}">${a&&a.ok?'✓':'✗'}</span><span>${k+1}. ${bx(q.t==='scn'?splitScn(q).say:q.q)}</span></summary><div class="ans">${a?`إجابتك: <b>${mine.map(i=>bx(optText(q,i))).join('، ')}</b><br>`:'<b>لم تُجب عن هذا السؤال.</b><br>'}${cs.length?`الإجابة الصحيحة: <b>${cs.map(i=>bx(optText(q,i))).join('، ')}</b><br>`:''}${bx(key.w||'')}</div></details>`}).join('')}</div></div></div>`;
+ bindOpen();
 }
 function prodCard(p){
- return `<section class="box"><div class="prod"><img src="${p.img}" alt="${p.n}" loading="lazy"><div><div class="s">${p.cat}</div><h3 dir="ltr" style="text-align:right;font-family:'EB Garamond',serif;font-size:22px">Condor ${p.n}</h3>${p.price?`<div class="s cur">${p.price.toLocaleString('fr-FR')} دج</div>`:''}<p style="margin:6px 0 0;color:var(--mut);font-size:14px">${p.usp[0]}</p></div></div>
- <div style="margin-top:12px">${p.sp.filter(r=>r[1]&&!/^0/.test(r[1])).map(r=>`<div class="kv"><span>${r[0]}</span><span dir="ltr">${esc(r[1])}</span></div>`).join('')}${p.target?`<div class="kv"><span>لمن يناسب</span><span>${p.target}</span></div>`:''}</div>
- <details><summary>نقاط البيع</summary><ul>${p.usp.concat(p.str).map(x=>`<li>${x}</li>`).join('')}</ul></details>
- ${p.obj.length?`<details><summary>الرد على اعتراضات الزبون</summary><ul>${p.obj.map(x=>{const[a,b]=x.split('=>');return `<li><b>${a.trim()}</b><br>${(b||'').trim()}</li>`}).join('')}</ul></details>`:''}</section>`;
+ return `<section class="pc"><div class="top"><span class="stg"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"></span><div><span class="tag">${esc(p.cat)}</span><h3>Condor ${esc(p.n)}</h3>${p.price?`<div class="s cur">${p.price.toLocaleString('fr-FR')} دج</div>`:''}</div></div><div class="bd">
+ ${p.usp[0]?`<p style="margin:8px 0;color:var(--mut);font-size:14px">${bx(p.usp[0])}</p>`:''}${p.sp.filter(r=>r[1]&&!/^0/.test(r[1])).map(r=>`<div class="kv"><span>${r[0]}</span><span dir="ltr">${esc(r[1])}</span></div>`).join('')}${p.target?`<div class="kv"><span>لمن يناسب</span><span>${esc(p.target)}</span></div>`:''}
+ <details class="more"><summary>نقاط البيع</summary><ul>${p.usp.concat(p.str).map(x=>`<li>${bx(x)}</li>`).join('')}</ul></details>
+ ${p.obj.length?`<details class="more"><summary>الرد على اعتراضات الزبون</summary><ul>${p.obj.map(x=>{const[a,b]=x.split('=>');return `<li><b>${bx(a.trim())}</b><br>${bx((b||'').trim())}</li>`}).join('')}</ul></details>`:''}</div></section>`;
 }
 function tech(){
  const cats=['الكل',...new Set(PRODUCTS.map(p=>p.cat))];
- app.innerHTML=`<div class="sect" style="margin-top:0"><div><h1>المكتبة التقنية</h1><p style="margin:0;color:var(--mut)">مواصفات التشكيلة الحالية ونقاط البيع والرد على اعتراضات الزبون.</p></div><small>Technical Library</small></div>
+ app.innerHTML=`<div class="sect" style="margin-top:0"><div><h1>المكتبة التقنية</h1><p style="margin:0;color:var(--mut)">${PRODUCTS.length} جهازاً من هواتف كوندور والتابلت: المواصفات، نقاط البيع، والرد على اعتراضات الزبون.</p></div><small>Technical Library</small></div>
  <div class="chips" style="margin-top:18px">${cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')}</div>
  <div class="grid">${PRODUCTS.filter(p=>cat==='الكل'||p.cat===cat).map(prodCard).join('')}</div>
- <p class="s" style="margin-top:14px">المواصفات والأسعار المرجعية من كتالوج Condor Pulse. تحقق من آخر سعر قبل البيع.</p>
- <div class="sect"><h2>قاموس المصطلحات</h2><small>Glossary</small></div><div class="gl">${GLOSS.map(g=>`<div><b dir="ltr" style="text-align:right">${g[0]}</b>${g[1]}</div>`).join('')}</div>`;
+ <p class="s" style="margin-top:14px;white-space:normal">المواصفات والأسعار المرجعية من كتالوج Condor Pulse. تحقق من آخر سعر قبل البيع.</p>
+ <div class="sect"><h2>قاموس المصطلحات</h2><small>Glossary</small></div><div class="gl">${GLOSS.map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join('')}</div>`;
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;tech()});
 }
+/* ---------- certificate ---------- */
 const VERIFY='https://eb2abo-prog.github.io/condor-sav-demo/shahadati/';
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
-const packCert=c=>b64e({i:c.id,n:c.name,l:c.latin||'',a:c.avg,d:c.date,e:c.dateEn||'',s:(c.mods||[]).map(x=>x.s)});
-const unpackCert=s=>{const o=b64d(s);if(!o||!o.i)return null;return {id:o.i,name:o.n,latin:o.l,avg:o.a,date:o.d,dateEn:o.e,mods:MODS.map((m,k)=>({c:CODES[m.id],t:m.t,s:(o.s||[])[k]??'—'}))}};
-const verifyUrl=c=>VERIFY+'?n='+encodeURIComponent(c.id)+'&d='+packCert(c)+'#certs';
+const packCert=c=>b64e({i:c.id,n:c.name,l:c.latin||'',a:c.avg,d:c.date,e:c.dateEn||'',c:(c.mods||[]).map(x=>x.c),s:(c.mods||[]).map(x=>x.s)});
+const OLD=['CND 101','CND 102','CND 201','CND 202'];
+const unpackCert=s=>{const o=b64d(s);if(!o||!o.i)return null;const codes=o.c||OLD;return {id:o.i,name:o.n,latin:o.l,avg:o.a,date:o.d,dateEn:o.e,fromQr:true,mods:codes.map((cd,k)=>{const cc=COURSES.find(x=>x.code===cd);return {c:cd,t:cc&&o.c?cc.t:'',s:(o.s||[])[k]??'—'}})}};
+const verifyUrl=c=>API?location.origin+location.pathname+'?n='+encodeURIComponent(c.id)+'#certs':VERIFY+'?n='+encodeURIComponent(c.id)+'&d='+packCert(c)+'#certs';
 function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
 const DZ='M83.6 0.8L83.7 1.1L83.7 1.4L83.2 1.7L82.9 1.8L82.6 2.5L81.9 3.0L81.8 3.1L81.8 3.3L82.3 3.5L82.4 3.7L82.5 4.0L82.3 5.0L82.2 5.7L82.0 6.7L82.0 7.1L82.2 7.5L82.3 7.9L82.4 8.3L82.3 9.3L82.5 9.8L82.7 10.4L82.3 11.0L82.1 11.6L82.0 12.4L82.0 12.9L81.7 13.4L81.4 13.9L81.0 14.1L80.5 14.4L80.0 14.7L79.6 15.6L78.6 16.3L78.4 16.5L78.4 17.1L78.4 17.9L78.5 18.5L79.0 19.4L79.4 20.4L79.5 21.0L79.6 21.2L80.2 21.5L81.2 22.0L81.3 22.1L81.8 22.8L82.3 24.1L82.4 24.9L83.3 25.6L84.1 26.2L84.9 26.8L85.7 27.4L85.8 27.5L86.1 28.8L86.4 30.0L86.7 31.4L87.0 32.7L87.4 34.3L87.6 35.2L87.9 36.3L88.1 37.6L87.7 37.9L87.1 38.3L87.5 38.9L88.3 40.0L88.7 40.9L88.9 41.3L89.2 42.4L89.5 43.4L89.6 43.7L89.7 44.6L89.6 46.8L89.8 49.6L90.1 51.0L89.6 52.3L89.2 53.5L89.3 54.1L89.5 55.1L89.7 55.8L90.0 56.2L89.9 57.4L89.8 57.8L88.9 58.4L88.0 59.0L87.7 59.5L87.7 60.0L87.8 60.5L88.4 61.4L89.4 62.9L90.5 64.5L90.6 64.9L90.6 66.0L91.0 67.5L91.5 68.1L91.7 68.6L92.1 68.9L92.4 69.1L92.6 69.2L93.8 68.8L95.8 69.4L97.8 70.1L97.9 70.2L98.3 71.0L99.0 72.4L99.5 73.5L100.0 74.4L97.5 76.1L95.0 77.8L92.5 79.5L90.0 81.1L87.5 82.8L85.0 84.5L82.4 86.2L79.9 87.8L78.3 88.9L77.2 89.9L75.9 91.2L74.6 92.4L73.7 93.3L72.4 94.6L71.7 95.2L70.3 96.6L69.9 96.8L68.0 97.2L66.3 97.6L64.7 98.0L63.6 98.2L62.5 98.4L61.0 98.7L59.9 99.0L58.7 99.2L58.5 99.3L58.3 99.3L58.1 99.3L57.8 99.1L57.4 98.8L57.2 98.6L57.1 98.4L57.2 98.0L57.4 97.7L57.5 97.5L57.6 97.3L57.8 97.2L57.8 97.0L57.7 96.6L57.6 96.1L57.6 95.3L57.6 95.0L57.6 94.9L57.2 94.5L56.5 94.2L55.9 94.0L55.6 93.9L55.0 93.8L54.0 93.5L53.7 93.4L53.1 92.6L52.8 92.4L51.4 92.2L50.9 92.1L50.5 91.9L50.2 91.7L50.0 91.2L50.0 90.9L49.9 90.7L48.3 89.8L47.9 89.5L47.7 89.2L47.7 88.8L47.7 88.3L47.7 87.9L47.6 87.7L46.9 87.2L45.3 86.0L43.7 84.8L42.1 83.6L40.5 82.5L39.0 81.3L37.4 80.1L35.8 78.9L34.2 77.8L32.6 76.6L31.0 75.4L29.4 74.2L27.9 73.1L26.3 71.9L24.7 70.7L23.1 69.6L21.5 68.4L20.2 67.4L18.7 66.3L17.6 65.6L16.5 64.8L15.3 64.0L14.6 63.5L13.7 62.9L12.8 62.3L11.9 61.7L10.9 61.0L10.0 60.4L9.1 59.8L8.2 59.2L7.3 58.6L6.4 58.0L5.5 57.4L4.6 56.8L3.6 56.2L2.7 55.6L1.8 55.0L0.9 54.4L0.0 53.8L0.0 52.7L0.0 51.7L0.0 50.4L0.0 49.2L0.0 48.1L0.0 47.3L0.0 46.5L0.0 46.1L0.1 45.9L0.6 45.6L1.4 45.0L1.7 44.8L2.0 44.5L3.3 43.6L3.6 43.4L4.8 42.5L5.1 42.3L5.8 42.2L6.1 42.0L6.5 41.7L7.0 41.2L7.4 41.0L7.5 41.0L7.7 40.9L8.9 41.1L9.3 41.2L9.9 41.3L10.1 41.2L10.3 41.1L10.5 40.8L10.5 40.4L10.5 40.1L10.6 39.9L10.7 39.9L10.9 39.9L11.3 39.9L12.0 39.9L12.2 39.9L13.0 39.8L14.1 39.6L15.0 39.3L15.7 39.1L16.4 38.6L17.0 38.0L17.5 37.1L18.0 36.3L18.9 35.9L19.7 35.6L20.1 35.5L21.1 35.1L22.0 34.5L22.7 33.9L23.4 33.8L24.1 33.7L24.3 33.6L24.5 33.4L24.5 33.0L24.3 32.8L24.0 32.7L23.8 32.5L23.6 32.5L23.5 32.3L23.5 32.0L23.6 31.7L23.7 31.4L23.7 31.0L23.5 30.6L23.4 30.3L23.4 30.0L23.5 29.8L23.8 29.6L24.1 29.6L24.6 29.6L25.4 29.5L27.4 28.8L27.6 28.6L27.7 28.1L27.9 27.7L28.1 27.6L28.2 27.5L28.9 27.4L29.8 27.2L30.2 27.2L31.3 27.3L32.0 27.3L33.3 27.4L34.1 27.4L34.9 27.4L35.9 27.4L36.1 27.3L36.1 27.0L35.9 26.4L36.0 26.1L36.4 25.7L36.9 25.4L36.7 24.9L36.3 24.6L35.8 24.2L35.5 24.1L35.0 23.6L34.7 23.1L34.5 22.0L34.2 21.4L33.9 20.7L34.1 19.3L33.8 18.5L33.7 18.2L33.7 17.7L33.9 17.0L33.8 16.0L33.4 14.9L33.6 14.6L33.7 14.4L33.6 14.2L33.3 13.9L33.1 13.6L33.2 13.4L33.4 13.0L33.4 12.8L32.8 12.4L31.7 11.6L31.4 11.3L31.3 10.9L32.3 11.0L32.8 11.0L34.0 10.5L34.9 9.8L35.6 9.5L36.2 8.8L36.8 8.3L37.6 7.8L40.0 6.7L40.4 6.7L41.1 7.0L41.8 6.9L42.3 6.5L42.8 5.6L43.6 5.1L44.6 4.6L45.9 4.0L46.7 3.6L48.1 3.1L51.6 2.9L53.4 2.6L54.6 2.7L55.8 1.9L56.4 1.7L59.1 1.6L60.3 1.1L65.1 1.1L65.7 1.3L66.2 1.6L67.2 2.3L67.7 2.4L68.3 2.3L69.8 1.6L71.4 1.2L72.3 0.8L72.7 0.3L73.5 0.0L73.9 0.5L75.6 0.9L76.6 0.8L77.1 0.7L76.9 0.0L78.0 0.2L78.9 0.5L79.8 1.2L80.4 1.3L81.4 1.0L83.6 0.8Z';
 const SEAL2=`<div class="seal2"><svg viewBox="0 0 200 200" direction="ltr" style="direction:ltr" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="#fff" stroke="#0b4ea2" stroke-width="2"/><circle cx="100" cy="100" r="90" fill="none" stroke="#0b4ea2" stroke-width=".8"/><path id="sr2" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0" fill="none"/><text fill="#0b4ea2" font-family="EB Garamond,serif" font-size="13" letter-spacing="2.6" direction="ltr"><textPath href="#sr2">CONDOR MOBILE · CONDOR MULTIMEDIA · ALGÉRIE ·</textPath></text><g transform="translate(42 44) scale(1.16)"><path d="${DZ}" fill="#0b4ea2" stroke="#12204d" stroke-width="1" stroke-linejoin="round"/></g></svg><img src="brand/c-dark.png" alt=""></div>`;
-function dipHTML(c){
- return `<div class="dipc"><div class="dip"><img class="wm" src="brand/c-light.png" alt="">
- <div class="dtop"><div class="iss"><b>كوندور موبايل</b><b>كوندور ملتيميديا</b><i>Condor Mobile · Condor Multimedia</i></div>
- <div class="mid"><img class="lg" src="brand/c-light.png" alt="Condor"><div class="lat">Académie Condor</div></div>
- <div class="qr">${qrSvg(verifyUrl(c))}<span>Nº ${esc(c.id)}</span><span>${esc(c.dateEn||'')}</span></div></div>
- <h2>شهادة اجتياز</h2><div class="fr">Certificat de réussite</div>
- <p class="t1">تشهد <b>كوندور موبايل</b> و<b>كوندور ملتيميديا</b>، عبر أكاديمية كوندور، بأنّ</p>
- <div class="dn">${esc(c.name)}</div><div class="nml">${esc(c.latin||'')}</div>
- <p class="t1">قد أتمّ بنجاح برنامج «شهادتي» لمستشاري البيع، واجتاز دوراته الأربع بمعدّل عام قدره <b>${esc(c.avg)}%</b>.</p>
- <div class="mods">${(c.mods||[]).map(x=>`<span>${esc(x.c||'')} ${esc(x.t)} · ${esc(x.s)}%</span>`).join('')}</div>
- <div class="foot"><div class="sig"><svg viewBox="0 0 150 44"><path d="M8 32 C22 6 34 38 48 20 S70 8 78 28 S108 10 142 22" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div><b>مدير التكوين</b>Directeur de la formation</div></div>${SEAL2}<div class="sig"><svg viewBox="0 0 150 44"><path d="M10 26 C30 30 40 8 58 22 S84 36 96 16 S124 30 140 18" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div><b>المدير التجاري</b>Directeur commercial</div></div></div></div></div>`;
-}
 function dipBlock(c){return `<div class="dipwrap">${dipHTML(c)}<p class="hint">الشهادة بالعرض. أدِر الهاتف لرؤيتها أكبر.</p></div><div class="row"><button class="btn" data-pdf="${esc(c.id)}">تحميل الشهادة PDF</button><span class="msg" id="pdfmsg"></span></div>`}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function pdf(c,btn){
@@ -2659,41 +2948,64 @@ async function pdf(c,btn){
  btn.disabled=false;
 }
 function bindPdf(c){const b=app.querySelector('[data-pdf]');if(b)b.onclick=()=>pdf(c,b)}
-async function storeCert(c){S.certs[c.id]=c;save();const db=await dbP;if(!db)return 'local';try{await db.doc('certs/'+c.id).set(c);return 'shared'}catch(e){return 'local'}}
+function dipHTML(c){
+ const n=(c.mods||[]).length;
+ return `<div class="dipc"><div class="dip"><img class="wm" src="brand/c-light.png" alt="">
+ <div class="dtop"><div class="iss"><b>كوندور موبايل</b><b>كوندور ملتيميديا</b><i>Condor Mobile · Condor Multimedia</i></div>
+ <div class="mid"><img class="lg" src="brand/c-light.png" alt="Condor"><div class="lat">Académie Condor</div></div>
+ <div class="qr">${qrSvg(verifyUrl(c))}<span>Nº ${esc(c.id)}</span><span>${esc(c.dateEn||'')}</span>${c.sig?`<span class="sigl">SIG ${esc(String(c.sig).slice(0,16))}</span>`:''}</div></div>
+ <h2>شهادة اجتياز</h2><div class="fr">Certificat de réussite</div>
+ <p class="t1">تشهد <b>كوندور موبايل</b> و<b>كوندور ملتيميديا</b>، عبر أكاديمية كوندور، بأنّ</p>
+ <div class="dn">${esc(c.name)}</div><div class="nml">${esc(c.latin||'')}</div>
+ <p class="t1">قد أتمّ بنجاح برنامج «شهادتي» لمستشاري بيع الهواتف والتابلت، واجتاز دوراته ${NUMW[n]||n} بمعدّل عام قدره <b>${esc(c.avg)}%</b>.</p>
+ <div class="mods">${(c.mods||[]).map(x=>`<span>${esc(x.c||'')}${x.t?' '+bx(x.t):''} · <bdi dir="ltr">${esc(x.s)}%</bdi></span>`).join('')}</div>
+ <div class="foot"><div class="sig"><svg viewBox="0 0 150 44"><path d="M8 32 C22 6 34 38 48 20 S70 8 78 28 S108 10 142 22" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div><b>مدير التكوين</b>Directeur de la formation</div></div>${SEAL2}<div class="sig"><svg viewBox="0 0 150 44"><path d="M10 26 C30 30 40 8 58 22 S84 36 96 16 S124 30 140 18" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div><b>المدير التجاري</b>Directeur commercial</div></div></div></div></div>`;
+}
+async function storeCert(c){S.certs[c.id]=c;save()}
 let URLC=null;
 async function findCert(id){if(S.certs[id])return S.certs[id];if(URLC&&URLC.id===id)return URLC;const db=await dbP;if(!db)return null;try{const s=await db.doc('certs/'+id).get();return s.exists?s.data():null}catch(e){return null}}
+const ownCert=()=>Object.values(S.certs).filter(c=>c.own&&c.mods&&c.mods.length===COURSES.length).pop();
 function cert(){
- const mine=Object.values(S.certs).filter(c=>c.own).pop();
- if(mine){app.innerHTML=`<div class="sect" style="margin-top:0"><div><h1>شهادتي</h1><p style="margin:0;color:var(--mut)">رقم شهادتك <span class="code">${esc(mine.id)}</span>. احتفظ به لتعيد تحميل الشهادة من قسم «الشهادات» في أي وقت.</p></div><small>My Certificate</small></div>${dipBlock(mine)}`;bindPdf(mine);return}
- app.innerHTML=`<div class="lead"><div><h1>سجلّي وشهادتي</h1><p>${allPassed()?'اجتزت الدورات الأربع. اكتب اسمك كما سيظهر على الشهادة.':`تصدر الشهادة بعد اجتياز الدورات الأربع. أنجزت ${nPassed()} من ${MODS.length}.`}</p>
- ${allPassed()?`<form id="nf" class="row" style="align-items:flex-end"><label class="field">الاسم واللقب بالعربية<input type="text" id="fullname" value="${esc(S.name)}" required></label><label class="field">بالأحرف اللاتينية (اختياري)<input type="text" id="latin" dir="ltr" value="${esc(S.latin)}"></label><button class="btn">إصدار الشهادة</button></form><p class="msg" id="smsg"></p>`:`<div class="row"><a class="btn" href="#home">متابعة الدورات</a><button class="btn o" id="demo">عرض شهادة نموذجية</button></div>`}</div>${record()}</div><div id="demobox"></div>`;
+ const mine=ownCert();
+ if(mine){app.innerHTML=`<div class="sect" style="margin-top:0"><div><h1>شهادتي</h1><p style="margin:0;color:var(--mut)">رقم شهادتك <span class="code">${esc(mine.id)}</span>. احتفظ به لتعيد تحميل الشهادة أو يتحقق منها أي شخص من قسم «التحقق من شهادة».</p></div><small>My Certificate</small></div>${dipBlock(mine)}`;bindPdf(mine);return}
+ const N=NUMW[COURSES.length]||COURSES.length;
+ app.innerHTML=`<div class="lead"><div class="hall"><h1>سجلّي وشهادتي</h1><p>${allPassed()?`اجتزت الدورات ${N}. اكتب اسمك كما سيظهر على الشهادة.`:`تصدر الشهادة بعد اجتياز الدورات ${N}. أنجزت ${nPassed()} من ${COURSES.length}.`}</p>
+ ${allPassed()?`<form id="nf" class="row" style="align-items:flex-end"><label class="field" style="color:#dce8ff">الاسم واللقب بالعربية<input type="text" id="fullname" value="${esc(S.name)}" maxlength="80" required></label><label class="field" style="color:#dce8ff">بالأحرف اللاتينية (اختياري)<input type="text" id="latin" dir="ltr" maxlength="80" value="${esc(S.latin)}"></label><button class="btn g">إصدار الشهادة</button></form><p class="msg" id="smsg" style="color:#fff"></p>`:`<div class="row"><a class="btn g" href="#home">متابعة الدورات</a><button class="btn w" id="demo">عرض شهادة نموذجية</button></div>`}</div>${record()}</div><div id="demobox"></div>`;
  const nf=document.getElementById('nf');
- if(nf)nf.onsubmit=async e=>{e.preventDefault();const nm=document.getElementById('fullname').value.trim();if(!nm)return;S.name=nm;S.latin=document.getElementById('latin').value.trim();
-  const id='CND-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
-  const c={id,name:nm,latin:S.latin,date:today(),dateEn:todayEn(),avg:avg(),own:true,mods:MODS.map(m=>({c:CODES[m.id],t:m.t,s:S.res[m.id].score}))};
-  nf.querySelector('button').disabled=true;document.getElementById('smsg').textContent='جارٍ إصدار الشهادة…';
-  const where=await storeCert(c);S.lastWhere=where;save();cert()};
+ if(nf)nf.onsubmit=async e=>{e.preventDefault();const nm=document.getElementById('fullname').value.trim();if(!nm)return;S.name=nm;S.latin=document.getElementById('latin').value.trim();save();
+  const b=nf.querySelector('button'),m=document.getElementById('smsg');b.disabled=true;m.textContent='جارٍ إصدار الشهادة…';
+  try{const c=await E.issue({name:nm,latin:S.latin});c.own=true;await storeCert(c);cert()}catch(err){b.disabled=false;m.textContent=err.code==='not_passed'?'سجل الخادم لا يُظهر اجتياز كل الدورات بعد.':'تعذّر إصدار الشهادة. أعد المحاولة.'}};
  const d=document.getElementById('demo');
- if(d)d.onclick=()=>{const c={id:'CND-2026-DEMO01',name:'أمين بن علي',latin:'Amine Benali',date:today(),dateEn:todayEn(),avg:92,mods:MODS.map((m,i)=>({c:CODES[m.id],t:m.t,s:[100,80,95,90][i]}))};document.getElementById('demobox').innerHTML='<div class="sect"><h2>شهادة نموذجية</h2><small>Specimen</small></div>'+dipBlock(c);bindPdf(c)};
+ if(d)d.onclick=()=>{const c={id:'CND-2026-SPECIMEN01',name:'أمين بن علي',latin:'Amine Benali',date:today(),dateEn:todayEn(),avg:92,mods:COURSES.map((x,i)=>({c:x.code,t:x.t,s:[100,89,95,88,88][i]||90}))};document.getElementById('demobox').innerHTML='<div class="sect"><h2>شهادة نموذجية</h2><small>Specimen</small></div>'+dipBlock(c);bindPdf(c)};
 }
 function certs(){
  const mineList=Object.values(S.certs);
- app.innerHTML=`<div class="lead" style="align-items:start"><div><h1>الشهادات</h1><p>أدخل رقم الشهادة للتحقق منها وعرضها وإعادة تحميلها بصيغة PDF.</p>
- <form id="vf" class="row" style="align-items:flex-end"><label class="field">رقم الشهادة<input type="text" id="cid" dir="ltr" placeholder="CND-2026-XXXXXX" autocomplete="off"></label><button class="btn">بحث</button></form><p class="msg" id="vmsg"></p></div>
- <div class="box"><h3 style="margin-bottom:8px">الشهادات على هذا الجهاز</h3>${mineList.length?mineList.map(c=>`<div class="pr"><span class="code">${esc(c.id)}</span><span>${esc(c.name)}</span><button class="btn o" style="min-height:34px;padding:4px 12px;font-size:13px" data-id="${esc(c.id)}">عرض</button></div>`).join(''):'<p class="s" style="margin:0">لا توجد شهادات صادرة من هذا الجهاز بعد.</p>'}</div></div><div id="res"></div>`;
- const show=async id=>{id=id.trim().toUpperCase();const m=document.getElementById('vmsg'),r=document.getElementById('res');if(!/^CND-\d{4}-[A-Z0-9]{6}$/.test(id)){m.className='msg no';m.textContent='صيغة الرقم: CND-2026-XXXXXX';r.innerHTML='';return}
-  m.className='msg';m.textContent='جارٍ البحث…';const c=await findCert(id);
-  if(!c){m.className='msg no';m.textContent='لا توجد شهادة بهذا الرقم.';r.innerHTML='';return}
-  m.className='msg ok';m.textContent='شهادة صحيحة، صادرة بتاريخ '+(c.date||'')+'.';r.innerHTML='<div class="sect"><h2>'+esc(c.name)+'</h2><small>'+esc(c.id)+'</small></div>'+dipBlock(c);bindPdf(c)};
+ app.innerHTML=`<div class="lead"><div class="hall"><h1>التحقق من شهادة</h1><p>أدخل رقم الشهادة أو امسح رمز QR الموجود عليها، للتأكد من صحتها وعرضها وإعادة تحميلها بصيغة PDF.</p>
+ <form id="vf" class="row" style="align-items:flex-end"><label class="field" style="color:#dce8ff">رقم الشهادة<input type="text" id="cid" dir="ltr" placeholder="CND-2026-XXXXXXXXXX" autocomplete="off"></label><button class="btn g">تحقق</button></form><p class="msg" id="vmsg" style="color:#fff"></p></div>
+ <div class="box"><h3 style="margin-bottom:8px">الشهادات على هذا الجهاز</h3>${mineList.length?mineList.map(c=>`<div class="pr" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:14px"><span class="code">${esc(c.id)}</span><span>${esc(c.name)}</span><button class="btn o sm" data-id="${esc(c.id)}">عرض</button></div>`).join(''):'<p class="s" style="margin:0;white-space:normal">لا توجد شهادات صادرة من هذا الجهاز بعد.</p>'}
+ <p class="mode">${API?'التحقق يتم من سجل كوندور المركزي مع فحص التوقيع الرقمي.':'نسخة عرض: التحقق يتم على هذا الجهاز ومن رمز QR. التحقق المركزي والتوقيع الرقمي يعملان في نسخة الخادم.'}</p></div></div><div id="res"></div>`;
+ const show=async id=>{id=id.trim().toUpperCase();const m=document.getElementById('vmsg'),r=document.getElementById('res');if(!/^CND-\d{4}-[A-Z0-9]{6,12}$/.test(id)){m.textContent='صيغة الرقم: CND-2026-XXXXXXXXXX';r.innerHTML='';return}
+  m.textContent='جارٍ التحقق…';let v;try{v=await E.verify(id)}catch(e){v={status:'error'}}m.textContent='';
+  if(v.status==='notfound'||v.status==='error'){r.innerHTML=`<div class="vstat no">${I.shieldx}<div><b>${v.status==='error'?'تعذّر الاتصال بسجل الشهادات':'لا توجد شهادة بهذا الرقم'}</b><span>${v.status==='error'?'أعد المحاولة بعد قليل.':'تأكد من الرقم. أي شهادة غير موجودة في السجل لا تعتبر صادرة عن كوندور.'}</span></div></div>`;return}
+  const c=v.cert;
+  if(v.status==='revoked'){r.innerHTML=`<div class="vstat no">${I.shieldx}<div><b>هذه الشهادة ملغاة</b><span>${esc(c.name)} · ${esc(c.id)}${c.reason?' · السبب: '+esc(c.reason):''}</span></div></div>`;return}
+  const how=v.mode==='server'?(v.sigValid?'مسجلة في سجل كوندور، والتوقيع الرقمي سليم.':'تحذير: التوقيع الرقمي غير مطابق.'):c.fromQr?'بيانات من رمز QR (نسخة عرض، بلا توقيع رقمي).':'موجودة على هذا الجهاز (نسخة عرض).';
+  r.innerHTML=`<div class="vstat ${v.mode==='server'&&!v.sigValid?'no':'ok'}">${I.shield}<div><b>شهادة صحيحة · ${esc(c.name)}</b><span>صادرة بتاريخ ${esc(c.date||'')}. ${how}</span></div></div>`+dipBlock(c);bindPdf(c)};
  document.getElementById('vf').onsubmit=e=>{e.preventDefault();show(document.getElementById('cid').value)};
  app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{document.getElementById('cid').value=b.dataset.id;show(b.dataset.id)});
- const sp=new URLSearchParams(location.search),q=sp.get('n'),qd=sp.get('d');if(qd){const c=unpackCert(qd);if(c&&(!q||c.id===q.toUpperCase())){URLC=c}}if(q){document.getElementById('cid').value=q;show(q)}
+ const sp=new URLSearchParams(location.search),q=sp.get('n'),qd=sp.get('d');if(qd&&!API){const c=unpackCert(qd);if(c&&(!q||c.id===q.toUpperCase()))URLC=c}if(q){document.getElementById('cid').value=q;show(q)}
 }
+document.addEventListener('keydown',e=>{if(!QZ||view.mode!=='exam'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(/^[1-6]$/.test(e.key)){const b=app.querySelectorAll('.opt')[+e.key-1];if(b&&!b.disabled){e.preventDefault();b.click()}}
+ else if(e.key==='Enter'){const b=document.getElementById('confirm')||document.getElementById('next')||document.getElementById('finish');if(b&&!b.disabled&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();b.click()}}});
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(a&&location.hash===a.getAttribute('href'))route()});
-route();
+(async()=>{
+ app.innerHTML='<p class="s" style="text-align:center;padding:60px 0">جارٍ التحميل…</p>';
+ try{COURSES=await E.courses()}catch(e){app.innerHTML='<div class="box" style="text-align:center"><h3>تعذّر الاتصال بالمنصة</h3><p class="s">أعد تحميل الصفحة بعد قليل.</p></div>';return}
+ if(API){try{const me=await E.me();if(me&&me.res){S.res=me.res;save()}}catch(e){}}
+ route();
+})();
 }
 </script>
-
-</body>
-</html>
+</body></html>
