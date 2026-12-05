@@ -281,7 +281,7 @@ input[type=text]:focus{outline:none;border-color:var(--bl2);box-shadow:0 0 0 4px
 .dip{background:#fff url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%230b4ea2' stroke-opacity='.07' stroke-width='1'><path d='M30 8 L36 24 L52 30 L36 36 L30 52 L24 36 L8 30 L24 24Z'/><path d='M14.4 14.4 L30 20.9 L45.6 14.4 L39.1 30 L45.6 45.6 L30 39.1 L14.4 45.6 L20.9 30Z'/><circle cx='30' cy='30' r='5'/><path d='M0 0 L6 6 M60 0 L54 6 M0 60 L6 54 M60 60 L54 54 M0 30 L8 30 M52 30 L60 30 M30 0 L30 8 M30 52 L30 60'/></g></svg>") center/4.2cqw 4.2cqw}
 .dip .wm{position:absolute;left:50%;top:52%;width:36cqw;transform:translate(-50%,-50%);opacity:.04;pointer-events:none}
 .dip>*{position:relative}
-.dip .wm{position:absolute}
+.dip .wm,.dip .ph{position:absolute}
 .dip .dtop{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqw}
 .dip .iss{text-align:right;font:1.5cqw/1.5 "IBM Plex Sans Arabic",sans-serif;color:#12204d}
 .dip .iss b{display:block;font:700 2cqw/1.35 Amiri,serif}
@@ -290,8 +290,21 @@ input[type=text]:focus{outline:none;border-color:var(--bl2);box-shadow:0 0 0 4px
 .dip .mid .lg{height:5.6cqw;margin:0 0 .4cqw}
 .dip .mid .lat{font-size:1.6cqw}
 .dip .qr{justify-self:start;display:flex;flex-direction:column;align-items:center;gap:.1cqw;font:1.1cqw "EB Garamond",serif;color:#5f6472;direction:ltr;letter-spacing:.04em}
-.dip .qr svg{width:9.5cqw;height:9.5cqw;display:block;background:#fff;padding:.5cqw;border:.08cqw solid #d5dbe6}
-.dip .qr svg path,.dip .qr svg rect[fill="black"]{fill:#12204d}
+.dip .qrf{position:relative;padding:.75cqw .75cqw .5cqw;border:.1cqw solid #0b4ea2;border-radius:1.4cqw;background:#fff;box-shadow:0 0 0 .35cqw #fff,0 0 0 .45cqw #c9a24a;margin-bottom:.5cqw;display:flex;flex-direction:column;align-items:center}
+.dip .qrf i{position:absolute;width:1.3cqw;height:1.3cqw;border:.22cqw solid #c9a24a}
+.dip .qrf .k1{top:-.55cqw;left:-.55cqw;border-right:0;border-bottom:0;border-top-left-radius:.6cqw}
+.dip .qrf .k2{top:-.55cqw;right:-.55cqw;border-left:0;border-bottom:0;border-top-right-radius:.6cqw}
+.dip .qrf .k3{bottom:-.55cqw;left:-.55cqw;border-right:0;border-top:0;border-bottom-left-radius:.6cqw}
+.dip .qrf .k4{bottom:-.55cqw;right:-.55cqw;border-left:0;border-top:0;border-bottom-right-radius:.6cqw}
+.dip .qrb{position:relative;width:11cqw;height:11cqw}
+.dip .qrb svg{width:100%;height:100%;display:block}
+.dip .qrb img{position:absolute;left:50%;top:50%;width:2.1cqw;transform:translate(-50%,-50%)}
+.dip .qrf em{font:italic .95cqw "IBM Plex Sans Arabic",sans-serif;color:#0b4ea2;margin-top:.25cqw;white-space:nowrap}
+.dip .qrf em b{font:italic 600 .95cqw "EB Garamond",serif}
+.dip .ph{position:absolute;opacity:.13;pointer-events:none;height:auto}
+.dip .ph1{width:17cqw;left:3cqw;bottom:3.5cqw;transform:rotate(-14deg)}
+.dip .ph2{width:16cqw;right:2.5cqw;bottom:5cqw;transform:rotate(12deg)}
+.dip .ph3{width:12cqw;right:17cqw;top:3cqw;transform:rotate(-6deg);opacity:.09}
 .dip h2{margin-top:.4cqw}
 .dip .fr{font:italic 1.9cqw "EB Garamond",serif;color:#0b4ea2;direction:ltr;margin-top:-.2cqw}
 .seal2{position:relative;width:13.5cqw;aspect-ratio:1}
@@ -2771,7 +2784,7 @@ const Local={att:{},
   return A.ans[qid]={ok,c,w:x.q.w}},
  finish:async aid=>{const A=Local.att[aid];const total=A.qs.length,correct=A.qs.filter(o=>A.ans[o.q.id]&&A.ans[o.q.id].ok).length;const keys={};A.qs.forEach(o=>{if(!A.ans[o.q.id])keys[o.q.id]={c:keyOf(o.q,o.perm),w:o.q.w}});delete Local.att[aid];
   return {score:Math.round(correct/total*100),correct,total,keys}},
- issue:async({name,latin})=>{if(!allPassed())throw new Error('not_passed');const c={id:'CND-'+new Date().getFullYear()+'-'+rid(10),name,latin,date:today(),dateEn:todayEn(),avg:avg(),own:true,mods:COURSES.map(x=>({c:x.code,t:x.t,s:S.res[x.id].score}))};
+ issue:async({name,latin})=>{if(!allPassed())throw new Error('not_passed');const c={id:'CND-'+new Date().getFullYear()+'-'+rid(10),name,latin,date:today(),dateEn:todayEn(),iso:new Date().toISOString().slice(0,10),avg:avg(),own:true,mods:COURSES.map(x=>({c:x.code,t:x.t,s:S.res[x.id].score}))};
   const db=await dbP;if(db){try{await db.doc('certs/'+c.id).set(c)}catch(e){}}return c},
  verify:async id=>{const c=await findCert(id);return c?{status:c.revoked?'revoked':'valid',cert:c,mode:'demo'}:{status:'notfound'}}
 };
@@ -2920,11 +2933,17 @@ function tech(){
 const VERIFY='https://eb2abo-prog.github.io/condor-sav-demo/shahadati/';
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
-const packCert=c=>b64e({i:c.id,n:c.name,l:c.latin||'',a:c.avg,d:c.date,e:c.dateEn||'',c:(c.mods||[]).map(x=>x.c),s:(c.mods||[]).map(x=>x.s)});
+const isoOf=c=>c.iso||(c.issuedAt||'').slice(0,10);
+const packCert=c=>isoOf(c)?b64e([c.id,c.name,c.latin||'',c.avg,isoOf(c).replace(/-/g,''),(c.mods||[]).map(x=>x.s)]):b64e({i:c.id,n:c.name,l:c.latin||'',a:c.avg,d:c.date,e:c.dateEn||'',c:(c.mods||[]).map(x=>x.c),s:(c.mods||[]).map(x=>x.s)});
 const OLD=['CND 101','CND 102','CND 201','CND 202'];
-const unpackCert=s=>{const o=b64d(s);if(!o||!o.i)return null;const codes=o.c||OLD;return {id:o.i,name:o.n,latin:o.l,avg:o.a,date:o.d,dateEn:o.e,fromQr:true,mods:codes.map((cd,k)=>{const cc=COURSES.find(x=>x.code===cd);return {c:cd,t:cc&&o.c?cc.t:'',s:(o.s||[])[k]??'—'}})}};
+const unpackCert=s=>{let o=b64d(s);if(Array.isArray(o)){const [i,n,l,a,d,sc]=o;const dt=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));return {id:i,name:n,latin:l,avg:a,iso:d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6),date:dt.toLocaleDateString('ar-DZ',{year:'numeric',month:'long',day:'numeric'}),dateEn:dt.toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}).toUpperCase(),fromQr:true,mods:COURSES.map((x,k)=>({c:x.code,t:x.t,s:(sc||[])[k]??'—'}))}}if(!o||!o.i)return null;const codes=o.c||OLD;return {id:o.i,name:o.n,latin:o.l,avg:o.a,date:o.d,dateEn:o.e,fromQr:true,mods:codes.map((cd,k)=>{const cc=COURSES.find(x=>x.code===cd);return {c:cd,t:cc&&o.c?cc.t:'',s:(o.s||[])[k]??'—'}})}};
 const verifyUrl=c=>API?location.origin+location.pathname+'?n='+encodeURIComponent(c.id)+'#certs':VERIFY+'?n='+encodeURIComponent(c.id)+'&d='+packCert(c)+'#certs';
-function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
+function qrSvg(text){try{const q=qrcode(0,text.length>120?'Q':'H');q.addData(text);q.make();const n=q.getModuleCount(),g='g'+rid(6);
+ const fin=(r,c)=>(r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);let s=Math.round(n*.22);if((n-s)%2)s++;const a=(n-s)/2,b=a+s;
+ let dots='';for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(fin(r,c)||(r>=a-.01&&r<b&&c>=a&&c<b)||!q.isDark(r,c))continue;dots+=`<circle cx="${c+.5}" cy="${r+.5}" r=".43"/>`}
+ const eye=(x,y)=>`<rect x="${x+.5}" y="${y+.5}" width="6" height="6" rx="2.1" fill="none" stroke="url(#${g})" stroke-width="1"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx="1" fill="url(#${g})"/>`;
+ return `<svg viewBox="-1 -1 ${n+2} ${n+2}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${n}" y2="${n}"><stop offset="0" stop-color="#0d1f52"/><stop offset=".55" stop-color="#0b4ea2"/><stop offset="1" stop-color="#1560c9"/></linearGradient></defs><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/><g fill="url(#${g})">${dots}</g>${eye(0,0)}${eye(n-7,0)}${eye(0,n-7)}<rect x="${a+.3}" y="${a+.3}" width="${s-.6}" height="${s-.6}" rx="${s*.28}" fill="#fff" stroke="#0b4ea2" stroke-width=".35"/></svg>`}catch(e){return ''}}
+function qrBlock(text){return `<div class="qrf"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><div class="qrb">${qrSvg(text)}<img src="brand/c-light.png" alt=""></div><em>امسح للتحقق · <b>Scan to verify</b></em></div>`}
 const DZ='M83.6 0.8L83.7 1.1L83.7 1.4L83.2 1.7L82.9 1.8L82.6 2.5L81.9 3.0L81.8 3.1L81.8 3.3L82.3 3.5L82.4 3.7L82.5 4.0L82.3 5.0L82.2 5.7L82.0 6.7L82.0 7.1L82.2 7.5L82.3 7.9L82.4 8.3L82.3 9.3L82.5 9.8L82.7 10.4L82.3 11.0L82.1 11.6L82.0 12.4L82.0 12.9L81.7 13.4L81.4 13.9L81.0 14.1L80.5 14.4L80.0 14.7L79.6 15.6L78.6 16.3L78.4 16.5L78.4 17.1L78.4 17.9L78.5 18.5L79.0 19.4L79.4 20.4L79.5 21.0L79.6 21.2L80.2 21.5L81.2 22.0L81.3 22.1L81.8 22.8L82.3 24.1L82.4 24.9L83.3 25.6L84.1 26.2L84.9 26.8L85.7 27.4L85.8 27.5L86.1 28.8L86.4 30.0L86.7 31.4L87.0 32.7L87.4 34.3L87.6 35.2L87.9 36.3L88.1 37.6L87.7 37.9L87.1 38.3L87.5 38.9L88.3 40.0L88.7 40.9L88.9 41.3L89.2 42.4L89.5 43.4L89.6 43.7L89.7 44.6L89.6 46.8L89.8 49.6L90.1 51.0L89.6 52.3L89.2 53.5L89.3 54.1L89.5 55.1L89.7 55.8L90.0 56.2L89.9 57.4L89.8 57.8L88.9 58.4L88.0 59.0L87.7 59.5L87.7 60.0L87.8 60.5L88.4 61.4L89.4 62.9L90.5 64.5L90.6 64.9L90.6 66.0L91.0 67.5L91.5 68.1L91.7 68.6L92.1 68.9L92.4 69.1L92.6 69.2L93.8 68.8L95.8 69.4L97.8 70.1L97.9 70.2L98.3 71.0L99.0 72.4L99.5 73.5L100.0 74.4L97.5 76.1L95.0 77.8L92.5 79.5L90.0 81.1L87.5 82.8L85.0 84.5L82.4 86.2L79.9 87.8L78.3 88.9L77.2 89.9L75.9 91.2L74.6 92.4L73.7 93.3L72.4 94.6L71.7 95.2L70.3 96.6L69.9 96.8L68.0 97.2L66.3 97.6L64.7 98.0L63.6 98.2L62.5 98.4L61.0 98.7L59.9 99.0L58.7 99.2L58.5 99.3L58.3 99.3L58.1 99.3L57.8 99.1L57.4 98.8L57.2 98.6L57.1 98.4L57.2 98.0L57.4 97.7L57.5 97.5L57.6 97.3L57.8 97.2L57.8 97.0L57.7 96.6L57.6 96.1L57.6 95.3L57.6 95.0L57.6 94.9L57.2 94.5L56.5 94.2L55.9 94.0L55.6 93.9L55.0 93.8L54.0 93.5L53.7 93.4L53.1 92.6L52.8 92.4L51.4 92.2L50.9 92.1L50.5 91.9L50.2 91.7L50.0 91.2L50.0 90.9L49.9 90.7L48.3 89.8L47.9 89.5L47.7 89.2L47.7 88.8L47.7 88.3L47.7 87.9L47.6 87.7L46.9 87.2L45.3 86.0L43.7 84.8L42.1 83.6L40.5 82.5L39.0 81.3L37.4 80.1L35.8 78.9L34.2 77.8L32.6 76.6L31.0 75.4L29.4 74.2L27.9 73.1L26.3 71.9L24.7 70.7L23.1 69.6L21.5 68.4L20.2 67.4L18.7 66.3L17.6 65.6L16.5 64.8L15.3 64.0L14.6 63.5L13.7 62.9L12.8 62.3L11.9 61.7L10.9 61.0L10.0 60.4L9.1 59.8L8.2 59.2L7.3 58.6L6.4 58.0L5.5 57.4L4.6 56.8L3.6 56.2L2.7 55.6L1.8 55.0L0.9 54.4L0.0 53.8L0.0 52.7L0.0 51.7L0.0 50.4L0.0 49.2L0.0 48.1L0.0 47.3L0.0 46.5L0.0 46.1L0.1 45.9L0.6 45.6L1.4 45.0L1.7 44.8L2.0 44.5L3.3 43.6L3.6 43.4L4.8 42.5L5.1 42.3L5.8 42.2L6.1 42.0L6.5 41.7L7.0 41.2L7.4 41.0L7.5 41.0L7.7 40.9L8.9 41.1L9.3 41.2L9.9 41.3L10.1 41.2L10.3 41.1L10.5 40.8L10.5 40.4L10.5 40.1L10.6 39.9L10.7 39.9L10.9 39.9L11.3 39.9L12.0 39.9L12.2 39.9L13.0 39.8L14.1 39.6L15.0 39.3L15.7 39.1L16.4 38.6L17.0 38.0L17.5 37.1L18.0 36.3L18.9 35.9L19.7 35.6L20.1 35.5L21.1 35.1L22.0 34.5L22.7 33.9L23.4 33.8L24.1 33.7L24.3 33.6L24.5 33.4L24.5 33.0L24.3 32.8L24.0 32.7L23.8 32.5L23.6 32.5L23.5 32.3L23.5 32.0L23.6 31.7L23.7 31.4L23.7 31.0L23.5 30.6L23.4 30.3L23.4 30.0L23.5 29.8L23.8 29.6L24.1 29.6L24.6 29.6L25.4 29.5L27.4 28.8L27.6 28.6L27.7 28.1L27.9 27.7L28.1 27.6L28.2 27.5L28.9 27.4L29.8 27.2L30.2 27.2L31.3 27.3L32.0 27.3L33.3 27.4L34.1 27.4L34.9 27.4L35.9 27.4L36.1 27.3L36.1 27.0L35.9 26.4L36.0 26.1L36.4 25.7L36.9 25.4L36.7 24.9L36.3 24.6L35.8 24.2L35.5 24.1L35.0 23.6L34.7 23.1L34.5 22.0L34.2 21.4L33.9 20.7L34.1 19.3L33.8 18.5L33.7 18.2L33.7 17.7L33.9 17.0L33.8 16.0L33.4 14.9L33.6 14.6L33.7 14.4L33.6 14.2L33.3 13.9L33.1 13.6L33.2 13.4L33.4 13.0L33.4 12.8L32.8 12.4L31.7 11.6L31.4 11.3L31.3 10.9L32.3 11.0L32.8 11.0L34.0 10.5L34.9 9.8L35.6 9.5L36.2 8.8L36.8 8.3L37.6 7.8L40.0 6.7L40.4 6.7L41.1 7.0L41.8 6.9L42.3 6.5L42.8 5.6L43.6 5.1L44.6 4.6L45.9 4.0L46.7 3.6L48.1 3.1L51.6 2.9L53.4 2.6L54.6 2.7L55.8 1.9L56.4 1.7L59.1 1.6L60.3 1.1L65.1 1.1L65.7 1.3L66.2 1.6L67.2 2.3L67.7 2.4L68.3 2.3L69.8 1.6L71.4 1.2L72.3 0.8L72.7 0.3L73.5 0.0L73.9 0.5L75.6 0.9L76.6 0.8L77.1 0.7L76.9 0.0L78.0 0.2L78.9 0.5L79.8 1.2L80.4 1.3L81.4 1.0L83.6 0.8Z';
 const SEAL2=`<div class="seal2"><svg viewBox="0 0 200 200" direction="ltr" style="direction:ltr" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="#fff" stroke="#0b4ea2" stroke-width="2"/><circle cx="100" cy="100" r="90" fill="none" stroke="#0b4ea2" stroke-width=".8"/><path id="sr2" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0" fill="none"/><text fill="#0b4ea2" font-family="EB Garamond,serif" font-size="13" letter-spacing="2.6" direction="ltr"><textPath href="#sr2">CONDOR MOBILE · CONDOR MULTIMEDIA · ALGÉRIE ·</textPath></text><g transform="translate(42 44) scale(1.16)"><path d="${DZ}" fill="#0b4ea2" stroke="#12204d" stroke-width="1" stroke-linejoin="round"/></g></svg><img src="brand/c-dark.png" alt=""></div>`;
 function dipBlock(c){return `<div class="dipwrap">${dipHTML(c)}<p class="hint">الشهادة بالعرض. أدِر الهاتف لرؤيتها أكبر.</p></div><div class="row"><button class="btn" data-pdf="${esc(c.id)}">تحميل الشهادة PDF</button><span class="msg" id="pdfmsg"></span></div>`}
@@ -2950,14 +2969,14 @@ async function pdf(c,btn){
 function bindPdf(c){const b=app.querySelector('[data-pdf]');if(b)b.onclick=()=>pdf(c,b)}
 function dipHTML(c){
  const n=(c.mods||[]).length;
- return `<div class="dipc"><div class="dip"><img class="wm" src="brand/c-light.png" alt="">
+ return `<div class="dipc"><div class="dip"><img class="wm" src="brand/c-light.png" alt=""><img class="ph ph1" src="brand/ph1.webp" alt=""><img class="ph ph2" src="brand/ph2.webp" alt=""><img class="ph ph3" src="brand/ph3.webp" alt="">
  <div class="dtop"><div class="iss"><b>كوندور موبايل</b><b>كوندور ملتيميديا</b><i>Condor Mobile · Condor Multimedia</i></div>
  <div class="mid"><img class="lg" src="brand/c-light.png" alt="Condor"><div class="lat">Académie Condor</div></div>
- <div class="qr">${qrSvg(verifyUrl(c))}<span>Nº ${esc(c.id)}</span><span>${esc(c.dateEn||'')}</span>${c.sig?`<span class="sigl">SIG ${esc(String(c.sig).slice(0,16))}</span>`:''}</div></div>
+ <div class="qr">${qrBlock(verifyUrl(c))}<span>Nº ${esc(c.id)}</span><span>${esc(c.dateEn||'')}</span>${c.sig?`<span class="sigl">SIG ${esc(String(c.sig).slice(0,16))}</span>`:''}</div></div>
  <h2>شهادة اجتياز</h2><div class="fr">Certificat de réussite</div>
  <p class="t1">تشهد <b>كوندور موبايل</b> و<b>كوندور ملتيميديا</b>، عبر أكاديمية كوندور، بأنّ</p>
  <div class="dn">${esc(c.name)}</div><div class="nml">${esc(c.latin||'')}</div>
- <p class="t1">قد أتمّ بنجاح برنامج «شهادتي» لمستشاري بيع الهواتف والتابلت، واجتاز دوراته ${NUMW[n]||n} بمعدّل عام قدره <b>${esc(c.avg)}%</b>.</p>
+ <p class="t1">قد أتمّ بنجاح برنامج «شهادتي» لمستشاري بيع الهواتف والتابلت، واجتاز دوراته ${NUMW[n]||n} بمعدّل عام قدره <b><bdi dir="ltr">${esc(c.avg)}%</bdi></b>.</p>
  <div class="mods">${(c.mods||[]).map(x=>`<span>${esc(x.c||'')}${x.t?' '+bx(x.t):''} · <bdi dir="ltr">${esc(x.s)}%</bdi></span>`).join('')}</div>
  <div class="foot"><div class="sig"><svg viewBox="0 0 150 44"><path d="M8 32 C22 6 34 38 48 20 S70 8 78 28 S108 10 142 22" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div><b>مدير التكوين</b>Directeur de la formation</div></div>${SEAL2}<div class="sig"><svg viewBox="0 0 150 44"><path d="M10 26 C30 30 40 8 58 22 S84 36 96 16 S124 30 140 18" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div><b>المدير التجاري</b>Directeur commercial</div></div></div></div></div>`;
 }
@@ -2976,7 +2995,7 @@ function cert(){
   const b=nf.querySelector('button'),m=document.getElementById('smsg');b.disabled=true;m.textContent='جارٍ إصدار الشهادة…';
   try{const c=await E.issue({name:nm,latin:S.latin});c.own=true;await storeCert(c);cert()}catch(err){b.disabled=false;m.textContent=err.code==='not_passed'?'سجل الخادم لا يُظهر اجتياز كل الدورات بعد.':'تعذّر إصدار الشهادة. أعد المحاولة.'}};
  const d=document.getElementById('demo');
- if(d)d.onclick=()=>{const c={id:'CND-2026-SPECIMEN01',name:'أمين بن علي',latin:'Amine Benali',date:today(),dateEn:todayEn(),avg:92,mods:COURSES.map((x,i)=>({c:x.code,t:x.t,s:[100,89,95,88,88][i]||90}))};document.getElementById('demobox').innerHTML='<div class="sect"><h2>شهادة نموذجية</h2><small>Specimen</small></div>'+dipBlock(c);bindPdf(c)};
+ if(d)d.onclick=()=>{const c={id:'CND-2026-SPECIMEN01',name:'أمين بن علي',latin:'Amine Benali',date:today(),dateEn:todayEn(),iso:new Date().toISOString().slice(0,10),avg:92,mods:COURSES.map((x,i)=>({c:x.code,t:x.t,s:[100,89,95,88,88][i]||90}))};document.getElementById('demobox').innerHTML='<div class="sect"><h2>شهادة نموذجية</h2><small>Specimen</small></div>'+dipBlock(c);bindPdf(c)};
 }
 function certs(){
  const mineList=Object.values(S.certs);
