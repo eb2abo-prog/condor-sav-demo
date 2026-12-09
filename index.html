@@ -319,6 +319,39 @@ footer small{display:block;color:#64748b;margin-top:6px}
 .chat form button{border:0;border-radius:12px;background:var(--blue);color:#fff;padding:0 14px;cursor:pointer}
 @media (max-width:980px){.quick{grid-template-columns:repeat(4,1fr)}.plans{grid-template-columns:1fr}}
 @media (max-width:420px){.quick{grid-template-columns:repeat(4,1fr);gap:8px}.qt{padding:10px 4px;font-size:11px;border-radius:16px}.qt .ic{width:38px;height:38px}.botbtn span{display:none}.botbtn{padding:0 17px}}
+/* v6 finder */
+.geo{border-radius:18px;padding:16px;color:#fff;background:linear-gradient(120deg,var(--navy),var(--navy-2) 60%,var(--blue));display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.geo .gi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);flex:none}
+.geo .gi svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
+.geo .gt{flex:1;min-width:180px}.geo .gt b{display:block;font-size:15px}.geo .gt span{font-size:13px;color:#c7d7f5}
+.geo .b{background:#fff;color:var(--navy);border:0}
+.geo.warn{background:linear-gradient(120deg,#7c2d12,#c2410c)}
+.geo .spin{width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:fdspin 1s linear infinite}
+@keyframes fdspin{to{transform:rotate(360deg)}}
+.fdbar{display:flex;gap:8px;margin-bottom:10px}
+.fdbar input,.fdbar select{font:inherit;font-size:15px;border:1px solid var(--line);background:rgba(255,255,255,.85);border-radius:14px;padding:11px 12px;color:var(--ink);min-width:0}
+.fdbar input{flex:1}.fdbar select{flex:0 0 40%}
+.fdchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fdchips button{font:inherit;font-size:13px;font-weight:700;border-radius:999px;border:1px solid rgba(21,101,255,.2);background:rgba(255,255,255,.7);color:#0b48c4;padding:5px 12px;cursor:pointer}
+.fdchips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fdcount{margin:4px 0 6px;font-size:13px}
+.ctr{padding:14px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid var(--line);margin-top:10px}
+.ctr.top{border:1.5px solid rgba(21,101,255,.45);box-shadow:0 10px 24px rgba(21,101,255,.12)}
+.ctr .hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.ctr h4{font-size:16px;font-weight:800;line-height:1.35}
+.ctr .loc{font-size:13px;color:var(--muted);margin-top:3px}
+.ctr .km{font-size:13px;font-weight:800;color:#0b48c4;background:rgba(21,101,255,.1);border-radius:12px;padding:4px 10px;white-space:nowrap;text-align:center}
+.ctr .km small{display:block;font-size:10px;font-weight:600;color:var(--muted)}
+.ctr .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ctr .acts{display:grid;grid-template-columns:1.25fr 1fr auto;gap:8px;margin-top:12px}
+.ctr .acts a{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;padding:10px 6px;font-weight:800;font-size:13.5px;white-space:nowrap;min-width:0}
+.ctr .acts svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.ctr .fcall{background:linear-gradient(135deg,var(--blue-2),var(--blue));color:#fff}
+.ctr .fwa{background:#25d366;color:#fff}.ctr .fwa svg{fill:#fff;stroke:none}
+.ctr .fwa.off{background:rgba(13,26,51,.06);color:var(--muted);pointer-events:none}
+.ctr .fgo{background:rgba(21,101,255,.08);color:#0b48c4;padding:10px 12px}
+.ctr .rank{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:1px 8px;margin-bottom:4px}
+.fdnote{font-size:12px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -362,6 +395,24 @@ footer small{display:block;color:#64748b;margin-top:6px}
     <div><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><b data-t="w3">تقنيون معتمدون</b><span data-t="w3d">مدرّبون على هواتف كوندور</span></span></div>
     <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span><b data-t="w4">إشعار SMS</b><span data-t="w4d">في كل مرحلة من الإصلاح</span></span></div>
   </div>
+
+  <!-- v6 NEAREST KHADAMATY FINDER -->
+  <section class="card" id="finder" style="margin-bottom:24px">
+    <div class="ch">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></div>
+      <div><h3><span data-t="fdT">أقرب مركز خدماتي إليك</span><span class="new" data-t="newTag">جديد</span></h3><div class="muted" data-t="fdD">49 نقطة خدمة ما بعد البيع عبر الوطن</div></div>
+    </div>
+    <div class="geo" id="fdGeo"></div>
+    <div class="fdbar">
+      <input id="fdQ" type="search" data-ph="fdQ" placeholder="ابحث عن مدينة أو وكيل…">
+      <select id="fdW"></select>
+    </div>
+    <div class="fdchips" id="fdType"></div>
+    <div class="muted fdcount" id="fdCount"></div>
+    <div id="fdList"></div>
+    <button class="b gray" id="fdMore" style="width:100%;justify-content:center;margin-top:12px"></button>
+    <p class="muted fdnote" data-t="fdNote">المسافة تقريبية بخط مستقيم. أماكن بعض النقاط محددة على مستوى المدينة فقط.</p>
+  </section>
 
   <!-- v5 QUICK SERVICES -->
   <nav class="quick" aria-label="services">
@@ -3148,5 +3199,139 @@ $('ppModel').addEventListener('change',renderParts);$('swModel').addEventListene
 apply();setInterval(hours,60000);
 if(location.hash==='#demo'){$('goBtn').click()}
 </script>
+<script>
+/* v6: nearest Khadamaty finder. Data: Liste Sites Khadamaty MM (actualisé), 49 points. Coordinates are approximate (geocoded by commune/city). */
+// t: c = مركز خدماتي مباشر, p = وكيل معتمد (CLP), a = وكيل معتمد (AA). k: speciality codes f=froid i=IT e=elect. g: 1 = commune-level coords, 0 = wilaya-city approx
+const KH=[
+{t:'c',n:'Khadamaty BBA (Mounia)',na:'مركز خدماتي برج بوعريريج (منية)',w:34,c:'Bordj Bou Arreridj',ca:'برج بوعريريج',a:'Rue Righi Said, devant le Café Achacha',p:'3075',k:'',la:36.0732,lo:4.7630,g:1},
+{t:'c',n:'Khadamaty Sétif',na:'مركز خدماتي سطيف',w:19,c:'Sétif (Ouled Brahim)',ca:'سطيف (أولاد إبراهيم)',a:'Bouaroua, devant le siège Djezzy, Ouled Brahim',p:'3075',k:'',la:36.1911,lo:5.4137,g:1},
+{t:'c',n:'Khadamaty Constantine',na:'مركز خدماتي قسنطينة',w:25,c:'Ali Mendjeli',ca:'المدينة الجديدة علي منجلي',a:'N° 7, quartier 160, route principale, Nouvelle ville Ali Mendjeli',p:'3075',k:'',la:36.2480,lo:6.5700,g:1},
+{t:'c',n:'Khadamaty Béjaïa',na:'مركز خدماتي بجاية',w:6,c:'Béjaïa',ca:'بجاية',a:'Route des Aurès, à côté du lycée technique, zone industrielle',p:'3075',k:'',la:36.7380,lo:5.0560,g:1},
+{t:'c',n:'Khadamaty Akbou',na:'مركز خدماتي أقبو',w:6,c:'Akbou',ca:'أقبو',a:'169 Avenue 1er Novembre (Ighzer Tahrikth)',p:'3075',k:'',la:36.4580,lo:4.5340,g:1},
+{t:'c',n:'Khadamaty El Hamiz',na:'مركز خدماتي الحميز',w:16,c:'El Hamiz, Dar El Beida',ca:'الحميز، الدار البيضاء',a:'Route Nationale N°5 El Hamiz (SNTP)',p:'3075',k:'',la:36.7270,lo:3.2470,g:1},
+{t:'c',n:'Khadamaty Oued Smar',na:'مركز خدماتي واد السمار',w:16,c:'Oued Smar',ca:'واد السمار',a:'Zone industrielle, à côté de Sonatrach et Biopharm',p:'3075',k:'',la:36.7100,lo:3.1600,g:1},
+{t:'c',n:'Khadamaty El Harrach',na:'مركز خدماتي الحراش',w:16,c:'El Harrach',ca:'الحراش',a:'Belfort, El Harrach',p:'3075',k:'',la:36.7180,lo:3.1380,g:1},
+{t:'c',n:'Khadamaty Mila',na:'مركز خدماتي ميلة',w:43,c:'Mila',ca:'ميلة',a:'Mila',p:'3075',k:'',la:36.4503,lo:6.2644,g:0},
+{t:'c',n:'Khadamaty Blida',na:'مركز خدماتي البليدة',w:9,c:'Blida',ca:'البليدة',a:'Blida',p:'3075',k:'',la:36.4700,lo:2.8277,g:0},
+{t:'c',n:'Khadamaty Tizi Ouzou',na:'مركز خدماتي تيزي وزو',w:15,c:'Tizi Ouzou',ca:'تيزي وزو',a:'Tizi Ouzou',p:'3075',k:'',la:36.7169,lo:4.0497,g:0},
+{t:'p',n:'Redouane Chaouki',w:4,c:'Aïn M\'lila',ca:'عين مليلة',a:'Cité El Hanaa N° 170',p:'0558896663',k:'fie',la:36.0370,lo:6.5710,g:1},
+{t:'p',n:'Benyahia Mohamed',w:29,c:'Mascara',ca:'معسكر',a:'Rue Ben Bouel Laid, local 02',p:'0797367862',k:'fie',la:35.3967,lo:0.1403,g:0},
+{t:'p',n:'Merrabi Mohamed',w:22,c:'Sidi Bel Abbès',ca:'سيدي بلعباس',a:'065 Rue Moghira Ibn Chaaba, CPR',p:'0770775790',k:'fie',la:35.1899,lo:-0.6308,g:0},
+{t:'p',n:'Chougrani Djilali',w:14,c:'Tiaret',ca:'تيارت',a:'Rue Abadi Mohamed, local N° 02',p:'0770125894',k:'fie',la:35.3710,lo:1.3170,g:0},
+{t:'p',n:'Badis Faouzi',w:15,c:'Tizi Ouzou',ca:'تيزي وزو',a:'Local N°2, coopérative Dechra nouvelle',p:'0556472659',k:'fie',la:36.7110,lo:4.0420,g:0},
+{t:'p',n:'Electromedia',w:24,c:'Guelma',ca:'قالمة',a:'Route Nationale N°20, BT 01',p:'0671166032',k:'fie',la:36.4621,lo:7.4261,g:0},
+{t:'p',n:'Berabha Sid Ali',w:2,c:'Chlef',ca:'الشلف',a:'Cité Arroudj N°33, APC',p:'0770757423',k:'fie',la:36.1650,lo:1.3340,g:0},
+{t:'p',n:'Bengriche Brahim',w:35,c:'Isser',ca:'يسر',a:'Lot N° 1 Isser, en face Socothyd',p:'0660089093',k:'fie',la:36.7230,lo:3.6700,g:1},
+{t:'p',n:'Debebeche Lahcen',w:7,c:'Biskra',ca:'بسكرة',a:'RDC Bt D, cité 70 logts, route de Branis',p:'0770190998',k:'fie',la:34.8500,lo:5.7280,g:0},
+{t:'p',n:'Dahchache Djamai',w:5,c:'Batna',ca:'باتنة',a:'Cité Zmala N°73, sec 291',p:'0770565196',k:'fie',la:35.5559,lo:6.1741,g:0},
+{t:'p',n:'SARL Allure Trading',w:31,c:'Oran',ca:'وهران',a:'Lots 04, section 27, groupe 64',p:'0771676369',k:'fie',la:35.6971,lo:-0.6308,g:0},
+{t:'p',n:'Boufelah Brahim',w:42,c:'Tipaza',ca:'تيبازة',a:'Hai Deouar Louz',p:'0770789071',k:'fie',la:36.5890,lo:2.4470,g:0},
+{t:'p',n:'Debebeche Lahcen',w:36,c:'El Tarf',ca:'الطارف',a:'Local N° 01, centre commune El Tarf',p:'0770190998',k:'fie',la:36.7670,lo:8.3138,g:0},
+{t:'p',n:'Debebeche Lahcen',w:23,c:'Annaba',ca:'عنابة',a:'Commune Annaba',p:'0770190998',k:'fie',la:36.9000,lo:7.7667,g:0},
+{t:'p',n:'Benhadj Ramzi Houssam',w:26,c:'Médéa',ca:'المدية',a:'Commune Médéa',p:'0775737549',k:'fie',la:36.2642,lo:2.7539,g:0},
+{t:'p',n:'Cheballah Ali',w:15,c:'Tizi Ouzou (RN30)',ca:'تيزي وزو (الطريق الوطني 30)',a:'Local N° 02, Route Nationale N°30',p:'0557037226',k:'fie',la:36.6900,lo:4.1000,g:0},
+{t:'p',n:'Bada Ayoub',w:30,c:'Ouargla (Said Otba)',ca:'ورقلة (سعيد عتبة)',a:'Cité Said Otba N°03',p:'0669176567',k:'fie',la:31.9530,lo:5.3260,g:1},
+{t:'p',n:'Yaichi Nour Eddine',w:13,c:'Tlemcen (Koudia)',ca:'تلمسان (الكدية)',a:'Cité Koudia, local N°1 B8',p:'0773242468',k:'fie',la:34.8780,lo:-1.3150,g:1},
+{t:'p',n:'EURL SMS Trading',w:39,c:'El Oued',ca:'الوادي',a:'Cité El Asnam, log 58, lot 682',p:'0770837241',k:'fie',la:33.3683,lo:6.8674,g:0},
+{t:'p',n:'Benkrouk Slimane',w:43,c:'Mila',ca:'ميلة',a:'Commune Mila',p:'0556359089',k:'fie',la:36.4520,lo:6.2600,g:0},
+{t:'p',n:'SARL BSI Arin',w:16,c:'Baba Hassen',ca:'بابا حسن',a:'2400 logts 16, Bt E4C3, Baba Hassen',p:'0770870663',k:'fie',la:36.6950,lo:2.9770,g:1},
+{t:'p',n:'Akroum Mourad',w:28,c:'M\'Sila',ca:'المسيلة',a:'051 Lot Benziouech',p:'0773466259',k:'fie',la:35.7058,lo:4.5419,g:0},
+{t:'p',n:'EURL United Brothers Trading',w:29,c:'Mohammadia',ca:'المحمدية',a:'Hai El Maktan Boudia Miloud N°88',p:'0797258241',k:'fie',la:35.5880,lo:0.0700,g:1},
+{t:'p',n:'EURL United Brothers Trading',w:27,c:'Mostaganem',ca:'مستغانم',a:'04 Rue Khetab Abdelkader N°103',p:'0654025794',k:'fie',la:35.9310,lo:0.0890,g:0},
+{t:'p',n:'Bendahgane Mohammed',w:3,c:'Laghouat',ca:'الأغواط',a:'Rous Layoune',p:'0660888511',k:'fie',la:33.8000,lo:2.8650,g:0},
+{t:'p',n:'Gherbi Oussama Abderrahmane',w:17,c:'Djelfa',ca:'الجلفة',a:'Cité Bouchendouka, sec 142',p:'0659854027',k:'fie',la:34.6704,lo:3.2630,g:0},
+{t:'a',n:'Kouicem Abdelmadjid',w:18,c:'Jijel',ca:'جيجل',a:'Cité 328 logts, projet 36 logts, Bt A N°4',p:'0770315797',k:'i',la:36.8190,lo:5.7667,g:0},
+{t:'a',n:'SARL Prodilog',w:19,c:'Sétif',ca:'سطيف',a:'Cité Cinq Fusillés, sec 206 GR 113',p:'0770986202',k:'eif',la:36.1900,lo:5.4100,g:0},
+{t:'a',n:'Benlokrichi Hamza',w:16,c:'Alger',ca:'الجزائر العاصمة',a:'Coop immo Hilal, zone Aissat Mostapha, local 05A',p:'0791955085',k:'i',la:36.7538,lo:3.0588,g:0},
+{t:'a',n:'Arab Ammar',w:15,c:'Maâtkas',ca:'معاتقة',a:'Local N°02, lot central N°22',p:'0550442880',k:'i',la:36.6100,lo:3.9950,g:1},
+{t:'a',n:'Benyahia Aminedine',w:18,c:'Jijel',ca:'جيجل',a:'Jijel',p:'0670220285',k:'fie',la:36.8200,lo:5.7720,g:0},
+{t:'a',n:'Chenini Mohamed',w:47,c:'Ghardaïa (Mermed)',ca:'غرداية (مرماد)',a:'Cité Mermed',p:'0658193863',k:'fei',la:32.4900,lo:3.6730,g:0},
+{t:'a',n:'Bouzidi Azeddine',w:43,c:'Chelghoum Laïd',ca:'شلغوم العيد',a:'Cité 05 Juillet',p:'0770363482',k:'i',la:36.1630,lo:6.1650,g:1},
+{t:'a',n:'ETS Birem Lahcen',w:28,c:'M\'Sila',ca:'المسيلة',a:'M\'Sila',p:'0771479477',k:'fe',la:35.7080,lo:4.5450,g:0},
+{t:'a',n:'Merdas Chouaib',w:11,c:'Tamanrasset (Sersouf)',ca:'تمنراست (سرسوف)',a:'Cité Sersouf',p:'0560038779',k:'i',la:22.7850,lo:5.5228,g:0},
+{t:'a',n:'Zohra Nouazli',w:38,c:'Ouled Bessem',ca:'أولاد بسام',a:'Hai 05 Juillet N°38, classe 34 N° 80',p:'0658363674',k:'fei',la:35.6700,lo:1.8300,g:1},
+{t:'a',n:'Belouassaa Mebarek',w:30,c:'Hassi Messaoud',ca:'حاسي مسعود',a:'Bni Thour',p:'0550323816',k:'fei',la:31.6800,lo:6.0700,g:1},
+{t:'a',n:'Taibi Abdelaziz',w:28,c:'Berhoum',ca:'برهوم',a:'Cité Houari Boumediene, local 01',p:'0778878242',k:'i',la:35.6560,lo:5.0300,g:1}
+];
+const WIL={2:['الشلف','Chlef'],3:['الأغواط','Laghouat'],4:['أم البواقي','Oum El Bouaghi'],5:['باتنة','Batna'],6:['بجاية','Béjaïa'],7:['بسكرة','Biskra'],9:['البليدة','Blida'],11:['تمنراست','Tamanrasset'],13:['تلمسان','Tlemcen'],14:['تيارت','Tiaret'],15:['تيزي وزو','Tizi Ouzou'],16:['الجزائر','Alger'],17:['الجلفة','Djelfa'],18:['جيجل','Jijel'],19:['سطيف','Sétif'],22:['سيدي بلعباس','Sidi Bel Abbès'],23:['عنابة','Annaba'],24:['قالمة','Guelma'],25:['قسنطينة','Constantine'],26:['المدية','Médéa'],27:['مستغانم','Mostaganem'],28:['المسيلة',"M'Sila"],29:['معسكر','Mascara'],30:['ورقلة','Ouargla'],31:['وهران','Oran'],34:['برج بوعريريج','Bordj Bou Arreridj'],35:['بومرداس','Boumerdès'],36:['الطارف','El Tarf'],38:['تيسمسيلت','Tissemsilt'],39:['الوادي','El Oued'],42:['تيبازة','Tipaza'],43:['ميلة','Mila'],47:['غرداية','Ghardaïa']};
+
+(function(){
+const FI={ar:{fdT:'أقرب مركز خدماتي إليك',fdD:'49 نقطة خدمة ما بعد البيع عبر الوطن',fdQ:'ابحث عن مدينة أو وكيل…',fdNote:'المسافة تقريبية بخط مستقيم. أماكن بعض النقاط محددة على مستوى المدينة فقط.',
+ askT:'اعرف أقرب نقطة إليك',askD:'اسمح للموقع بمعرفة مكانك لنرتب لك المراكز من الأقرب إلى الأبعد.',askB:'تحديد موقعي',
+ busyT:'جارٍ تحديد موقعك…',busyD:'وافق على طلب المتصفح لمشاركة الموقع.',
+ okT:'تم تحديد موقعك',okD:'المراكز مرتبة من الأقرب إليك.',okB:'تحديث',
+ noT:'لم نتمكن من معرفة موقعك',noD:'هذه قائمة كل نقاط خدماتي. اختر ولايتك أو ابحث باسم مدينتك.',noB:'إعادة المحاولة',
+ deniedD:'تم رفض إذن الموقع. يمكنك تفعيله من إعدادات المتصفح، أو اختيار ولايتك من القائمة.',
+ allW:'كل الولايات',all:'الكل',tc:'مراكز خدماتي',tp:'وكلاء معتمدون',
+ c:'مركز خدماتي',p:'وكيل معتمد',km:'كم',approx:'تقريبًا',near:'الأقرب',call:'اتصال',wa:'واتساب',waOff:'هاتف فقط',go:'الطريق',
+ f:'تبريد',i:'إعلام آلي',e:'كهرومنزلي',green:'الرقم الأخضر',count:n=>`${n} نقطة`,more:n=>`عرض ${n} نقاط أخرى`,less:'عرض أقل',
+ msg:(n,c)=>`السلام عليكم، عندي هاتف كوندور وأحتاج خدمة ما بعد البيع. هل يمكنني زيارة نقطتكم (${n} - ${c})؟ وما هي أوقات العمل؟ شكرًا.`},
+fr:{fdT:'Le centre Khadamaty le plus proche',fdD:'49 points SAV dans tout le pays',fdQ:'Ville ou partenaire…',fdNote:"Distance approximative à vol d'oiseau. Certains points sont localisés au niveau de la ville seulement.",
+ askT:'Trouvez le point le plus proche',askD:'Autorisez la localisation pour classer les centres du plus proche au plus éloigné.',askB:'Me localiser',
+ busyT:'Localisation en cours…',busyD:'Acceptez la demande de partage de position du navigateur.',
+ okT:'Position trouvée',okD:'Centres classés du plus proche au plus éloigné.',okB:'Actualiser',
+ noT:'Position indisponible',noD:'Voici la liste de tous les points Khadamaty. Choisissez votre wilaya ou cherchez votre ville.',noB:'Réessayer',
+ deniedD:'Localisation refusée. Activez-la dans les réglages du navigateur ou choisissez votre wilaya.',
+ allW:'Toutes les wilayas',all:'Tous',tc:'Centres Khadamaty',tp:'Partenaires agréés',
+ c:'Centre Khadamaty',p:'Partenaire agréé',km:'km',approx:'environ',near:'Le plus proche',call:'Appeler',wa:'WhatsApp',waOff:'Tél. seulement',go:'Itinéraire',
+ f:'Froid',i:'IT',e:'Électroménager',green:'Numéro vert',count:n=>`${n} points`,more:n=>`Voir ${n} autres points`,less:'Voir moins',
+ msg:(n,c)=>`Bonjour, j'ai un téléphone Condor et j'ai besoin du service après-vente. Puis-je passer à votre point (${n} - ${c}) ? Quels sont vos horaires ? Merci.`}};
+const F=k=>FI[L][k];
+let pos=null,state='ask',denied=false,wsel='',tsel='all',q='',open=false;
+const fmtTel=p=>p.length===10?p.replace(/(\d{4})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4'):p;
+const wa=p=>'213'+p.replace(/^0/,'');
+const dist=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 6371*2*Math.asin(Math.sqrt(x))};
+const nm=x=>x.t==='c'&&L==='ar'?x.na:x.n;
+const ic={call:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>',
+ go:'<svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7.5 3L14 21z"/></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
+function locate(){if(!('geolocation' in navigator)){state='no';return renderFinder()}
+ state='busy';renderFinder();
+ navigator.geolocation.getCurrentPosition(p=>{pos={la:p.coords.latitude,lo:p.coords.longitude};state='ok';wsel='';open=false;renderFinder()},
+  e=>{denied=e&&e.code===1;state='no';renderFinder()},{enableHighAccuracy:false,timeout:12000,maximumAge:600000})}
+function geoBox(){const g=$('fdGeo');let t,d,b='',cls='geo';
+ if(state==='busy'){t=F('busyT');d=F('busyD');b='<span class="spin"></span>'}
+ else if(state==='ok'){t=F('okT');d=F('okD');b=`<button class="b" id="fdLoc">${F('okB')}</button>`}
+ else if(state==='no'){cls='geo warn';t=F('noT');d=denied?F('deniedD'):F('noD');b=`<button class="b" id="fdLoc">${F('noB')}</button>`}
+ else{t=F('askT');d=F('askD');b=`<button class="b" id="fdLoc">${ic.pin}${F('askB')}</button>`}
+ g.className=cls;g.innerHTML=`<span class="gi">${ic.pin}</span><span class="gt"><b>${t}</b><span>${d}</span></span>${b}`;
+ const lb=$('fdLoc');if(lb)lb.onclick=locate}
+function card(x,i){const top=pos&&i<3&&!wsel&&!q;const kmv=pos?Math.round(x.d):null;const W=WIL[x.w];
+ const tags=(x.t==='c'?[`<span class="chip c-a">${F('c')}</span>`]:[`<span class="chip c-ok">${F('p')}</span>`]).concat([...x.k].map(k=>`<span class="chip c-w">${F(k)}</span>`)).join('');
+ const tel=x.p==='3075'?`<a class="fcall" href="tel:3075">${ic.call}<span dir="ltr">3075</span></a>`:`<a class="fcall" href="tel:${x.p}">${ic.call}<span dir="ltr">${fmtTel(x.p)}</span></a>`;
+ const w=x.p==='3075'?`<a class="fwa off">${F('waOff')}</a>`:`<a class="fwa" target="_blank" rel="noopener" href="https://wa.me/${wa(x.p)}?text=${encodeURIComponent(F('msg')(nm(x),L==='ar'?x.ca:x.c))}">${ic.wa}${F('wa')}</a>`;
+ const go=`<a class="fgo" target="_blank" rel="noopener" aria-label="${F('go')}" href="https://www.google.com/maps/search/?api=1&query=${x.la},${x.lo}">${ic.go}</a>`;
+ return `<div class="ctr${top?' top':''}"><div class="hd"><div>${top&&i===0?`<span class="rank">${F('near')}</span>`:''}<h4>${nm(x)}</h4>
+ <div class="loc">${L==='ar'?x.ca:x.c} · ${W[L==='ar'?0:1]} (${String(x.w).padStart(2,'0')})<br>${x.a}</div></div>
+ ${kmv!==null?`<span class="km">${kmv<1?'<1':kmv} ${F('km')}<small>${F('approx')}</small></span>`:''}</div>
+ <div class="tags">${tags}</div><div class="acts">${tel}${w}${go}</div></div>`}
+window.renderFinder=function(){if(!$('finder'))return;geoBox();
+ const sel=$('fdW');const ws=[...new Set(KH.map(x=>x.w))].sort((a,b)=>WIL[a][L==='ar'?0:1].localeCompare(WIL[b][L==='ar'?0:1],L));
+ sel.innerHTML=`<option value="">${F('allW')}</option>`+ws.map(w=>`<option value="${w}"${String(w)===wsel?' selected':''}>${String(w).padStart(2,'0')} · ${WIL[w][L==='ar'?0:1]}</option>`).join('');
+ $('fdType').innerHTML=[['all',F('all')],['c',F('tc')],['p',F('tp')]].map(([k,v])=>`<button data-k="${k}" class="${tsel===k?'on':''}">${v}</button>`).join('');
+ $('fdType').querySelectorAll('button').forEach(b=>b.onclick=()=>{tsel=b.dataset.k;renderFinder()});
+ const qq=q.trim().toLowerCase();
+ let rows=KH.map(x=>({...x,d:pos?dist(pos.la,pos.lo,x.la,x.lo):0})).filter(x=>(!wsel||String(x.w)===wsel)&&(tsel==='all'||(tsel==='c'?x.t==='c':x.t!=='c'))&&(!qq||[x.n,x.na||'',x.c,x.ca,x.a,...WIL[x.w]].join(' ').toLowerCase().includes(qq)));
+ rows.sort(pos?(a,b)=>a.d-b.d:(a,b)=>(a.t==='c'?0:1)-(b.t==='c'?0:1)||WIL[a.w][1].localeCompare(WIL[b.w][1]));
+ const lim=(pos&&!wsel&&!qq&&!open)?5:(!pos&&!wsel&&!qq&&!open?8:rows.length);
+ $('fdCount').textContent=F('count')(rows.length);
+ $('fdList').innerHTML=rows.slice(0,lim).map(card).join('');
+ const mb=$('fdMore');if(rows.length>lim){mb.style.display='';mb.textContent=F('more')(rows.length-lim);mb.onclick=()=>{open=true;renderFinder()}}
+ else if(open&&!wsel&&!qq){mb.style.display='';mb.textContent=F('less');mb.onclick=()=>{open=false;renderFinder();$('finder').scrollIntoView({behavior:'smooth'})}}else mb.style.display='none';
+ if(!$('fdQ').dataset.b){$('fdQ').dataset.b=1;$('fdQ').oninput=e=>{q=e.target.value;renderFinder()};sel.onchange=e=>{wsel=e.target.value;renderFinder()}}
+ $('fdQ').placeholder=F('fdQ');
+ document.querySelectorAll('#finder [data-t]').forEach(e=>{const v=FI[L][e.dataset.t];if(typeof v==='string')e.textContent=v});
+};
+/* real nearby list in the point's map card (point = Bou Saada) */
+window.renderNear=function(){const me={la:35.2133,lo:4.1736};$('near').innerHTML=KH.map(x=>({...x,d:dist(me.la,me.lo,x.la,x.lo)})).sort((a,b)=>a.d-b.d).slice(0,4).map(x=>`<div class="near"><div><b>${nm(x)}</b><div class="d">${L==='ar'?x.ca:x.c}</div></div><span class="chip c-ok">~${Math.round(x.d)} ${T('km')}</span></div>`).join('')};
+const a5=window.applyV5;window.applyV5=function(){a5&&a5();renderFinder()};
+/* demo/test: ?geo=lat,lng simulates a position */
+const gp=new URLSearchParams(location.search).get('geo');
+if(gp){const [a,b]=gp.split(',').map(Number);pos={la:a,lo:b};state='ok'}
+else if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')locate();else if(r.state==='denied'){denied=true;state='no';renderFinder()}}).catch(()=>{})}
+renderFinder();renderNear();
+})();
+</script>
+
 </body>
 </html>
