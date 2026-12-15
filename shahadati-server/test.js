@@ -17,7 +17,7 @@ srv.listen(0, async () => {
     assert(!JSON.stringify(courses).includes('"c":'), 'no keys in courses');
     const lid = crypto.randomBytes(24).toString('hex');
     assert.strictEqual((await call('/api/certificate', { lid, name: 'Test' })).s, 403, 'no cert before passing');
-    for (const c of SOURCE) {
+    const pass = async c => {
       const a = (await call('/api/attempt', { lid, course: c.id })).j;
       assert(!JSON.stringify(a).includes('"c":'), 'no keys in attempt');
       for (const q of a.qs) {
@@ -32,7 +32,10 @@ srv.listen(0, async () => {
       }
       const f = (await call('/api/finish', { aid: a.aid })).j;
       assert.strictEqual(f.score, 100);
-    }
+    };
+    const core = SOURCE.filter(c => !c.tr), electives = SOURCE.filter(c => c.tr);
+    assert(core.length >= 5 && electives.length >= 1, 'core and elective courses exist');
+    for (const c of core) await pass(c);
     // a failed attempt does not lower the best score
     const a2 = (await call('/api/attempt', { lid, course: SOURCE[0].id })).j;
     assert.strictEqual((await call('/api/finish', { aid: a2.aid })).j.score, 0);
@@ -40,6 +43,14 @@ srv.listen(0, async () => {
     const cert = (await call('/api/certificate', { lid, name: 'أمين بن علي', latin: 'Amine Benali' })).j;
     assert(/^CND-\d{4}-[A-Z2-9]{10}$/.test(cert.id), 'long random id');
     assert.strictEqual((await call('/api/certificate', { lid, name: 'x x x' })).j.id, cert.id, 'one cert per learner');
+    assert.strictEqual(cert.mods.length, core.length, 'certificate lists the core courses');
+    // passing electives allows an updated certificate that lists them; the first one stays valid
+    for (const c of electives) await pass(c);
+    const cert2 = (await call('/api/certificate', { lid, name: 'أمين بن علي', latin: 'Amine Benali' })).j;
+    assert.notStrictEqual(cert2.id, cert.id, 'updated certificate gets a new number');
+    assert.strictEqual(cert2.mods.length, SOURCE.length, 'updated certificate lists the electives');
+    assert.strictEqual((await call('/api/certificate', { lid, name: 'y' })).j.id, cert2.id, 'no duplicate when nothing new');
+    assert.strictEqual((await call('/api/verify/' + cert2.id)).j.sigValid, true);
     let v = (await call('/api/verify/' + cert.id.toLowerCase())).j;
     assert.strictEqual(v.status, 'valid'); assert.strictEqual(v.sigValid, true);
     // signature can be checked offline with the public key
@@ -51,7 +62,7 @@ srv.listen(0, async () => {
     assert.strictEqual((await call('/api/admin/certs')).s, 401);
     assert.strictEqual((await call('/api/admin/revoke', { id: cert.id }, { authorization: 'Bearer wrong-token-xxxxxxx' })).s, 401);
     const auth = { authorization: 'Bearer test-admin-token-123' };
-    assert.strictEqual((await call('/api/admin/certs', null, auth)).j.length, 1);
+    assert.strictEqual((await call('/api/admin/certs', null, auth)).j.length, 2);
     assert.strictEqual((await call('/api/admin/revoke', { id: cert.id, reason: 'test' }, auth)).j.ok, true);
     v = (await call('/api/verify/' + cert.id)).j;
     assert.strictEqual(v.status, 'revoked');

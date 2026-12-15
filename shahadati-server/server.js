@@ -73,7 +73,7 @@ function createApp(opts = {}) {
     const h = sha(lid);
     return db.learners[h] || (db.learners[h] = { res: {}, created: new Date().toISOString() });
   };
-  const publicCourses = SOURCE.map(c => ({ id: c.id, code: c.code, t: c.t, d: c.d, min: c.min, cover: c.cover, L: c.L, n: c.Q.length, types: [...new Set(c.Q.map(q => q.t))] }));
+  const publicCourses = SOURCE.map(c => ({ id: c.id, code: c.code, tr: c.tr || '', t: c.t, d: c.d, min: c.min, cover: c.cover, L: c.L, n: c.Q.length, types: [...new Set(c.Q.map(q => q.t))] }));
   const keyOf = (q, perm) => q.t === 'multi' ? q.c.map(k => perm.indexOf(k)).sort() : perm.indexOf(q.c);
 
   // simple per-IP rate limit
@@ -128,19 +128,23 @@ function createApp(opts = {}) {
     },
     'POST /api/certificate': b => {
       const L = learner(b.lid); if (!L) throw err(400, 'bad_lid');
-      if (!SOURCE.every(c => L.res[c.id] && L.res[c.id].score >= PASS)) throw err(403, 'not_passed');
-      if (L.cert && db.certs[L.cert] && !db.certs[L.cert].revoked) return db.certs[L.cert];
+      // core courses (no track) are required; passed electives (tr: tech/sales) are added to the certificate
+      const ok = x => L.res[x.id] && L.res[x.id].score >= PASS;
+      if (!SOURCE.filter(c => !c.tr).every(ok)) throw err(403, 'not_passed');
+      const list = SOURCE.filter(x => !x.tr || ok(x));
+      const prev = L.cert && db.certs[L.cert];
+      if (prev && !prev.revoked && list.every(x => prev.mods.some(m => m.c === x.code))) return prev;
       const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 80), latin = String(b.latin || '').trim().replace(/\s+/g, ' ').slice(0, 80);
       if (name.length < 3) throw err(400, 'bad_name');
       let id; do id = 'CND-' + new Date().getFullYear() + '-' + rid(10); while (db.certs[id]);
       const now = new Date();
       const c = {
         id, name, latin,
-        avg: Math.round(SOURCE.reduce((a, x) => a + L.res[x.id].score, 0) / SOURCE.length),
+        avg: Math.round(list.reduce((a, x) => a + L.res[x.id].score, 0) / list.length),
         date: now.toLocaleDateString('ar-DZ', { year: 'numeric', month: 'long', day: 'numeric' }),
         dateEn: now.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase(),
         issuedAt: now.toISOString(),
-        mods: SOURCE.map(x => ({ c: x.code, t: x.t, s: L.res[x.id].score }))
+        mods: list.map(x => ({ c: x.code, t: x.t, s: L.res[x.id].score }))
       };
       c.sig = sign(c);
       db.certs[id] = c; L.cert = id; db.log.push({ at: c.issuedAt, ev: 'issue', id });
