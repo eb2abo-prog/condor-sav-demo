@@ -294,8 +294,23 @@ export class ShahadatiDB extends DurableObject {
   fetch(req) { return handle(req, { ...this.env, DB: this.db }); }
 }
 
+// Pages: the static site lives on GitHub Pages; shahadati.app serves it from Cloudflare's cache.
+async function pages(req, env, u) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
+  const range = req.headers.get('Range');
+  const r = await fetch(env.PAGES_ORIGIN + (u.pathname === '/' ? '/' : u.pathname) + u.search, { headers: range ? { Range: range } : {}, cf: { cacheTtl: u.pathname.match(/\.(webp|png|jpg|mp4|woff2?)$/) ? 86400 : 120, cacheEverything: true } });
+  const h = new Headers(r.headers);
+  h.delete('x-github-request-id'); h.delete('x-proxy-cache'); h.delete('via'); h.delete('x-served-by'); h.delete('x-fastly-request-id');
+  h.set('X-Content-Type-Options', 'nosniff'); h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
 export default {
   async fetch(req, env) {
+    const u = new URL(req.url);
+    if (u.hostname === 'www.shahadati.app') return Response.redirect('https://shahadati.app' + u.pathname + u.search, 301);
+    if (/^\/about(\/(en|fr))?$/.test(u.pathname)) return Response.redirect('https://' + u.hostname + u.pathname + '/' + u.search, 301);
+    if (!u.pathname.startsWith('/api/')) return pages(req, env, u);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
     return env.STORE.get(env.STORE.idFromName('main')).fetch(req);
   },

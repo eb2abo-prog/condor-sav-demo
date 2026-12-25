@@ -1,12 +1,17 @@
 name = "shahadati-api"
 main = "src/worker.js"
 compatibility_date = "2025-09-01"
+workers_dev = true
 
-# ADMIN_EMAILS (secret, not stored here): comma-separated emails that become admins when they sign up.
-#   npx wrangler secret put ADMIN_EMAILS
-# ALLOWED_ORIGINS: pages allowed to call the API.
+# The same Worker serves the platform pages (proxied from GitHub Pages, folder shahadati/) and the API under /api/.
+routes = [
+  { pattern = "shahadati.app", custom_domain = true },
+  { pattern = "www.shahadati.app", custom_domain = true },
+]
+
 [vars]
-ALLOWED_ORIGINS = "https://eb2abo-prog.github.io,http://localhost:8765"
+PAGES_ORIGIN = "https://eb2abo-prog.github.io/condor-sav-demo/shahadati"
+ALLOWED_ORIGINS = "https://shahadati.app,https://www.shahadati.app,https://eb2abo-prog.github.io,http://localhost:8765"
 
 [[durable_objects.bindings]]
 name = "STORE"
