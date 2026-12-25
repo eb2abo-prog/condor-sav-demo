@@ -174,7 +174,7 @@ function createApp(opts = {}) {
   }
   function err(code, msg) { return Object.assign(new Error(msg), { status: code }); }
 
-  const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json' };
+  const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json', '.mp4': 'video/mp4' };
   const send = (res, code, body, type) => {
     res.writeHead(code, { 'content-type': type || 'application/json; charset=utf-8', 'x-content-type-options': 'nosniff', 'referrer-policy': 'same-origin', 'cache-control': type ? 'public, max-age=300' : 'no-store' });
     res.end(type ? body : JSON.stringify(body));

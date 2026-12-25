@@ -15,6 +15,6 @@ if (/,c:\[?\d[\d,]*\]?,w:'/.test(html)) throw new Error('answer keys still prese
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
-for (const d of ['brand', 'catalog']) fs.cpSync(path.join(SRC, d), path.join(OUT, d), { recursive: true });
+for (const d of ['brand', 'catalog', 'gallery', 'videos']) fs.cpSync(path.join(SRC, d), path.join(OUT, d), { recursive: true });
 for (const f of ['manifest.json', 'sw.js']) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 console.log('public/ built (' + Math.round(html.length / 1024) + ' KB, no answer keys)');
