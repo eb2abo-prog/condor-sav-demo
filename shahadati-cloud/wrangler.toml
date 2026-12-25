@@ -8,7 +8,10 @@ compatibility_date = "2025-09-01"
 [vars]
 ALLOWED_ORIGINS = "https://eb2abo-prog.github.io,http://localhost:8765"
 
-[[d1_databases]]
-binding = "DB"
-database_name = "shahadati"
-database_id = "00000000-0000-0000-0000-000000000000" # replaced by the real id after `wrangler d1 create shahadati`
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "ShahadatiDB"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ShahadatiDB"]

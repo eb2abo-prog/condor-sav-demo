@@ -1,4 +1,4 @@
-// «شهادتي» accounts API on Cloudflare Workers + D1.
+// «شهادتي» accounts API on Cloudflare Workers, data in a SQLite-backed Durable Object.
 // Sellers sign up, a manager approves them, then they log in and their progress and certificates
 // are kept on the server. Tokens are bearer tokens (the pages live on another origin), stored hashed.
 
@@ -6,6 +6,45 @@ const SESSION_DAYS = 30;
 const PBKDF2_ITER = 100000; // the Workers runtime caps PBKDF2 at 100k iterations
 const MAX_FAILS = 8, LOCK_MIN = 15;
 const ROLES = ['seller', 'manager', 'admin'];
+
+import { DurableObject } from 'cloudflare:workers';
+
+const SCHEMA = `CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  phone TEXT, store TEXT, wilaya TEXT,
+  pass TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'seller',
+  status TEXT NOT NULL DEFAULT 'pending',
+  note TEXT,
+  decided_by INTEGER, decided_at TEXT,
+  progress TEXT,
+  fails INTEGER NOT NULL DEFAULT 0, locked_until TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  last_login TEXT
+);
+CREATE INDEX IF NOT EXISTS users_status ON users(status);
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  expires TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS certs (
+  id TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  data TEXT NOT NULL,
+  revoked INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS certs_user ON certs(user_id);
+CREATE TABLE IF NOT EXISTS audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  actor INTEGER, target INTEGER, action TEXT NOT NULL, detail TEXT,
+  at TEXT NOT NULL DEFAULT (datetime('now'))
+);`;
 
 const enc = new TextEncoder();
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -211,21 +250,53 @@ const routes = [
   }],
 ];
 
+async function handle(req, env) {
+  const h = cors(req, env);
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+  const path = new URL(req.url).pathname.replace(/\/+$/, '');
+  try {
+    for (const [method, re, fn] of routes) {
+      const m = re.exec(path);
+      if (m && method === req.method) return json(await fn(req, env, m), 200, h);
+    }
+    return json({ error: 'not_found' }, 404, h);
+  } catch (e) {
+    if (e instanceof HttpError) return json({ error: e.code }, e.status, h);
+    console.error(e);
+    return json({ error: 'server_error' }, 500, h);
+  }
+}
+
+// Storage: one SQLite-backed Durable Object holds the whole database (strongly consistent,
+// deployed with the Worker, no separate D1 database). A small shim gives it the D1 call style.
+function sqlShim(sql) {
+  const stmt = (q, args = []) => ({
+    bind: (...a) => stmt(q, a),
+    first: async () => sql.exec(q, ...args).toArray()[0] || null,
+    all: async () => ({ results: sql.exec(q, ...args).toArray() }),
+    run: async () => {
+      const c = sql.exec(q, ...args); c.toArray();
+      const id = sql.exec('SELECT last_insert_rowid() AS id').one().id;
+      return { meta: { last_row_id: id, changes: c.rowsWritten } };
+    },
+  });
+  return { prepare: q => stmt(q) };
+}
+
+export class ShahadatiDB extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.db = sqlShim(ctx.storage.sql);
+    ctx.blockConcurrencyWhile(async () => {
+      for (const st of SCHEMA.split(';').map(x => x.trim()).filter(Boolean)) ctx.storage.sql.exec(st);
+    });
+  }
+  fetch(req) { return handle(req, { ...this.env, DB: this.db }); }
+}
+
 export default {
   async fetch(req, env) {
-    const h = cors(req, env);
-    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
-    const path = new URL(req.url).pathname.replace(/\/+$/, '');
-    try {
-      for (const [method, re, fn] of routes) {
-        const m = re.exec(path);
-        if (m && method === req.method) return json(await fn(req, env, m), 200, h);
-      }
-      return json({ error: 'not_found' }, 404, h);
-    } catch (e) {
-      if (e instanceof HttpError) return json({ error: e.code }, e.status, h);
-      console.error(e);
-      return json({ error: 'server_error' }, 500, h);
-    }
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
+    return env.STORE.get(env.STORE.idFromName('main')).fetch(req);
   },
 };

@@ -1,6 +1,6 @@
 # shahadati-cloud: accounts for «شهادتي»
 
-Cloudflare Worker + D1 database. Sellers sign up, a manager approves them, then they log in;
+Cloudflare Worker; the data lives in one SQLite-backed Durable Object (deployed with the Worker, no separate database or D1 permission). Sellers sign up, a manager approves them, then they log in;
 their progress and certificates are kept on the server and certificates can be verified from any device.
 
 ## API
@@ -20,7 +20,6 @@ Passwords: PBKDF2-SHA256, 100k iterations. Tokens: random 256-bit, stored as SHA
 ## Run locally
 ```
 npm i -D wrangler
-npx wrangler d1 execute shahadati --local --file=schema.sql
 npx wrangler dev --port 8787 --var ADMIN_EMAILS:boss@test.dz
 node test.mjs            # 28 end-to-end checks
 ```
@@ -28,8 +27,6 @@ Point the page at it: in the browser console `localStorage.setItem('shahadati.ac
 
 ## Deploy
 ```
-npx wrangler d1 create shahadati          # put the printed database_id in wrangler.toml
-npx wrangler d1 execute shahadati --remote --file=schema.sql
 npx wrangler secret put ADMIN_EMAILS      # the platform owner's email
 npx wrangler secret put ADMIN_SETUP_CODE  # one-time code; the owner signs up with ?setup=CODE
 npx wrangler deploy                       # prints https://shahadati-api.<subdomain>.workers.dev
