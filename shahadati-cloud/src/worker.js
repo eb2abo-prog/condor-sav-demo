@@ -77,7 +77,10 @@ const routes = [
     if (name.length < 3) fail(400, 'bad_name');
     if (pass.length < 8 || pass.length > 200) fail(400, 'weak_password');
     const admins = String(env.ADMIN_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-    const isAdmin = admins.includes(email);
+    // The first admin needs the one-time setup code (secret ADMIN_SETUP_CODE) and only works while no admin exists,
+    // so nobody can take the owner's email first; email is not verified.
+    let isAdmin = admins.includes(email) && !!env.ADMIN_SETUP_CODE && String(b.setup_code || '') === env.ADMIN_SETUP_CODE;
+    if (isAdmin && await env.DB.prepare("SELECT id FROM users WHERE role='admin' LIMIT 1").first()) isAdmin = false;
     const exists = await env.DB.prepare('SELECT id FROM users WHERE email=?').bind(email).first();
     if (exists) fail(409, 'email_taken');
     const r = await env.DB.prepare('INSERT INTO users(email,name,phone,store,wilaya,pass,role,status,decided_at) VALUES(?,?,?,?,?,?,?,?,?)')

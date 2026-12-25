@@ -3915,7 +3915,7 @@ function bindAuth(){
   fs.querySelector('.eye').onclick=()=>{px.type=px.type==='password'?'text':'password'};
   px.oninput=()=>{const v=px.value,s=(v.length>=8)+(v.length>=12)+(/[A-Z]/.test(v)&&/[a-z]/.test(v))+/\d/.test(v)+/[^A-Za-z0-9]/.test(v);pm.style.width=Math.min(100,s*20)+'%';pm.dataset.s=s<2?'w':s<4?'m':'s';pt.textContent=v.length<8?tr('8 أحرف على الأقل','8 caractères minimum','At least 8 characters'):s<4?tr('مقبولة. أضف أرقاماً ورموزاً لتقويتها.','Correct. Ajoutez chiffres et symboles.','OK. Add numbers and symbols to make it stronger.'):tr('كلمة سر قوية','Mot de passe solide','Strong password')};
   fs.onsubmit=async e=>{e.preventDefault();msg('');const v=id=>document.getElementById(id).value.trim();
-   const b={name:v('sn').replace(/\s+/g,' '),email:v('se'),phone:v('sp'),store:v('ss'),wilaya:v('sw'),password:px.value};
+   const b={name:v('sn').replace(/\s+/g,' '),email:v('se'),phone:v('sp'),store:v('ss'),wilaya:v('sw'),password:px.value};const sc=new URLSearchParams(location.search).get('setup');if(sc)b.setup_code=sc;
    if(b.name.split(' ').length<2)return msg(AERR.bad_name);if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email))return msg(AERR.bad_email);if(b.password.length<8)return msg(AERR.weak_password);
    busy(fs,true);try{const r=await acall('POST','/api/signup',b);
     if(r.status==='approved'){document.getElementById('auf').innerHTML='';authTab='login';authForm(true);setTimeout(()=>{document.getElementById('le').value=b.email;msg(tr('حسابك مفعّل كمسؤول. سجّل الدخول.','Compte administrateur activé. Connectez-vous.','Your administrator account is active. Log in.'),true)},250)}

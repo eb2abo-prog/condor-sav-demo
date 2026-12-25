@@ -6,7 +6,7 @@ their progress and certificates are kept on the server and certificates can be v
 ## API
 | Method | Path | Who |
 |---|---|---|
-| POST | /api/signup | anyone; account starts `pending` (emails in `ADMIN_EMAILS` start as approved admins) |
+| POST | /api/signup | anyone; account starts `pending` (an email in `ADMIN_EMAILS` plus the one-time `ADMIN_SETUP_CODE` becomes the first admin, only while no admin exists) |
 | POST | /api/login | anyone; returns a token only for `approved` accounts |
 | POST | /api/logout, GET /api/me, PUT /api/me/progress, POST /api/me/password | logged in |
 | POST | /api/certs | logged in; GET /api/certs/:id is public |
@@ -31,6 +31,7 @@ Point the page at it: in the browser console `localStorage.setItem('shahadati.ac
 npx wrangler d1 create shahadati          # put the printed database_id in wrangler.toml
 npx wrangler d1 execute shahadati --remote --file=schema.sql
 npx wrangler secret put ADMIN_EMAILS      # the platform owner's email
+npx wrangler secret put ADMIN_SETUP_CODE  # one-time code; the owner signs up with ?setup=CODE
 npx wrangler deploy                       # prints https://shahadati-api.<subdomain>.workers.dev
 ```
 Then set `<meta name="sh-accounts" content="https://shahadati-api.<subdomain>.workers.dev">` in `shahadati/index.html`.

@@ -7,8 +7,10 @@ const call = async (method, path, body, token) => {
   return { s: r.status, j: await r.json(), cors: r.headers.get('access-control-allow-origin') };
 };
 const boss = 'boss@test.dz', seller = `s${sfx}@test.dz`, mgr = `m${sfx}@test.dz`;
-let r = await call('POST', '/api/signup', { email: boss, name: 'Admin Boss', password: 'boss-pass-123' });
+let r = await call('POST', '/api/signup', { email: boss, name: 'Admin Boss', password: 'boss-pass-123', setup_code: 'test-setup' });
 ok(r.s === 200 || r.j.error === 'email_taken', 'admin signup');
+r = await call('POST', '/api/signup', { email: 'x' + sfx + '@test.dz', name: 'Fake Boss', password: 'boss-pass-123', setup_code: 'test-setup' });
+ok(r.j.status === 'pending', 'code alone does not make admin');
 r = await call('POST', '/api/signup', { email: seller, name: 'Amine Benali', phone: '0550000000', store: 'Condor Store Bab Ezzouar', wilaya: 'Alger', password: 'seller-pass-1' });
 ok(r.s === 200 && r.j.status === 'pending', 'seller pending'); ok(r.cors === 'http://localhost:8765', 'cors');
 ok((await call('POST', '/api/signup', { email: seller, name: 'X yz', password: '12345678' })).j.error === 'email_taken', 'dup');
