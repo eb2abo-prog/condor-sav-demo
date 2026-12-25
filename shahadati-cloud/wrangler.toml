@@ -1,0 +1,14 @@
+name = "shahadati-api"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+# ADMIN_EMAILS (secret, not stored here): comma-separated emails that become admins when they sign up.
+#   npx wrangler secret put ADMIN_EMAILS
+# ALLOWED_ORIGINS: pages allowed to call the API.
+[vars]
+ALLOWED_ORIGINS = "https://eb2abo-prog.github.io,http://localhost:8765"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shahadati"
+database_id = "00000000-0000-0000-0000-000000000000" # replaced by the real id after `wrangler d1 create shahadati`
