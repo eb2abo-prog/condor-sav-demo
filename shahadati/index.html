@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="شهادتي">
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try{var t=localStorage.getItem("shahadati.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>var L="ar";try{var t=localStorage.getItem("shahadati.theme");if(t)document.documentElement.dataset.theme=t;var q=(location.search.match(/[?&]lang=(ar|fr|en)\b/)||[])[1];if(q)localStorage.setItem("shahadati.lang",q);L=q||localStorage.getItem("shahadati.lang")||"ar";if(!/^(ar|fr|en)$/.test(L))L="ar"}catch(e){}window.SH_LANG=L;document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";if(L!=="ar")document.write('<script src="i18n/'+L+'.js"><\/script>');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0b1122;--card:#131b31;--paper2:#0a0f1d;--ink:#e9eefb;--mut:#a3adc4;--bl:#7fb0ff;--bl2:#5c9bff;--sky:#18264a;--rule:#243152;--ok:#4ade80;--oks:#123322;--bad:#f87171;--bads:#3a1717;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}}
 :root[data-theme=dark]{color-scheme:dark;--paper:#0b1122;--card:#131b31;--paper2:#0a0f1d;--ink:#e9eefb;--mut:#a3adc4;--bl:#7fb0ff;--bl2:#5c9bff;--sky:#18264a;--rule:#243152;--ok:#4ade80;--oks:#123322;--bad:#f87171;--bads:#3a1717;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}
 *{box-sizing:border-box;min-width:0}
-html{direction:rtl}
+html[dir=rtl]{direction:rtl}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 bdi{unicode-bidi:isolate}
@@ -92,7 +92,7 @@ h3{font:700 19px/1.4 Amiri,serif;margin:0}
 .stat span{font-size:13px;color:var(--mut)}
 /* course cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
-.cc{background:var(--card);border:1px solid var(--rule);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:right;font:inherit;color:inherit;padding:0}
+.cc{background:var(--card);border:1px solid var(--rule);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:start;font:inherit;color:inherit;padding:0}
 .cc:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,27,61,.14)}
 .cc .cv{height:160px;position:relative;background:radial-gradient(circle at 50% 100%,#d6e5ff,#f4f8ff 65%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .cc .cv::before{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,#0b4ea2,#1f7bf2,#f0a81c)}
@@ -169,7 +169,7 @@ aside.toc li.qz::before{content:"?"}
 .qimg span{display:block;background:radial-gradient(circle at 50% 70%,#dbe8ff,#f7faff 70%);border-radius:24px;padding:12px 40px}
 .qimg img{height:220px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
 .opts{display:grid;gap:12px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:right;font:500 16px/1.6 "IBM Plex Sans Arabic";color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:16px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;font:500 16px/1.6 "IBM Plex Sans Arabic";color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:16px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
 .opt:hover:not(:disabled){border-color:var(--bl2);background:var(--sky);transform:translateX(-2px)}
 .opt .lt{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--paper2);color:var(--bl);font:700 16px "Noto Naskh Arabic",serif;flex-shrink:0;transition:background .15s,color .15s}
 .opt .ck{width:22px;height:22px;border-radius:7px;border:2px solid var(--rule);flex-shrink:0;display:grid;place-items:center;color:#fff;font-size:13px}
@@ -245,11 +245,11 @@ aside.toc li.qz::before{content:"?"}
 .pc .top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:16px 18px;background:linear-gradient(160deg,var(--sky),var(--card) 70%)}
 .pc .top .stg{display:block;background:#f4f8ff;border-radius:16px;padding:6px}
 .pc .top img{width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;display:block}
-.pc .top h3{direction:ltr;text-align:right;font:600 22px "EB Garamond",serif}
+.pc .top h3{direction:ltr;text-align:var(--startR);font:600 22px "EB Garamond",serif}
 .pc .bd{padding:4px 18px 16px}
 .kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .kv span:first-child{color:var(--mut);flex-shrink:0}
-.kv span:last-child{text-align:left}
+.kv span:last-child{text-align:end}
 details.more{margin-top:10px;font-size:14px}
 details.more summary{cursor:pointer;font-weight:600;color:var(--bl)}
 details.more ul{margin:8px 0 0;padding-inline-start:18px;color:var(--mut)}
@@ -259,7 +259,7 @@ details.more li{margin-bottom:6px}details.more b{color:var(--ink)}
 .chips button.on{background:var(--bl);border-color:var(--bl);color:#fff}
 .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .gl div{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--rule)}
-.gl b{display:block;font-family:"EB Garamond",serif;color:var(--bl);font-size:18px;direction:ltr;text-align:right}
+.gl b{display:block;font-family:"EB Garamond",serif;color:var(--bl);font-size:18px;direction:ltr;text-align:var(--startR)}
 /* forms */
 input[type=text]{font:inherit;font-size:16px;padding:10px 16px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);min-height:48px;width:100%;max-width:380px;border-radius:14px}
 input[type=text]:focus{outline:none;border-color:var(--bl2);box-shadow:0 0 0 4px color-mix(in srgb,var(--bl2) 20%,transparent)}
@@ -299,9 +299,9 @@ input[type=text]:focus{outline:none;border-color:var(--bl2);box-shadow:0 0 0 4px
 .dip>*{position:relative}
 .dip .wm,.dip .ph{position:absolute}
 .dip .dtop{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqw}
-.dip .iss{text-align:right;font:1.5cqw/1.5 "IBM Plex Sans Arabic",sans-serif;color:#12204d}
+.dip .iss{text-align:start;font:1.5cqw/1.5 "IBM Plex Sans Arabic",sans-serif;color:#12204d}
 .dip .iss b{display:block;font:700 2cqw/1.35 Amiri,serif}
-.dip .iss i{display:block;font:italic 1.45cqw "EB Garamond",serif;color:#5f6472;direction:ltr;text-align:right}
+.dip .iss i{display:block;font:italic 1.45cqw "EB Garamond",serif;color:#5f6472;direction:ltr;text-align:var(--startR)}
 .dip .mid{display:flex;flex-direction:column;align-items:center}
 .dip .mid .lg{height:5.6cqw;margin:0 0 .4cqw}
 .dip .mid .lat{font-size:1.6cqw}
@@ -387,7 +387,7 @@ footer .fv{display:inline-flex;gap:6px}
 .cmptray .x{background:transparent;border:0;color:#cdd8f2;cursor:pointer;font:inherit;font-size:13px;text-decoration:underline}
 .cmp{overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:22px;box-shadow:var(--sh)}
 .cmp table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
-.cmp th,.cmp td{padding:10px 14px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.cmp th,.cmp td{padding:10px 14px;border-bottom:1px solid var(--rule);text-align:start;vertical-align:top}
 .cmp thead th{background:var(--sky);vertical-align:bottom}
 .cmp thead img{height:110px;width:auto;display:block;margin:0 auto 6px;mix-blend-mode:multiply}
 .cmp thead .stg{display:block;background:#f4f8ff;border-radius:14px;padding:6px;margin-bottom:6px}
@@ -431,7 +431,7 @@ aside.toc .tl:focus-visible{outline:3px solid var(--gold);outline-offset:2px;bor
 @media(max-width:900px){aside.toc{order:1}}
 .cmptray span{white-space:nowrap}.cmptray .btn{white-space:nowrap}
 @media(max-width:560px){.etop .tt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.etop .tt>span{display:none}.streak{font-size:12px;padding:3px 8px}.cmpb{top:8px;left:8px}.cmptray{gap:8px;padding-inline-start:14px;font-size:13px}}
-.cmp td>span[dir=ltr]{display:block;text-align:right}
+.cmp td>span[dir=ltr]{display:block;text-align:start}
 .btn svg{width:18px;height:18px;flex-shrink:0}
 .acts .btn{white-space:nowrap}
 .trk{margin:0 0 6px}
@@ -453,7 +453,7 @@ details.rx{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}det
 .vcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vdlg{padding:0;background:#050b1e;color:#fff;border-radius:20px;max-width:min(420px,calc(100vw - 24px));width:100%}
 .vdlg video{display:block;width:100%;max-height:72vh;background:#000;aspect-ratio:9/16;object-fit:contain}
-.vdf{padding:12px 14px;display:flex;flex-direction:column;gap:10px}.vdf b{direction:ltr;text-align:right}.vdlg .btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.vdf{padding:12px 14px;display:flex;flex-direction:column;gap:10px}.vdf b{direction:ltr;text-align:var(--startR)}.vdlg .btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
 .lv{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}.lv h4{display:flex;align-items:center;gap:6px;font:600 15px "IBM Plex Sans Arabic";margin:0 0 8px;color:var(--bl)}.lv h4 svg{width:16px;height:16px}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:26px;box-shadow:var(--sh);padding:clamp(18px,3vw,32px)}
 .pdmain{background:radial-gradient(circle at 50% 70%,#dbe8ff,#f7faff 70%);border-radius:22px;display:grid;place-items:center;aspect-ratio:1.1;overflow:hidden}
@@ -485,6 +485,103 @@ details.rx{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}det
  #printarea .dipc{max-width:none;width:297mm}
  #printarea .dip{box-shadow:none;width:297mm;height:209mm;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* v10: language switch */
+.lng{display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;gap:2px}
+.lng button{border:0;background:transparent;color:#fff;font:600 12.5px "IBM Plex Sans Arabic",system-ui;min-width:34px;height:30px;border-radius:999px;cursor:pointer;opacity:.8}
+.lng button[aria-pressed=true]{background:#fff;color:#0b2a6b;opacity:1}
+.lng button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+html[dir=ltr] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+html[dir=ltr] .go svg,html[dir=ltr] .btn.lg svg,html[dir=ltr] .rivb>svg:last-child{transform:scaleX(-1)}
+html[dir=ltr] .cc .cv .code{right:auto;left:14px}html[dir=ltr] .cc .cv .st{left:auto;right:14px}
+html[dir=ltr] .srch svg{right:auto;left:14px}html[dir=ltr] .cmpb{left:auto;right:12px}html[dir=ltr] .vb{left:auto;right:6px}html[dir=ltr] .skip{right:auto;left:12px}
+.lng{flex:none}.nm b{white-space:nowrap}
+@media(max-width:560px){.mast{gap:10px}.mast img{height:22px}.nm{padding-inline-start:10px}.nm b{font-size:17px}.lng button{min-width:28px;height:28px;font-size:12px}.ib{width:36px;height:36px}}
+@media(max-width:360px){.nm{display:none}}
+/* v10: home hero */
+.hx{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;padding:clamp(26px,4.4vw,56px);color:#fff;background:#071537;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;min-height:min(560px,78vh);box-shadow:0 30px 80px rgba(7,21,55,.35)}
+.hx-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hx-bg .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
+.hx-bg .o1{width:520px;height:520px;background:#1f7bf2;top:-180px;inset-inline-end:-120px}
+.hx-bg .o2{width:420px;height:420px;background:#0b4ea2;bottom:-200px;inset-inline-start:-120px;animation-delay:-6s}
+.hx-bg .o3{width:260px;height:260px;background:#f0a81c;opacity:.28;top:40%;inset-inline-start:42%;animation-delay:-11s}
+.hx-bg .mesh{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.12)}}
+.hx .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:5px 14px;border-radius:999px;margin-bottom:18px}
+.hx .live{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hx h1{color:#fff;font-size:clamp(34px,4.6vw,60px);line-height:1.12;margin:0 0 16px;letter-spacing:-.01em}
+.hx h1 em{font-style:normal;background:linear-gradient(90deg,#ffd27a,#f0a81c 40%,#7fc1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx p{margin:0;color:#c9dcff;font-size:17.5px;max-width:52ch;line-height:1.75}
+.hx .row{margin-top:26px}
+.btn.lg{padding:14px 24px;font-size:16px;border-radius:16px;gap:10px}
+.btn.lg svg{width:18px;height:18px}
+.btn.gl{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px)}
+.btn.gl:hover{background:rgba(255,255,255,.18)}
+.trust{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;color:#a9c4f2;font-size:13.5px}
+.trust li{display:inline-flex;align-items:center;gap:7px}.trust svg{width:17px;height:17px;color:#7fc1ff}
+.hx-stage{position:relative;height:min(460px,60vh);display:grid;place-items:center}
+.hx-stage .hring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.hx-stage .r1{width:88%;aspect-ratio:1;animation:spin 40s linear infinite;border-style:dashed}
+.hx-stage .r2{width:64%;aspect-ratio:1;border-color:rgba(127,193,255,.35);box-shadow:inset 0 0 60px rgba(31,123,242,.35)}
+.hx-stage .glow{position:absolute;width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(127,193,255,.55),transparent 65%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slides{position:relative;width:min(300px,58%);aspect-ratio:4/5;border-radius:34px;background:radial-gradient(circle at 50% 38%,#ffffff 0%,#eaf2ff 55%,#c9dcfb 100%);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 10px rgba(255,255,255,.06);overflow:hidden;animation:float 7s ease-in-out infinite}
+.slides::after{content:"";position:absolute;inset:auto 12% 7%;height:14px;border-radius:50%;background:rgba(11,42,107,.18);filter:blur(8px)}
+.slides .sl{position:absolute;inset:8% 10% 12%;margin:auto;max-width:80%;max-height:80%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transform:translateY(18px) scale(.9) rotate(-5deg);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.slides .sl.on{opacity:1;transform:none}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hx-stage .cap{position:absolute;bottom:-1%;inset-inline:0;text-align:center;display:grid;gap:2px}
+.hx-stage .cap b{font:700 17px "IBM Plex Sans Arabic",system-ui;direction:ltr}.hx-stage .cap span{font-size:12.5px;color:#a9c4f2}
+.fl{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.25);color:#fff;text-decoration:none;animation:float 7s ease-in-out infinite}
+.fl b{display:block;font-size:13.5px}.fl small{font-size:11.5px;color:#bcd3fa}
+.fl.f1{top:8%;inset-inline-start:-2%}.fl.f2{top:40%;inset-inline-end:-3%;animation-delay:-2.3s}.fl.f3{bottom:16%;inset-inline-start:2%;animation-delay:-4.6s}
+.fl.f3 svg{width:30px;height:30px}
+.sealmini{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd27a,#f0a81c);color:#3b2a00}.sealmini svg{width:18px;height:18px}
+.sc{--p:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#3ddc84 calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
+.sc b{width:32px;height:32px;border-radius:50%;background:#0b2a6b;display:grid;place-items:center;font-size:10.5px}
+.hdots{position:absolute;top:2%;inset-inline-end:4%;display:flex;gap:6px}.hdots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.35);transition:width .4s,background .4s}.hdots i.on{width:20px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:-34px clamp(10px,3vw,36px) 0;position:relative;z-index:2}
+.kpi{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--rule);border-radius:18px;padding:16px 18px;box-shadow:var(--sh)}
+.kpi b{display:block;font:700 30px/1.05 "EB Garamond",serif;color:var(--bl)}.kpi b small{font-size:18px;color:var(--mut)}
+.kpi span{font-size:13px;color:var(--mut)}.kpi.me{background:linear-gradient(135deg,var(--sky),var(--card))}
+.kpi .bar{height:5px;margin-top:8px}
+.journey{margin-top:34px;padding:clamp(20px,3vw,32px);border-radius:26px;background:var(--card);border:1px solid var(--rule);box-shadow:var(--sh)}
+.journey .jh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}.journey .jh h2{margin:0}.journey .jh small{font:italic 14px "EB Garamond",serif;color:var(--mut)}
+.journey ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.journey ol::before,.journey ol::after{content:"";position:absolute;top:27px;inset-inline-start:12%;height:3px;border-radius:3px;background:var(--rule);width:76%}
+.journey ol::after{background:linear-gradient(90deg,var(--bl),var(--gold));width:calc(76% * var(--prog))}
+html[dir=rtl] .journey ol::after{background:linear-gradient(270deg,var(--bl),var(--gold))}
+.journey li{position:relative;z-index:1;text-align:center}
+.ji{position:relative;width:56px;height:56px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;background:var(--sky);color:var(--bl);border:1px solid var(--rule);transition:transform .3s}
+.ji svg{width:24px;height:24px}.ji em{position:absolute;top:-8px;inset-inline-end:-8px;width:22px;height:22px;border-radius:50%;background:var(--card);border:1px solid var(--rule);font:700 12px "EB Garamond",serif;font-style:normal;display:grid;place-items:center;color:var(--mut)}
+.journey li.dn .ji{background:linear-gradient(135deg,var(--bl),var(--bl2));color:#fff}.journey li.dn .ji em{background:var(--ok);color:#fff;border-color:var(--ok)}
+.journey li:hover .ji{transform:translateY(-3px)}
+.journey b{display:block;font-size:16px}.journey p{margin:4px auto 0;font-size:13.5px;color:var(--mut);max-width:24ch}
+.marq{margin-top:28px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq>div{display:flex;gap:12px;width:max-content;animation:marq 60s linear infinite}
+html[dir=rtl] .marq>div{animation-name:marqr}
+.marq:hover>div{animation-play-state:paused}
+.marq a{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--rule);color:var(--ink);text-decoration:none;font:600 13px "IBM Plex Sans Arabic",system-ui;white-space:nowrap;direction:ltr}
+.marq img{width:30px;height:30px;object-fit:contain;border-radius:50%;background:var(--sky)}
+@keyframes marq{to{transform:translateX(-50%)}}@keyframes marqr{to{transform:translateX(50%)}}
+@media(max-width:900px){.hx{grid-template-columns:1fr;min-height:0}.hx-stage{height:340px}.kpis{grid-template-columns:repeat(2,1fr);margin:14px 0 0}.kpi.me{grid-column:1/-1}.journey ol{grid-template-columns:repeat(2,1fr)}.journey ol::before,.journey ol::after{display:none}}
+@media(max-width:560px){.hx{border-radius:24px;padding:24px 20px}.hx-stage{height:290px;margin-top:4px}.fl{padding:7px 10px;border-radius:13px}.fl small{display:none}.fl.f1{inset-inline-start:0}.fl.f2{inset-inline-end:0}.hx p{font-size:16px}.btn.lg{padding:12px 18px;font-size:15px}.journey ol{gap:18px 10px}}
+@media(prefers-reduced-motion:reduce){.hx-bg .orb,.hx-stage .r1,.slides .sl.on,.fl,.marq>div,.hx .live{animation:none}}
+/* v10: rival comparison */
+.rivb{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:14px 18px;border-radius:18px;border:1px solid var(--rule);background:linear-gradient(100deg,var(--sky),var(--card));color:var(--ink);cursor:pointer;text-align:start;font:inherit}
+.rivb>svg:first-child{width:38px;height:38px;padding:8px;border-radius:12px;background:var(--bl);color:#fff;flex:none}
+.rivb span{flex:1}.rivb b{display:block;font-size:16px}.rivb small{color:var(--mut);font-size:13px}.rivb>svg:last-child{width:20px;height:20px;color:var(--bl)}
+.rivb:hover{border-color:var(--bl2)}
+.vsbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin:6px 0 12px}
+.vsbar .field{color:var(--mut)}.vsbar select,.vsbar input{width:100%;margin-top:6px;padding:12px 14px;border-radius:14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.rc2{display:grid;justify-items:center;gap:6px;padding:12px 10px;border-radius:16px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;text-align:center}
+.rc2:hover{border-color:var(--bl2);transform:translateY(-2px)}.rc2 .ri{height:96px;display:grid;place-items:center}.rc2 img{max-height:96px;max-width:100%;object-fit:contain}
+.rc2 b{font-size:13.5px;direction:ltr}.rc2 small{color:var(--mut);font-size:11.5px;direction:ltr}
+.vsres{margin-top:10px}.vsk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.vsk .box.ok{border-top:4px solid var(--ok)}.vsk .box.no{border-top:4px solid var(--gold)}.vsk ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+@media(max-width:700px){.vsbar,.vsk{grid-template-columns:1fr}}
+:root{--startR:right}html[dir=ltr]{--startR:left}
 </style>
 </head>
 <body>
@@ -495,6 +592,7 @@ details.rx{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}det
   <a class="nm" href="#home" data-nav><b>أكاديمية كوندور</b><i>Condor Academy of Retail Excellence</i></a>
   <nav class="top" id="nav" aria-label="الأقسام"></nav>
   <div class="tools">
+   <div class="lng" id="lng" role="group" aria-label="اللغة"><button data-lang="ar" lang="ar">ع</button><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
    <button class="ib" id="install" hidden aria-label="تثبيت التطبيق على الجهاز" title="تثبيت التطبيق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
    <button class="ib" id="theme" aria-label="تبديل الوضع الليلي" title="الوضع الليلي/النهاري"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
@@ -506,7 +604,7 @@ details.rx{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}det
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog id="vdlg" class="vdlg" aria-label="فيديو"><div class="vdb"></div></dialog>
 <dialog id="dlg" aria-labelledby="dlgt"><form method="dialog"><h3 id="dlgt"></h3><p id="dlgp"></p><div class="row"><button class="btn" value="ok" id="dlgok">تأكيد</button><button class="btn o" value="cancel">إلغاء</button></div></form></dialog>
-<footer><div class="in"><span>أكاديمية كوندور · برنامج «شهادتي» لمستشاري بيع الهواتف والتابلت</span><span class="fv">الإصدار 9 · <i>Condor Mobile · Condor Multimedia</i></span></div></footer>
+<footer><div class="in"><span>أكاديمية كوندور · برنامج «شهادتي» لمستشاري بيع الهواتف والتابلت</span><span class="fv">الإصدار 10 · <i>Condor Mobile · Condor Multimedia</i></span></div></footer>
 <script>
 //---------------------------------------------------------------------
 //
@@ -3059,10 +3157,21 @@ const API=(window.SHAHADATI_API||'').replace(/\/$/,'');
 let S={name:'',latin:'',res:{},certs:{},lid:'',seen:{},at:{},last:''};
 try{const r=localStorage.getItem('shahadati.v6');if(r)S=Object.assign(S,JSON.parse(r));else{const o=JSON.parse(localStorage.getItem('shahadati')||'null');if(o&&o.certs){S.certs=o.certs;S.name=o.name||'';S.latin=o.latin||''}}}catch(e){}
 const save=()=>{try{localStorage.setItem('shahadati.v6',JSON.stringify(S))}catch(e){}};
+const LANG=window.SH_LANG||'ar',X=window.I18N||null;
+const tr=(a,f,e)=>LANG==='fr'?f:LANG==='en'?e:a;
+const LOC=tr('ar-DZ','fr-FR','en-GB');
+const DA=tr(' دج',' DA',' DZD');
+// translated course, product and glossary content (i18n/fr.js, i18n/en.js); the order of answers never changes, so answer keys stay valid
+if(X){
+ if(X.gloss&&X.gloss.length)GLOSS.splice(0,GLOSS.length,...X.gloss);
+ if(X.products)PRODUCTS.forEach(p=>{const o=X.products[p.k];if(o)Object.assign(p,o)});
+ if(X.courses&&typeof SOURCE!=='undefined')SOURCE.forEach(c=>{const o=X.courses[c.id];if(!o)return;if(o.t)c.t=o.t;if(o.d)c.d=o.d;(o.L||[]).forEach((l,i)=>{if(c.L[i]&&l){if(l.t)c.L[i].t=l.t;if(l.b)c.L[i].b=l.b}});
+  c.Q.forEach(q=>{const x=o.Q&&o.Q[q.id];if(!x)return;if(x.q)q.q=x.q;if(x.who)q.who=x.who;if(x.w)q.w=x.w;if(x.a&&q.t!=='pick'&&x.a.length===q.a.length)q.a=x.a})});
+}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // wrap Latin runs (model names, specs) so they read correctly inside Arabic
 const bx=s=>esc(s).replace(/&#?[a-z0-9]+;|[A-Za-z0-9][A-Za-z0-9 .+\/″×%()-]*[A-Za-z0-9″%)]|[A-Za-z0-9]/g,m=>m[0]==='&'?m:'<bdi dir="ltr">'+m+'</bdi>');
-const today=()=>new Date().toLocaleDateString('ar-DZ',{year:'numeric',month:'long',day:'numeric'});
+const today=()=>new Date().toLocaleDateString(LOC,{year:'numeric',month:'long',day:'numeric'});
 const todayEn=()=>new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}).toUpperCase();
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const rnd=n=>{const a=new Uint32Array(n);crypto.getRandomValues(a);return Array.from(a)};
@@ -3073,8 +3182,8 @@ S.seen=S.seen||{};S.at=S.at||{};
 const C=window.claude;
 const dbP=C&&C.use&&!API?C.use('db').catch(()=>null):Promise.resolve(null);
 const dlP=C&&C.use?C.use('downloads').catch(()=>null):Promise.resolve(null);
-const LET=['أ','ب','ج','د','هـ','و'];
-const TYPES={mcq:'اختيار من متعدد',tf:'صحيح أم خطأ',img:'تعرّف على الجهاز',pick:'اختر الصورة الصحيحة',scn:'موقف مع زبون',multi:'إجابات متعددة'};
+const LET=LANG==='ar'?['أ','ب','ج','د','هـ','و']:['A','B','C','D','E','F'];
+const TYPES=tr({mcq:'اختيار من متعدد',tf:'صحيح أم خطأ',img:'تعرّف على الجهاز',pick:'اختر الصورة الصحيحة',scn:'موقف مع زبون',multi:'إجابات متعددة'},{mcq:'Choix multiple',tf:'Vrai ou faux',img:'Reconnaître l’appareil',pick:'Choisir la bonne photo',scn:'Situation client',multi:'Réponses multiples'},{mcq:'Multiple choice',tf:'True or false',img:'Identify the device',pick:'Pick the right photo',scn:'Customer situation',multi:'Multiple answers'});
 const I={
  clock:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  book:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
@@ -3091,12 +3200,14 @@ const imgOf=k=>(typeof IMG!=='undefined'&&IMG[k])||'catalog/'+k+'.webp';
 const passed=id=>S.res[id]&&S.res[id].score>=PASS;
 // Core courses (no track) are required for the certificate; tech/sales tracks are electives listed on it once passed.
 const CORE=()=>COURSES.filter(c=>!c.tr);
-const TRACKS=[['','البرنامج الأساسي','مطلوب للشهادة','Core Programme'],['tech','مسار تكنولوجيا الهواتف','دورات تخصصية','Mobile Technology Track'],['sales','مسار البيع الاحترافي','دورات تخصصية','Professional Selling Track']];
+const TRACKS=tr([['','البرنامج الأساسي','مطلوب للشهادة','Core Programme'],['tech','مسار تكنولوجيا الهواتف','دورات تخصصية','Mobile Technology Track'],['sales','مسار البيع الاحترافي','دورات تخصصية','Professional Selling Track']],
+ [['','Programme principal','Requis pour le certificat','Core Programme'],['tech','Parcours technologie mobile','Cours de spécialité','Mobile Technology Track'],['sales','Parcours vente professionnelle','Cours de spécialité','Professional Selling Track']],
+ [['','Core programme','Required for the certificate','Programme principal'],['tech','Mobile technology track','Specialist courses','Parcours technologie mobile'],['sales','Professional selling track','Specialist courses','Parcours vente professionnelle']]);
 const allPassed=()=>CORE().length&&CORE().every(c=>passed(c.id));
 const nPassed=()=>CORE().filter(c=>passed(c.id)).length;
 const certCourses=()=>COURSES.filter(c=>!c.tr||passed(c.id));
 const avg=()=>{const cs=certCourses();return Math.round(cs.reduce((a,c)=>a+(S.res[c.id]?S.res[c.id].score:0),0)/cs.length)};
-const NUMW={3:'الثلاث',4:'الأربع',5:'الخمس',6:'الست'};
+const NUMW=tr({3:'الثلاث',4:'الأربع',5:'الخمس',6:'الست'},{},{});
 
 /* ---------- engines: same interface for the demo (in page) and the server ---------- */
 const strip=c=>({id:c.id,code:c.code,tr:c.tr||'',t:c.t,d:c.d,min:c.min,cover:c.cover,L:c.L,n:c.Q.length,types:[...new Set(c.Q.map(q=>q.t))]});
@@ -3129,22 +3240,22 @@ const E=API?Remote:Local;
 
 /* ---------- shell ---------- */
 const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const NAV=[['home','الدورات','الدورات','<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3V9.5"/><path d="M21 7v6"/>'],
- ['tech','المكتبة التقنية','المكتبة','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'],
- ['cert','سجلّي وشهادتي','شهادتي','<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/>'],
- ['certs','التحقق من شهادة','التحقق','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>']];
-const TITLES={home:'الدورات',tech:'المكتبة التقنية',cert:'سجلّي وشهادتي',certs:'التحقق من شهادة',course:''};
+const NAV=[['home',tr('الدورات','Cours','Courses'),tr('الدورات','Cours','Courses'),'<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3V9.5"/><path d="M21 7v6"/>'],
+ ['tech',tr('المكتبة التقنية','Bibliothèque technique','Technical library'),tr('المكتبة','Bibliothèque','Library'),'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'],
+ ['cert',tr('سجلّي وشهادتي','Mon parcours','My record'),tr('شهادتي','Certificat','Certificate'),'<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/>'],
+ ['certs',tr('التحقق من شهادة','Vérifier un certificat','Verify a certificate'),tr('التحقق','Vérifier','Verify'),'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>']];
+const TITLES={home:NAV[0][1],tech:NAV[1][1],cert:NAV[2][1],certs:NAV[3][1],course:''};
 document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${n[1]}</a>`).join('');
 document.getElementById('tabbar').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${svg(n[3])}<span>${n[2]}</span></a>`).join('');
 /* ---------- small UI helpers: toast, confirm dialog ---------- */
 let toastT=null;
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
 function ask(title,text,ok){const d=document.getElementById('dlg');if(!d||!d.showModal)return Promise.resolve(confirm(title+'\n'+text));
- document.getElementById('dlgt').textContent=title;document.getElementById('dlgp').textContent=text;document.getElementById('dlgok').textContent=ok||'تأكيد';
+ document.getElementById('dlgt').textContent=title;document.getElementById('dlgp').textContent=text;document.getElementById('dlgok').textContent=ok||tr('تأكيد','Confirmer','Confirm');
  return new Promise(res=>{d.onclose=()=>res(d.returnValue==='ok');d.returnValue='';d.showModal()})}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
 const app=document.getElementById('app');
-let view={cid:null,step:0,mode:'lesson',result:null},cat='الكل',QZ=null,timer=null;
+let view={cid:null,step:0,mode:'lesson',result:null},cat=tr('الكل','Tous','All'),QZ=null,timer=null;
 function stopTimer(){if(timer){clearInterval(timer);timer=null}}
 let leaving=false;
 async function route(){
@@ -3153,52 +3264,84 @@ async function route(){
  if(h==='app'){history.replaceState(null,'','#'+(view.cid?'course':'home'));return}
  if(QZ&&!QZ.finishing&&h!=='course'&&!leaving){
   history.pushState(null,'','#course');
-  const go=await ask('مغادرة الاختبار؟','الاختبار ما زال جارياً. إذا خرجت الآن تُحسب الأسئلة التي لم تُجب عنها خاطئة.','إنهاء الاختبار والخروج');
+  const go=await ask(tr('مغادرة الاختبار؟','Quitter le test ?','Leave the test?'),tr('الاختبار ما زال جارياً. إذا خرجت الآن تُحسب الأسئلة التي لم تُجب عنها خاطئة.','Le test est en cours. Si vous partez maintenant, les questions sans réponse compteront comme fausses.','The test is still running. If you leave now, unanswered questions count as wrong.'),tr('إنهاء الاختبار والخروج','Terminer et quitter','Finish and leave'));
   if(!go||!QZ)return;
   await finishExam(false);leaving=true;location.hash='#'+h;setTimeout(()=>leaving=false,50);return;
  }
- document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.getAttribute('href')==='#'+h||(h==='course'&&a.getAttribute('href')==='#home')||(h==='product'&&a.getAttribute('href')==='#tech');a.classList.toggle('on',on);if(a.closest('#nav,#tabbar')){if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}});
+ document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.getAttribute('href')==='#'+h||(h==='course'&&a.getAttribute('href')==='#home')||((h==='product'||h==='vs')&&a.getAttribute('href')==='#tech');a.classList.toggle('on',on);if(a.closest('#nav,#tabbar')){if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}});
  document.querySelectorAll('.confetti').forEach(x=>x.remove());
  if(h!=='course'){stopTimer();QZ=null;view={cid:null,step:0,mode:'lesson',result:null}}
- if(h==='product')product(pk);else ({home,course,tech,cert,certs}[h]||home)();
- const pp=pk&&PRODUCTS.find(x=>x.k===pk);afterRender(pp?'Condor '+pp.n:TITLES[h]);
+ clearInterval(hxT);
+ if(h==='product')product(pk);else if(h==='vs')vsPage();else ({home,course,tech,cert,certs}[h]||home)();
+ const pp=pk&&PRODUCTS.find(x=>x.k===pk);afterRender(pp?'Condor '+pp.n:h==='vs'?tr('كوندور مقابل المنافسين','Condor face aux concurrents','Condor vs rivals'):TITLES[h]);
  scrollTo(0,0);
 }
 let firstRender=true;
 function afterRender(t){
  document.body.classList.toggle('exam-on',!!QZ);
- const c=view.cid&&CUR();document.title=(t||(c?c.code+' · '+c.t.replace(/<[^>]+>/g,''):''))+' · شهادتي';
+ const c=view.cid&&CUR();document.title=(t||(c?c.code+' · '+c.t.replace(/<[^>]+>/g,''):''))+' · '+tr('شهادتي','Shahadati','Shahadati');
  if(firstRender){firstRender=false;return}
  const h1=app.querySelector('h1,h2');if(h1){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})}
 }
 function openCourse(id,mode){stopTimer();QZ=null;const c=COURSES.find(x=>x.id===id);view={cid:id,step:(!mode&&c&&S.at[id]!=null&&S.at[id]<c.L.length)?S.at[id]:0,mode:mode||'lesson',result:null};if(location.hash!=='#course')location.hash='#course';else{course();scrollTo(0,0)}}
 function bindOpen(){app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCourse(b.dataset.open,b.dataset.mode))}
-const stTag=c=>{const r=S.res[c.id];return !r?'<span class="tag">لم تبدأ</span>':passed(c.id)?`<span class="tag ok">ناجح · ${r.score}%</span>`:`<span class="tag no">أعد المحاولة · ${r.score}%</span>`};
+const stTag=c=>{const r=S.res[c.id];return !r?`<span class="tag">${tr('لم تبدأ','Pas commencé','Not started')}</span>`:passed(c.id)?`<span class="tag ok">${tr('ناجح','Réussi','Passed')} · ${r.score}%</span>`:`<span class="tag no">${tr('أعد المحاولة','À refaire','Try again')} · ${r.score}%</span>`};
 function record(){const row=c=>`<div class="pr"><span class="code">${c.code}</span><span>${bx(c.t)}</span><span class="s ${passed(c.id)?'ok':S.res[c.id]?'no':''}">${S.res[c.id]?S.res[c.id].score+'%':'—'}</span></div>`;const el=COURSES.filter(c=>c.tr),ep=el.filter(c=>passed(c.id)).length;
- return `<div class="box rec"><h3 style="margin-bottom:10px">سجلّك الأكاديمي</h3><div class="rh">البرنامج الأساسي · مطلوب للشهادة</div>${CORE().map(row).join('')}<div class="bar"><i style="width:${nPassed()/CORE().length*100}%"></i></div><div class="s" style="margin-top:8px">${nPassed()} من ${CORE().length} دورات أساسية مُجتازة</div>${el.length?`<details class="rx"><summary>الدورات التخصصية · ${ep} من ${el.length} مُجتازة</summary>${el.map(row).join('')}</details>`:''}</div>`}
+ return `<div class="box rec"><h3 style="margin-bottom:10px">${tr('سجلّك الأكاديمي','Votre relevé','Your record')}</h3><div class="rh">${TRACKS[0][1]} · ${TRACKS[0][2]}</div>${CORE().map(row).join('')}<div class="bar"><i style="width:${nPassed()/CORE().length*100}%"></i></div><div class="s" style="margin-top:8px">${tr(`${nPassed()} من ${CORE().length} دورات أساسية مُجتازة`,`${nPassed()} sur ${CORE().length} cours principaux réussis`,`${nPassed()} of ${CORE().length} core courses passed`)}</div>${el.length?`<details class="rx"><summary>${tr(`الدورات التخصصية · ${ep} من ${el.length} مُجتازة`,`Cours de spécialité · ${ep} sur ${el.length} réussis`,`Specialist courses · ${ep} of ${el.length} passed`)}</summary>${el.map(row).join('')}</details>`:''}</div>`}
 function resumeBox(){
  const c=COURSES.find(x=>x.id===S.last);if(!c||passed(c.id))return '';
  const sn=Math.min(S.seen[c.id]||0,c.L.length),at=S.at[c.id]||0,toExam=sn>=c.L.length;
- return `<div class="resume"><span class="rc">${svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6"/>')}</span><div><b>تابع من حيث توقفت</b><span><span class="code">${c.code}</span> · ${bx(c.t)} · ${toExam?'قرأت كل الدروس، بقي الاختبار':'الدرس '+(at+1)+' من '+c.L.length}</span></div><button class="btn" data-open="${c.id}" ${toExam?'data-mode="intro"':''}>${toExam?'إلى الاختبار':'متابعة القراءة'}</button></div>`}
+ return `<div class="resume"><span class="rc">${svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6"/>')}</span><div><b>${tr('تابع من حيث توقفت','Reprendre là où vous en étiez','Pick up where you left off')}</b><span><span class="code">${c.code}</span> · ${bx(c.t)} · ${toExam?tr('قرأت كل الدروس، بقي الاختبار','Toutes les leçons lues, il reste le test','All lessons read, the test is next'):tr('الدرس '+(at+1)+' من '+c.L.length,'Leçon '+(at+1)+' sur '+c.L.length,'Lesson '+(at+1)+' of '+c.L.length)}</span></div><button class="btn" data-open="${c.id}" ${toExam?'data-mode="intro"':''}>${toExam?tr('إلى الاختبار','Passer le test','Go to the test'):tr('متابعة القراءة','Continuer la lecture','Keep reading')}</button></div>`}
+let hxT=null;
 function home(){
- const nx=COURSES.find(c=>!passed(c.id)),nq=COURSES.reduce((a,c)=>a+c.n,0),np=typeof PRODUCTS!=='undefined'?PRODUCTS.length:0;
- app.innerHTML=`<section class="hero"><div><span class="eyebrow">برنامج «شهادتي» · الهواتف والتابلت</span><h1>${S.name?'مرحباً '+esc(S.name):'كن مستشار البيع الذي يثق به الزبون'}</h1>
- <p>${CORE().length} دورات أساسية تنتهي بشهادة اجتياز من كوندور موبايل وكوندور ملتيميديا، و${COURSES.length-CORE().length} دورات تخصصية في تكنولوجيا الهواتف والبيع الاحترافي تُضاف إلى شهادتك. اختبارات تفاعلية مؤقتة، والنجاح في كل دورة من ${PASS}%.</p>
- <div class="row">${nx?`<button class="btn g" data-open="${nx.id}">${S.res[nx.id]?'أعد':'ابدأ'} دورة <span class="code" style="color:inherit">${nx.code}</span></button>`:`<a class="btn g" href="#cert">${ownCert()?'عرض شهادتي':'احصل على شهادتك'}</a>`}<a class="btn w" href="#certs">التحقق من شهادة</a></div></div>
- <div class="phones" aria-hidden="true"><img src="${imgOf('gt80pro')}" alt=""><img src="${imgOf('80air')}" alt=""><img src="${imgOf('nova80pro')}" alt=""><span class="lbl">تشكيلة كوندور 2026</span></div></section>
- <div class="stats"><div class="stat"><b>${COURSES.length}</b><span>دورات</span></div><div class="stat"><b>${nq}</b><span>سؤالاً تفاعلياً</span></div><div class="stat"><b>${np}</b><span>جهازاً في المكتبة</span></div><div class="stat"><b>${COURSES.filter(c=>passed(c.id)).length}/${COURSES.length}</b><span>دوراتك المُجتازة</span></div></div>
+ const nx=COURSES.find(c=>!passed(c.id)),nq=COURSES.reduce((a,c)=>a+c.n,0),np=PRODUCTS.length,nv=PRODUCTS.filter(p=>p.vid).length,done=COURSES.filter(c=>passed(c.id)).length;
+ const feat=['80pro','gt80pro','80air','nova80pro','mate70','nova80'].map(k=>PRODUCTS.find(p=>p.k===k)).filter(Boolean);
+ const seen=Object.values(S.seen||{}).some(Boolean),anyPass=done>0,certd=!!ownCert();
+ const steps=[[tr('تعلّم','Apprendre','Learn'),tr('دروس قصيرة مع صور وفيديوهات الأجهزة','Leçons courtes avec photos et vidéos','Short lessons with photos and device videos'),'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',seen],
+  [tr('اختبر نفسك','Testez-vous','Test yourself'),tr(`اختبارات مؤقتة، والنجاح من ${PASS}%`,`Tests chronométrés, réussite dès ${PASS} %`,`Timed tests, pass from ${PASS}%`),'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/>',anyPass],
+  [tr('احصل على شهادتك','Obtenez le certificat','Get certified'),tr('شهادة موقّعة برقم فريد ورمز QR','Certificat signé, numéro unique et QR code','Signed certificate with a unique number and QR code'),'<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/>',certd],
+  [tr('بِع بثقة','Vendez avec assurance','Sell with confidence'),tr('مكتبة تقنية ومقارنة بهواتف المنافسين','Bibliothèque technique et comparaison avec les concurrents','Technical library and rival comparisons'),'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',certd]];
+ const prog=steps.filter(s=>s[3]).length;
+ const cta=nx?`<button class="btn g lg" data-open="${nx.id}">${S.res[nx.id]?tr('أعد','Reprendre','Retake'):tr('ابدأ','Commencer','Start')} <span class="code" style="color:inherit">${nx.code}</span>${I.arrow}</button>`:`<a class="btn g lg" href="#cert">${ownCert()?tr('عرض شهادتي','Voir mon certificat','View my certificate'):tr('احصل على شهادتك','Obtenir votre certificat','Get your certificate')}</a>`;
+ app.innerHTML=`<section class="hx">
+ <div class="hx-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="mesh"></i></div>
+ <div class="hx-txt">
+  <span class="eyebrow"><i class="live"></i>${tr('برنامج «شهادتي» · الهواتف والتابلت','Programme « Shahadati » · smartphones & tablettes','“Shahadati” programme · phones & tablets')}</span>
+  <h1>${S.name?tr('مرحباً ','Bon retour, ','Welcome back, ')+'<em>'+esc(S.name.split(' ')[0])+'</em>':tr('كن مستشار البيع <em>الذي يثق به الزبون</em>','Devenez le conseiller <em>en qui le client a confiance</em>','Become the sales adviser <em>customers trust</em>')}</h1>
+  <p>${tr(`${CORE().length} دورات أساسية تنتهي بشهادة اجتياز من كوندور موبايل وكوندور ملتيميديا، و${COURSES.length-CORE().length} دورات تخصصية في تكنولوجيا الهواتف والبيع الاحترافي.`,`${CORE().length} cours principaux menant à un certificat Condor Mobile et Condor Multimedia, et ${COURSES.length-CORE().length} cours de spécialité en technologie mobile et en vente professionnelle.`,`${CORE().length} core courses leading to a Condor Mobile and Condor Multimedia certificate, plus ${COURSES.length-CORE().length} specialist courses in mobile technology and professional selling.`)}</p>
+  <div class="row">${cta}<a class="btn gl lg" href="#tech">${tr('استكشف المكتبة','Explorer la bibliothèque','Explore the library')}</a></div>
+  <ul class="trust"><li>${svg('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>')}${tr('شهادة موقّعة','Certificat signé','Signed certificate')}</li><li>${svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>')}${tr('تحقق بـ QR','Vérification QR','QR verification')}</li><li>${svg('<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>')}${tr('يعمل دون إنترنت','Fonctionne hors ligne','Works offline')}</li></ul>
+ </div>
+ <div class="hx-stage" aria-hidden="true">
+  <i class="hring r1"></i><i class="hring r2"></i><i class="glow"></i>
+  <div class="slides">${feat.map((p,i)=>`<img class="sl${i?'':' on'}" src="${p.img}" alt="" ${i?'loading="lazy"':''}>`).join('')}</div>
+  <div class="cap"><b id="hxn">Condor ${esc(feat[0].n)}</b><span id="hxt">${feat[0].tags.slice(0,2).map(esc).join(' · ')}</span></div>
+  <div class="fl f1"><span class="sealmini">${svg('<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/>')}</span><div><b>${tr('شهادة اجتياز','Certificat de réussite','Certificate')}</b><small dir="ltr">CND-2026-••••••</small></div></div>
+  <div class="fl f2"><span class="sc" style="--p:92"><b>92%</b></span><div><b>${tr('اختبار مُجتاز','Test réussi','Test passed')}</b><small>CND 201</small></div></div>
+  <a class="fl f3" href="#tech">${PLAY}<div><b>${nv} ${tr('فيديو','vidéos','videos')}</b><small>${tr('للزبائن','pour les clients','for customers')}</small></div></a>
+  <div class="hdots">${feat.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+ </div>
+</section>
+<div class="kpis">${[[COURSES.length,tr('دورة','cours','courses')],[nq,tr('سؤالاً تفاعلياً','questions interactives','interactive questions')],[np,tr('جهازاً في المكتبة','appareils en bibliothèque','devices in the library')],[nv,tr('فيديو للزبائن','vidéos clients','customer videos')]].map(([n,l])=>`<div class="kpi"><b data-n="${n}">${n}</b><span>${l}</span></div>`).join('')}<div class="kpi me"><b>${done}<small>/${COURSES.length}</small></b><span>${tr('دوراتك المُجتازة','vos cours réussis','your courses passed')}</span><div class="bar"><i style="width:${done/COURSES.length*100}%"></i></div></div></div>
 ${resumeBox()}
- <div class="sect"><h2>الدورات</h2><small>Course Catalogue</small></div>
- <div class="chips trk" role="group" aria-label="المسارات">${[['all','كل الدورات'],...TRACKS.map(t=>[t[0]||'core',t[1]])].map(t=>`<button data-trk="${t[0]}" class="${trk===t[0]?'on':''}" aria-pressed="${trk===t[0]}">${t[1]}</button>`).join('')}</div>
- ${TRACKS.filter(t=>trk==='all'||trk===(t[0]||'core')).map(t=>{const cs=COURSES.filter(c=>(c.tr||'')===t[0]);if(!cs.length)return '';const pc=cs.filter(c=>passed(c.id)).length;return `<div class="trh"><div><h3>${t[1]}</h3><span>${t[2]} · ${cs.length} دورات · ${pc} مُجتازة</span></div><small>${t[3]}</small></div><div class="cards">${cs.map(c=>`<button class="cc" data-open="${c.id}"><div class="cv"><span class="code">${c.code}</span><span class="st">${stTag(c)}</span><img src="${imgOf(c.cover)}" alt="" loading="lazy"></div><div class="bd"><h3>${bx(c.t)}</h3><p>${bx(c.d)}</p><div class="mt"><span>${I.book}${c.L.length} دروس</span><span>${I.q}${c.n} سؤالاً</span><span>${I.clock}${Math.ceil(c.n*SECS/60)} د للاختبار</span></div><div class="lp" aria-label="${Math.min(S.seen[c.id]||0,c.L.length)} من ${c.L.length} دروس مقروءة${passed(c.id)?'، والاختبار مُجتاز':''}">${c.L.map((_,k)=>`<i class="${k<(S.seen[c.id]||0)?'dn':''}"></i>`).join('')}<i class="${passed(c.id)?'ex':''}"></i></div><div class="go"><span>${passed(c.id)?'راجع الدورة':S.seen[c.id]||S.res[c.id]?'تابع الدورة':'ابدأ الدورة'}</span>${I.arrow}</div></div></button>`).join('')}</div>`}).join('')}
- <div class="sect"><h2>طريقك إلى الشهادة</h2><small>Your Path</small></div>
- <div class="lead">${record()}<div class="box"><h3 style="margin-bottom:8px">كيف تعمل الشهادة</h3><ol style="margin:0;padding-inline-start:20px;color:var(--mut)"><li>اقرأ دروس كل دورة.</li><li>اجتز اختبارها المؤقت بـ ${PASS}% أو أكثر.</li><li>بعد اجتياز الدورات ${NUMW[COURSES.length]||''}، اكتب اسمك واحصل على شهادة برقم فريد ورمز QR للتحقق.</li></ol><div class="row"><a class="btn o" href="#cert">سجلّي وشهادتي</a></div></div></div>`;
+<section class="journey" style="--prog:${prog/steps.length}"><div class="jh"><h2>${tr('طريقك في أربع خطوات','Votre parcours en quatre étapes','Your path in four steps')}</h2><small>Your Path</small></div><ol>${steps.map((s,i)=>`<li class="${s[3]?'dn':''}"><span class="ji">${svg(s[2])}<em>${i+1}</em></span><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ol></section>
+<div class="marq" aria-hidden="true"><div>${[0,1].map(()=>PRODUCTS.map(p=>`<a href="#p-${esc(p.k)}" tabindex="-1"><img src="${p.img}" alt="" loading="lazy">Condor ${esc(p.n)}</a>`).join('')).join('')}</div></div>
+ <div class="sect"><h2>${NAV[0][1]}</h2><small>Course Catalogue</small></div>
+ <div class="chips trk" role="group" aria-label="${tr('المسارات','Parcours','Tracks')}">${[['all',tr('كل الدورات','Tous les cours','All courses')],...TRACKS.map(t=>[t[0]||'core',t[1]])].map(t=>`<button data-trk="${t[0]}" class="${trk===t[0]?'on':''}" aria-pressed="${trk===t[0]}">${t[1]}</button>`).join('')}</div>
+ ${TRACKS.filter(t=>trk==='all'||trk===(t[0]||'core')).map(t=>{const cs=COURSES.filter(c=>(c.tr||'')===t[0]);if(!cs.length)return '';const pc=cs.filter(c=>passed(c.id)).length;return `<div class="trh"><div><h3>${t[1]}</h3><span>${t[2]} · ${cs.length} ${tr('دورات','cours','courses')} · ${pc} ${tr('مُجتازة','réussis','passed')}</span></div><small>${t[3]}</small></div><div class="cards">${cs.map(c=>`<button class="cc" data-open="${c.id}"><div class="cv"><span class="code">${c.code}</span><span class="st">${stTag(c)}</span><img src="${imgOf(c.cover)}" alt="" loading="lazy"></div><div class="bd"><h3>${bx(c.t)}</h3><p>${bx(c.d)}</p><div class="mt"><span>${I.book}${c.L.length} ${tr('دروس','leçons','lessons')}</span><span>${I.q}${c.n} ${tr('سؤالاً','questions','questions')}</span><span>${I.clock}${Math.ceil(c.n*SECS/60)} ${tr('د للاختبار','min de test','min test')}</span></div><div class="lp" aria-label="${Math.min(S.seen[c.id]||0,c.L.length)}/${c.L.length}">${c.L.map((_,k)=>`<i class="${k<(S.seen[c.id]||0)?'dn':''}"></i>`).join('')}<i class="${passed(c.id)?'ex':''}"></i></div><div class="go"><span>${passed(c.id)?tr('راجع الدورة','Revoir le cours','Review the course'):S.seen[c.id]||S.res[c.id]?tr('تابع الدورة','Continuer le cours','Continue the course'):tr('ابدأ الدورة','Commencer le cours','Start the course')}</span>${I.arrow}</div></div></button>`).join('')}</div>`}).join('')}
+ <div class="sect"><h2>${tr('طريقك إلى الشهادة','Vers le certificat','Your path to the certificate')}</h2><small>Your Path</small></div>
+ <div class="lead">${record()}<div class="box"><h3 style="margin-bottom:8px">${tr('كيف تعمل الشهادة','Comment fonctionne le certificat','How the certificate works')}</h3><ol style="margin:0;padding-inline-start:20px;color:var(--mut)">${tr(`<li>اقرأ دروس كل دورة.</li><li>اجتز اختبارها المؤقت بـ ${PASS}% أو أكثر.</li><li>بعد اجتياز الدورات الأساسية ${NUMW[CORE().length]||CORE().length}، اكتب اسمك واحصل على شهادة برقم فريد ورمز QR للتحقق.</li>`,`<li>Lisez les leçons de chaque cours.</li><li>Réussissez son test chronométré avec ${PASS} % ou plus.</li><li>Après les ${CORE().length} cours principaux, saisissez votre nom et obtenez un certificat avec un numéro unique et un QR code de vérification.</li>`,`<li>Read each course’s lessons.</li><li>Pass its timed test with ${PASS}% or more.</li><li>After the ${CORE().length} core courses, type your name and get a certificate with a unique number and a QR code for verification.</li>`)}</ol><div class="row"><a class="btn o" href="#cert">${NAV[2][1]}</a></div></div></div>`;
  app.querySelectorAll('[data-trk]').forEach(b=>b.onclick=()=>{trk=b.dataset.trk;home()});
  bindOpen();
+ // hero showcase: cycle the featured devices, count the figures up once
+ clearInterval(hxT);const sl=[...app.querySelectorAll('.hx .sl')],dt=[...app.querySelectorAll('.hdots i')];let ix=0;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(sl.length>1&&!still)hxT=setInterval(()=>{if(!document.body.contains(sl[0])){clearInterval(hxT);return}ix=(ix+1)%sl.length;sl.forEach((e,i)=>e.classList.toggle('on',i===ix));dt.forEach((e,i)=>e.classList.toggle('on',i===ix));const p=feat[ix];document.getElementById('hxn').textContent='Condor '+p.n;document.getElementById('hxt').textContent=p.tags.slice(0,2).join(' · ')},3200);
+ if(!still&&!home.counted){home.counted=1;app.querySelectorAll('.kpi b[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 }
 function lessonVids(l){const t=JSON.stringify(l);const vs=PRODUCTS.filter(p=>p.vid&&new RegExp('\\b'+p.n.replace(/\s+/g,'\\s+')+'\\b').test(t.replace(/<[^>]+>/g,' ')));if(!vs.length)return '';
- return `<div class="lv"><h4>${svg('<path d="M8 5l11 7-11 7z"/>')} شاهد فيديوهات الأجهزة في هذا الدرس</h4><div class="vrow">${vs.map(p=>`<button class="vcard sm" data-vid="${esc(p.k)}" aria-label="شاهد فيديو Condor ${esc(p.n)}"><img src="${p.poster}" alt="" loading="lazy"><span class="vp">${PLAY}</span><b>${esc(p.n)}</b></button>`).join('')}</div></div>`}
-function toc(c){const m=view.mode,sn=S.seen[c.id]||0;return `<aside class="toc"><h4>محتوى الدورة</h4><ol>${c.L.map((l,k)=>`<li class="${m==='lesson'&&k===view.step?'on':(k<sn||m!=='lesson')?'dn':''}">${m==='lesson'?`<button class="tl" data-step="${k}" ${k===view.step?'aria-current="step"':''}>${l.t}</button>`:l.t}</li>`).join('')}<li class="qz ${m!=='lesson'?'on':''}">الاختبار · ${c.n} سؤالاً</li></ol><div class="row" style="margin-top:16px"><a class="btn o sm" href="#home">كل الدورات</a>${m==='lesson'?`<button class="btn sm" data-open="${c.id}" data-mode="intro">إلى الاختبار</button>`:''}</div></aside>`}
+ return `<div class="lv"><h4>${svg('<path d="M8 5l11 7-11 7z"/>')} ${tr('شاهد فيديوهات الأجهزة في هذا الدرس','Les vidéos des appareils de cette leçon','Videos of the devices in this lesson')}</h4><div class="vrow">${vs.map(p=>`<button class="vcard sm" data-vid="${esc(p.k)}" aria-label="${tr('شاهد فيديو','Voir la vidéo','Watch the video')} Condor ${esc(p.n)}"><img src="${p.poster}" alt="" loading="lazy"><span class="vp">${PLAY}</span><b>${esc(p.n)}</b></button>`).join('')}</div></div>`}
+function toc(c){const m=view.mode,sn=S.seen[c.id]||0;return `<aside class="toc"><h4>${tr('محتوى الدورة','Contenu du cours','Course content')}</h4><ol>${c.L.map((l,k)=>`<li class="${m==='lesson'&&k===view.step?'on':(k<sn||m!=='lesson')?'dn':''}">${m==='lesson'?`<button class="tl" data-step="${k}" ${k===view.step?'aria-current="step"':''}>${l.t}</button>`:l.t}</li>`).join('')}<li class="qz ${m!=='lesson'?'on':''}">${tr(`الاختبار · ${c.n} سؤالاً`,`Test · ${c.n} questions`,`Test · ${c.n} questions`)}</li></ol><div class="row" style="margin-top:16px"><a class="btn o sm" href="#home">${tr('كل الدورات','Tous les cours','All courses')}</a>${m==='lesson'?`<button class="btn sm" data-open="${c.id}" data-mode="intro">${tr('إلى الاختبار','Passer le test','Go to the test')}</button>`:''}</div></aside>`}
 function course(){
  const c=CUR();if(!c){location.hash='#home';return}
  if(view.mode==='intro')return intro(c);
@@ -3206,10 +3349,10 @@ function course(){
  if(view.mode==='result')return result(c);
  const l=c.L[view.step],last=view.step===c.L.length-1;
  S.at[c.id]=view.step;S.seen[c.id]=Math.max(S.seen[c.id]||0,view.step+1);S.last=c.id;save();
- app.innerHTML=`<div class="rdbar" aria-hidden="true"><i id="rd"></i></div><div class="lesson"><article><div class="crumb"><a href="#home">الدورات</a> · <span class="code">${c.code}</span> · ${c.t}</div>
- <h1>${l.t}</h1><div class="by" dir="ltr" style="text-align:right">Lesson ${['I','II','III','IV','V'][view.step]} of ${c.L.length}</div>
+ app.innerHTML=`<div class="rdbar" aria-hidden="true"><i id="rd"></i></div><div class="lesson"><article><div class="crumb"><a href="#home">${NAV[0][1]}</a> · <span class="code">${c.code}</span> · ${c.t}</div>
+ <h1>${l.t}</h1><div class="by" dir="ltr" style="text-align:${LANG==='ar'?'right':'left'}">${tr('Lesson','Leçon','Lesson')} ${['I','II','III','IV','V'][view.step]} ${tr('of','sur','of')} ${c.L.length}</div>
  <div class="txt">${l.img?`<img src="${imgOf(l.img)}" alt="">`:''}${l.b}</div>${lessonVids(l)}
- <div class="row">${view.step>0?'<button class="btn o" id="prev">الدرس السابق</button>':''}${last?'<button class="btn g" id="go">إلى قاعة الاختبار</button>':'<button class="btn" id="next">الدرس التالي</button>'}</div></article>${toc(c)}</div>`;
+ <div class="row">${view.step>0?`<button class="btn o" id="prev">${tr('الدرس السابق','Leçon précédente','Previous lesson')}</button>`:''}${last?`<button class="btn g" id="go">${tr('إلى قاعة الاختبار','Vers la salle d’examen','To the exam room')}</button>`:`<button class="btn" id="next">${tr('الدرس التالي','Leçon suivante','Next lesson')}</button>`}</div></article>${toc(c)}</div>`;
  const p=document.getElementById('prev'),nx=document.getElementById('next'),g=document.getElementById('go');
  if(p)p.onclick=()=>{view.step--;course();afterRender();scrollTo(0,0)};
  if(nx)nx.onclick=()=>{view.step++;course();afterRender();scrollTo(0,0)};
@@ -3220,39 +3363,41 @@ function course(){
 }
 function intro(c){
  const r=S.res[c.id],lim=c.n*SECS;
- app.innerHTML=`<div class="crumb"><a href="#home">الدورات</a> · <span class="code">${c.code}</span> · ${c.t}</div><div class="intro"><section class="hall"><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">قاعة الاختبار · <span class="code" style="color:#fff">${c.code}</span></span><h1 style="margin-top:12px">${bx(c.t)}</h1><p>اختبار مؤقت بأسئلة متنوعة. تظهر الإجابة الصحيحة وشرحها مباشرة بعد كل سؤال، ولا يمكن تغيير الإجابة بعد تأكيدها.</p>
- <div class="rules"><div><b>${c.n}</b><span>سؤالاً بترتيب عشوائي</span></div><div><b dir="ltr" style="text-align:right">${Math.floor(lim/60)}:${String(lim%60).padStart(2,'0')}</b><span>دقيقة للاختبار كله</span></div><div><b>${PASS}%</b><span>علامة النجاح</span></div><div><b>${r?r.score+'%':'—'}</b><span>أفضل نتيجة لك</span></div></div>
- <div class="row"><button class="btn g" id="start">ابدأ الاختبار</button><button class="btn w" id="back">مراجعة الدروس</button></div><p class="msg" id="smsg" style="color:#fff"></p></section>
- <div class="box"><h3>أنواع الأسئلة في هذا الاختبار</h3><div class="types">${c.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}</div>
- <ul style="color:var(--mut);padding-inline-start:20px;margin:16px 0 0"><li><b style="color:var(--ink)">موقف مع زبون</b>: زبون يكلّمك، اختر أفضل رد.</li><li><b style="color:var(--ink)">تعرّف على الجهاز</b> و<b style="color:var(--ink)">اختر الصورة</b>: صور حقيقية من تشكيلة كوندور.</li><li><b style="color:var(--ink)">إجابات متعددة</b>: اختر كل الإجابات الصحيحة ثم «تأكيد».</li><li>سلسلة الإجابات الصحيحة المتتالية تظهر أعلى الاختبار.</li><li>على الحاسوب: الأرقام 1 إلى 4 للاختيار، و Enter للتأكيد والمتابعة.</li></ul></div></div>`;
+ app.innerHTML=`<div class="crumb"><a href="#home">${NAV[0][1]}</a> · <span class="code">${c.code}</span> · ${c.t}</div><div class="intro"><section class="hall"><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">${tr('قاعة الاختبار','Salle d’examen','Exam room')} · <span class="code" style="color:#fff">${c.code}</span></span><h1 style="margin-top:12px">${bx(c.t)}</h1><p>${tr('اختبار مؤقت بأسئلة متنوعة. تظهر الإجابة الصحيحة وشرحها مباشرة بعد كل سؤال، ولا يمكن تغيير الإجابة بعد تأكيدها.','Test chronométré aux questions variées. La bonne réponse et son explication s’affichent après chaque question ; une réponse confirmée ne peut plus être changée.','A timed test with varied questions. The right answer and its explanation appear after each question, and a confirmed answer cannot be changed.')}</p>
+ <div class="rules"><div><b>${c.n}</b><span>${tr('سؤالاً بترتيب عشوائي','questions dans un ordre aléatoire','questions in random order')}</span></div><div><b dir="ltr" style="text-align:${LANG==='ar'?'right':'left'}">${Math.floor(lim/60)}:${String(lim%60).padStart(2,'0')}</b><span>${tr('دقيقة للاختبار كله','minutes pour tout le test','minutes for the whole test')}</span></div><div><b>${PASS}%</b><span>${tr('علامة النجاح','note de réussite','pass mark')}</span></div><div><b>${r?r.score+'%':'—'}</b><span>${tr('أفضل نتيجة لك','votre meilleur score','your best score')}</span></div></div>
+ <div class="row"><button class="btn g" id="start">${tr('ابدأ الاختبار','Commencer le test','Start the test')}</button><button class="btn w" id="back">${tr('مراجعة الدروس','Revoir les leçons','Review the lessons')}</button></div><p class="msg" id="smsg" style="color:#fff"></p></section>
+ <div class="box"><h3>${tr('أنواع الأسئلة في هذا الاختبار','Types de questions de ce test','Question types in this test')}</h3><div class="types">${c.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}</div>
+ <ul style="color:var(--mut);padding-inline-start:20px;margin:16px 0 0">${tr('<li><b style="color:var(--ink)">موقف مع زبون</b>: زبون يكلّمك، اختر أفضل رد.</li><li><b style="color:var(--ink)">تعرّف على الجهاز</b> و<b style="color:var(--ink)">اختر الصورة</b>: صور حقيقية من تشكيلة كوندور.</li><li><b style="color:var(--ink)">إجابات متعددة</b>: اختر كل الإجابات الصحيحة ثم «تأكيد».</li><li>سلسلة الإجابات الصحيحة المتتالية تظهر أعلى الاختبار.</li><li>على الحاسوب: الأرقام 1 إلى 4 للاختيار، و Enter للتأكيد والمتابعة.</li>',
+'<li><b style="color:var(--ink)">Situation client</b> : un client vous parle, choisissez la meilleure réponse.</li><li><b style="color:var(--ink)">Reconnaître l’appareil</b> et <b style="color:var(--ink)">choisir la photo</b> : de vraies photos de la gamme Condor.</li><li><b style="color:var(--ink)">Réponses multiples</b> : cochez toutes les bonnes réponses puis « Confirmer ».</li><li>Votre série de bonnes réponses s’affiche en haut du test.</li><li>Sur ordinateur : touches 1 à 4 pour choisir, Entrée pour confirmer et continuer.</li>',
+'<li><b style="color:var(--ink)">Customer situation</b>: a customer talks to you, pick the best reply.</li><li><b style="color:var(--ink)">Identify the device</b> and <b style="color:var(--ink)">pick the photo</b>: real photos of the Condor range.</li><li><b style="color:var(--ink)">Multiple answers</b>: tick every right answer, then “Confirm”.</li><li>Your streak of right answers shows at the top of the test.</li><li>On a computer: keys 1 to 4 to choose, Enter to confirm and continue.</li>')}</ul></div></div>`;
  document.getElementById('back').onclick=()=>{view.mode='lesson';view.step=0;course();scrollTo(0,0)};
  const st=document.getElementById('start');
- st.onclick=async()=>{st.disabled=true;try{const a=await E.start(c.id);QZ={cid:c.id,aid:a.aid,qs:a.qs,i:0,ans:{},sel:{},deadline:Date.now()+a.limit*1000,limit:a.limit,t0:Date.now(),streak:0,best:0,confirm:false};view.mode='exam';course();afterRender();scrollTo(0,0);startTimer()}catch(e){st.disabled=false;document.getElementById('smsg').textContent='تعذّر بدء الاختبار. تحقق من الاتصال وأعد المحاولة.'}};
+ st.onclick=async()=>{st.disabled=true;try{const a=await E.start(c.id);QZ={cid:c.id,aid:a.aid,qs:a.qs,i:0,ans:{},sel:{},deadline:Date.now()+a.limit*1000,limit:a.limit,t0:Date.now(),streak:0,best:0,confirm:false};view.mode='exam';course();afterRender();scrollTo(0,0);startTimer()}catch(e){st.disabled=false;document.getElementById('smsg').textContent=tr('تعذّر بدء الاختبار. تحقق من الاتصال وأعد المحاولة.','Impossible de lancer le test. Vérifiez la connexion et réessayez.','The test could not start. Check your connection and try again.')}};
 }
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function startTimer(){stopTimer();const tick=()=>{if(!QZ)return stopTimer();const left=Math.max(0,Math.ceil((QZ.deadline-Date.now())/1000));const t=document.getElementById('tleft'),r=document.getElementById('tring');if(t){t.textContent=fmt(left);const p=left/QZ.limit*100;r.style.setProperty('--p',p);r.classList.toggle('warn',p<=30&&p>10);r.classList.toggle('crit',p<=10)}QZ.warned=QZ.warned||{};for(const w of [60,15])if(left===w&&!QZ.warned[w]){QZ.warned[w]=1;toast(w===60?'بقيت دقيقة واحدة على نهاية الاختبار':'بقيت 15 ثانية')}if(left<=0)finishExam(true)};tick();timer=setInterval(tick,250)}
-const optText=(q,i)=>q.t==='tf'?['صحيح','خطأ'][i]:q.t==='pick'?'الصورة '+LET[i]:q.a[i];
-function splitScn(q){const m=/^«(.+?)»\s*(.*)$/.exec(q.q);return m?{say:'«'+m[1]+'»',ask:m[2]||'كيف ترد؟'}:{say:q.q,ask:'ما التصرف الأنسب؟',sit:true}}
+function startTimer(){stopTimer();const tick=()=>{if(!QZ)return stopTimer();const left=Math.max(0,Math.ceil((QZ.deadline-Date.now())/1000));const t=document.getElementById('tleft'),r=document.getElementById('tring');if(t){t.textContent=fmt(left);const p=left/QZ.limit*100;r.style.setProperty('--p',p);r.classList.toggle('warn',p<=30&&p>10);r.classList.toggle('crit',p<=10)}QZ.warned=QZ.warned||{};for(const w of [60,15])if(left===w&&!QZ.warned[w]){QZ.warned[w]=1;toast(w===60?tr('بقيت دقيقة واحدة على نهاية الاختبار','Plus qu’une minute','One minute left'):tr('بقيت 15 ثانية','Plus que 15 secondes','15 seconds left'))}if(left<=0)finishExam(true)};tick();timer=setInterval(tick,250)}
+const optText=(q,i)=>q.t==='tf'?[tr('صحيح','Vrai','True'),tr('خطأ','Faux','False')][i]:q.t==='pick'?tr('الصورة ','Photo ','Photo ')+LET[i]:q.a[i];
+function splitScn(q){const m=/^[«“"](.+?)[»”"]\s*(.*)$/.exec(q.q);return m?{say:tr('«','« ','“')+m[1]+tr('»',' »','”'),ask:m[2]||tr('كيف ترد؟','Que répondez-vous ?','How do you reply?')}:{say:q.q,ask:tr('ما التصرف الأنسب؟','Quelle est la meilleure attitude ?','What is the best thing to do?'),sit:true}}
 function exam(){
  const q=QZ.qs[QZ.i],st=QZ.ans[q.id],total=QZ.qs.length,done=Object.keys(QZ.ans).length,sel=QZ.sel[q.id]||[];
  const cls=k=>{if(!st)return sel.includes(k)?'sel':'';const right=Array.isArray(st.c)?st.c.includes(k):st.c===k;const mine=Array.isArray(st.sel)?st.sel.includes(k):st.sel===k;return right?'right'+(mine?' pop':''):mine?'wrong shake':''};
  const mk=k=>{if(!st)return '';const right=Array.isArray(st.c)?st.c.includes(k):st.c===k;const mine=Array.isArray(st.sel)?st.sel.includes(k):st.sel===k;return right?'<span class="mk">✓</span>':mine?'<span class="mk">✗</span>':''};
  let head='',opts='';
- if(q.t==='scn'){const s=splitScn(q);head=`<div class="persona"><div class="av">${I.person}</div><div class="bub"><small>${esc(q.who||'زبون')}${s.sit?' · الموقف':''}</small><p>${bx(s.say)}</p></div></div><p class="qtext">${bx(s.ask)}</p>`}
- else head=(q.t==='img'?`<div class="qimg"><span><img src="${imgOf(q.img)}" alt="صورة الجهاز"></span></div>`:'')+`<p class="qtext">${bx(q.q)}</p>`;
- if(q.t==='tf')opts=`<div class="opts tf">${[0,1].map(k=>`<button class="opt ${cls(k)}" data-k="${k}" ${st?'disabled':''}><span class="lt">${k?'✗':'✓'}</span>${k?'خطأ':'صحيح'}${mk(k)}</button>`).join('')}</div>`;
- else if(q.t==='pick')opts=`<div class="opts pick">${q.a.map((a,k)=>`<button class="opt ${cls(k)}" data-k="${k}" ${st?'disabled':''}><span class="stg"><img src="${imgOf(a.img)}" alt="الصورة ${LET[k]}"></span><span class="lt">${LET[k]}</span>${mk(k)}</button>`).join('')}</div>`;
+ if(q.t==='scn'){const s=splitScn(q);head=`<div class="persona"><div class="av">${I.person}</div><div class="bub"><small>${esc(q.who||tr('زبون','Client','Customer'))}${s.sit?' · '+tr('الموقف','Situation','Situation'):''}</small><p>${bx(s.say)}</p></div></div><p class="qtext">${bx(s.ask)}</p>`}
+ else head=(q.t==='img'?`<div class="qimg"><span><img src="${imgOf(q.img)}" alt="${tr('صورة الجهاز','Photo de l’appareil','Device photo')}"></span></div>`:'')+`<p class="qtext">${bx(q.q)}</p>`;
+ if(q.t==='tf')opts=`<div class="opts tf">${[0,1].map(k=>`<button class="opt ${cls(k)}" data-k="${k}" ${st?'disabled':''}><span class="lt">${k?'✗':'✓'}</span>${optText(q,k)}${mk(k)}</button>`).join('')}</div>`;
+ else if(q.t==='pick')opts=`<div class="opts pick">${q.a.map((a,k)=>`<button class="opt ${cls(k)}" data-k="${k}" ${st?'disabled':''}><span class="stg"><img src="${imgOf(a.img)}" alt="${optText(q,k)}"></span><span class="lt">${LET[k]}</span>${mk(k)}</button>`).join('')}</div>`;
  else opts=`<div class="opts">${q.a.map((a,k)=>`<button class="opt ${cls(k)}" data-k="${k}" ${st?'disabled':''} ${q.t==='multi'&&!st?`aria-pressed="${sel.includes(k)}"`:''}>${q.t==='multi'?'<span class="ck" aria-hidden="true"></span>':`<span class="lt" aria-hidden="true">${LET[k]}</span>`}<span>${bx(a)}</span>${mk(k)}</button>`).join('')}</div>`;
- const fb=st?`<div class="fb ${st.ok?'ok':'no'}" role="status"><span class="fi">${st.ok?'✓':'✗'}</span><div><b>${st.ok?['إجابة صحيحة','ممتاز','أحسنت'][QZ.i%3]:st.late?'انتهى الوقت':'إجابة غير صحيحة'}</b><p>${bx(st.w||'')}</p></div></div>`:'';
+ const fb=st?`<div class="fb ${st.ok?'ok':'no'}" role="status"><span class="fi">${st.ok?'✓':'✗'}</span><div><b>${st.ok?tr(['إجابة صحيحة','ممتاز','أحسنت'],['Bonne réponse','Excellent','Bravo'],['Correct','Excellent','Well done'])[QZ.i%3]:st.late?tr('انتهى الوقت','Temps écoulé','Time is up'):tr('إجابة غير صحيحة','Mauvaise réponse','Wrong answer')}</b><p>${bx(st.w||'')}</p></div></div>`:'';
  const firstOpen=QZ.qs.findIndex(x=>!QZ.ans[x.id]);
- const act=!st?(q.t==='multi'?`<button class="btn" id="confirm" ${sel.length?'':'disabled'}>تأكيد الإجابة</button>`:'<span class="s">اختر إجابة واحدة. لا يمكن تغييرها بعد الاختيار.</span>')
-  :firstOpen<0?'<button class="btn g" id="finish">عرض النتيجة</button>':`<button class="btn" id="next">${QZ.i<total-1&&!QZ.ans[QZ.qs[QZ.i+1].id]?'السؤال التالي':'السؤال غير المجاب التالي'}</button>`;
- app.innerHTML=`<div class="exam"><div class="etop"><div class="ring" id="tring" title="الوقت المتبقي" style="--p:${Math.max(0,(QZ.deadline-Date.now())/10/QZ.limit)}"><span id="tleft">${fmt(Math.max(0,Math.ceil((QZ.deadline-Date.now())/1000)))}</span></div><div class="tt"><b>${bx(CUR().t)}</b><span><span class="code">${CUR().code}</span> · الوقت المتبقي للاختبار</span></div><span class="streak" ${QZ.streak<2?'hidden':''}>${I.flame} ${QZ.streak} صحيحة متتالية</span><div class="ring" style="--p:${done/total*100}" title="الأسئلة المجاب عنها"><span>${done}/${total}</span></div></div>
+ const act=!st?(q.t==='multi'?`<button class="btn" id="confirm" ${sel.length?'':'disabled'}>${tr('تأكيد الإجابة','Confirmer la réponse','Confirm answer')}</button>`:`<span class="s">${tr('اختر إجابة واحدة. لا يمكن تغييرها بعد الاختيار.','Choisissez une réponse. Elle ne pourra plus être changée.','Pick one answer. It cannot be changed afterwards.')}</span>`)
+  :firstOpen<0?`<button class="btn g" id="finish">${tr('عرض النتيجة','Voir le résultat','See the result')}</button>`:`<button class="btn" id="next">${QZ.i<total-1&&!QZ.ans[QZ.qs[QZ.i+1].id]?tr('السؤال التالي','Question suivante','Next question'):tr('السؤال غير المجاب التالي','Question sans réponse suivante','Next unanswered question')}</button>`;
+ app.innerHTML=`<div class="exam"><div class="etop"><div class="ring" id="tring" title="${tr('الوقت المتبقي','Temps restant','Time left')}" style="--p:${Math.max(0,(QZ.deadline-Date.now())/10/QZ.limit)}"><span id="tleft">${fmt(Math.max(0,Math.ceil((QZ.deadline-Date.now())/1000)))}</span></div><div class="tt"><b>${bx(CUR().t)}</b><span><span class="code">${CUR().code}</span> · ${tr('الوقت المتبقي للاختبار','temps restant','time left')}</span></div><span class="streak" ${QZ.streak<2?'hidden':''}>${I.flame} ${QZ.streak} ${tr('صحيحة متتالية','bonnes d’affilée','in a row')}</span><div class="ring" style="--p:${done/total*100}" title="${tr('الأسئلة المجاب عنها','Questions répondues','Answered questions')}"><span>${done}/${total}</span></div></div>
  <div class="segs">${QZ.qs.map((x,k)=>`<i class="${QZ.ans[x.id]?(QZ.ans[x.id].ok?'ok':'no'):k===QZ.i?'cur':''}"></i>`).join('')}</div>
- <section class="qcard ${QZ.shown!==QZ.i?'anim':''}"><div class="qhead"><span class="tag">${TYPES[q.t]}</span><span class="qnum">السؤال ${QZ.i+1} من ${total}</span></div>${head}${opts}${fb}<div class="qact">${QZ.i>0?`<button class="btn o sm" id="prevq">السابق</button>`:'<span></span>'}${act}</div></section>
- <aside class="qside"><h4>خريطة الأسئلة</h4><div class="dots">${QZ.qs.map((x,k)=>`<button data-j="${k}" class="${QZ.ans[x.id]?(QZ.ans[x.id].ok?'ok':'no'):''} ${k===QZ.i?'cur':''}" aria-label="السؤال ${k+1}${QZ.ans[x.id]?(QZ.ans[x.id].ok?'، إجابة صحيحة':'، إجابة خاطئة'):'، لم تُجب'}" ${k===QZ.i?'aria-current="step"':''}>${k+1}</button>`).join('')}</div>
- <div class="legend"><span><i style="background:var(--ok)"></i>صحيحة</span><span><i style="background:var(--bad)"></i>خاطئة</span><span><i style="border:1.5px solid var(--rule)"></i>لم تُجب</span></div>
- <div class="row"><button class="btn o sm" id="end">${QZ.confirm?'اضغط مرة أخرى لإنهاء الاختبار':'إنهاء الاختبار'}</button></div>${QZ.confirm&&firstOpen>=0?'<p class="s" style="white-space:normal;margin:8px 0 0">الأسئلة غير المجاب عنها تُحسب خاطئة.</p>':''}</aside></div>`;
+ <section class="qcard ${QZ.shown!==QZ.i?'anim':''}"><div class="qhead"><span class="tag">${TYPES[q.t]}</span><span class="qnum">${tr('السؤال','Question','Question')} ${QZ.i+1} ${tr('من','sur','of')} ${total}</span></div>${head}${opts}${fb}<div class="qact">${QZ.i>0?`<button class="btn o sm" id="prevq">${tr('السابق','Précédente','Previous')}</button>`:'<span></span>'}${act}</div></section>
+ <aside class="qside"><h4>${tr('خريطة الأسئلة','Carte des questions','Question map')}</h4><div class="dots">${QZ.qs.map((x,k)=>`<button data-j="${k}" class="${QZ.ans[x.id]?(QZ.ans[x.id].ok?'ok':'no'):''} ${k===QZ.i?'cur':''}" aria-label="${tr('السؤال','Question','Question')} ${k+1}${QZ.ans[x.id]?(QZ.ans[x.id].ok?tr('، إجابة صحيحة',', juste',', correct'):tr('، إجابة خاطئة',', fausse',', wrong')):tr('، لم تُجب',', sans réponse',', unanswered')}" ${k===QZ.i?'aria-current="step"':''}>${k+1}</button>`).join('')}</div>
+ <div class="legend"><span><i style="background:var(--ok)"></i>${tr('صحيحة','Juste','Correct')}</span><span><i style="background:var(--bad)"></i>${tr('خاطئة','Fausse','Wrong')}</span><span><i style="border:1.5px solid var(--rule)"></i>${tr('لم تُجب','Sans réponse','Unanswered')}</span></div>
+ <div class="row"><button class="btn o sm" id="end">${QZ.confirm?tr('اضغط مرة أخرى لإنهاء الاختبار','Appuyez encore pour terminer','Press again to finish'):tr('إنهاء الاختبار','Terminer le test','Finish the test')}</button></div>${QZ.confirm&&firstOpen>=0?`<p class="s" style="white-space:normal;margin:8px 0 0">${tr('الأسئلة غير المجاب عنها تُحسب خاطئة.','Les questions sans réponse comptent comme fausses.','Unanswered questions count as wrong.')}</p>`:''}</aside></div>`;
  const fresh=QZ.shown!==QZ.i;QZ.shown=QZ.i;document.body.classList.add('exam-on');
  if(st&&!fresh){const n=document.getElementById('next')||document.getElementById('finish');if(n)n.focus({preventScroll:true})}
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.k));
@@ -3266,7 +3411,7 @@ function exam(){
 }
 function pickOpt(k){const q=QZ.qs[QZ.i];if(QZ.ans[q.id]||QZ.busy)return;if(q.t==='multi'){const s=QZ.sel[q.id]=QZ.sel[q.id]||[];const i=s.indexOf(k);if(i>=0)s.splice(i,1);else s.push(k);exam();return}submit(k)}
 async function submit(sel){const q=QZ.qs[QZ.i];if(QZ.busy)return;QZ.busy=true;
- try{const r=await E.answer(QZ.aid,q.id,sel);QZ.ans[q.id]={sel,ok:r.ok,c:r.c,w:r.w,late:r.late};QZ.streak=r.ok?QZ.streak+1:0;QZ.best=Math.max(QZ.best,QZ.streak)}catch(e){toast('تعذّر إرسال الإجابة. تحقق من الاتصال وأعد المحاولة.')}
+ try{const r=await E.answer(QZ.aid,q.id,sel);QZ.ans[q.id]={sel,ok:r.ok,c:r.c,w:r.w,late:r.late};QZ.streak=r.ok?QZ.streak+1:0;QZ.best=Math.max(QZ.best,QZ.streak)}catch(e){toast(tr('تعذّر إرسال الإجابة. تحقق من الاتصال وأعد المحاولة.','Réponse non envoyée. Vérifiez la connexion et réessayez.','The answer was not sent. Check your connection and try again.'))}
  QZ.busy=false;QZ.confirm=false;if(view.mode==='exam')exam()}
 async function finishExam(timeout){
  if(!QZ||QZ.finishing)return;QZ.finishing=true;stopTimer();const c=CUR();
@@ -3282,94 +3427,141 @@ function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)r
 function result(c){
  const R=view.result,ok=R.score>=PASS,nx=COURSES.find(x=>!passed(x.id));
  if(ok&&!R.party){R.party=1;setTimeout(celebrate,300)}
- app.innerHTML=`<div class="crumb"><a href="#home">الدورات</a> · <span class="code">${c.code}</span> · ${c.t}</div><div class="res"><section class="rcard ${ok?'':'fail'}"><div class="big" style="--p:${R.score}"><div><b>${R.score}%</b><span>${R.correct} من ${R.total} صحيحة</span></div></div>
- <h2>${ok?'مبروك، اجتزت الدورة':'لم تبلغ '+PASS+'% بعد'}</h2><p>${R.timeout?'انتهى وقت الاختبار. ':''}${ok?(allPassed()?'أكملت كل الدورات، شهادتك جاهزة للإصدار.':'تابع إلى الدورة التالية.'):'راجع الشرح أدناه ثم أعد المحاولة: ستتغير الأسئلة وترتيب الإجابات.'}</p>
- <div class="rstats"><div><b>${fmt(R.used)}</b><span>الوقت المستعمل</span></div><div><b>${R.best}</b><span>أطول سلسلة صحيحة</span></div><div><b>${PASS}%</b><span>علامة النجاح</span></div></div>
- <div class="row" style="justify-content:center">${ok?(allPassed()?'<a class="btn g" href="#cert">احصل على شهادتك</a>':nx?`<button class="btn g" data-open="${nx.id}">الدورة التالية <span class="code" style="color:inherit">${nx.code}</span></button>`:''):`<button class="btn g" data-open="${c.id}" data-mode="intro">إعادة الاختبار</button>`}<button class="btn w" data-open="${c.id}">مراجعة الدروس</button></div>${R.offline?'<p class="msg" style="color:#fff">تعذّر الاتصال بالخادم، النتيجة محسوبة على الجهاز فقط.</p>':''}</section>
- <div><div class="box brk"><h3 style="margin-bottom:8px">النتيجة حسب نوع السؤال</h3>${Object.entries(R.byType).map(([t,b])=>`<div class="ln"><span>${TYPES[t]}</span><div class="bar"><i style="width:${b[0]/b[1]*100}%"></i></div><span class="s">${b[0]}/${b[1]}</span></div>`).join('')}</div>
- <div class="rv"><h3 style="margin:18px 0 10px;font:700 19px Amiri,serif">مراجعة الإجابات</h3>${R.qs.map((q,k)=>{const a=R.ans[q.id],key=a||R.keys[q.id]||{};const cs=key.c==null?[]:[].concat(key.c);const mine=a?[].concat(a.sel):[];return `<details ${a&&a.ok?'':'open'}><summary><span class="mk ${a&&a.ok?'ok':'no'}">${a&&a.ok?'✓':'✗'}</span><span>${k+1}. ${bx(q.t==='scn'?splitScn(q).say:q.q)}</span></summary><div class="ans">${a?`إجابتك: <b>${mine.map(i=>bx(optText(q,i))).join('، ')}</b><br>`:'<b>لم تُجب عن هذا السؤال.</b><br>'}${cs.length?`الإجابة الصحيحة: <b>${cs.map(i=>bx(optText(q,i))).join('، ')}</b><br>`:''}${bx(key.w||'')}</div></details>`}).join('')}</div></div></div>`;
+ app.innerHTML=`<div class="crumb"><a href="#home">${NAV[0][1]}</a> · <span class="code">${c.code}</span> · ${c.t}</div><div class="res"><section class="rcard ${ok?'':'fail'}"><div class="big" style="--p:${R.score}"><div><b>${R.score}%</b><span>${tr(`${R.correct} من ${R.total} صحيحة`,`${R.correct} sur ${R.total} justes`,`${R.correct} of ${R.total} correct`)}</span></div></div>
+ <h2>${ok?tr('مبروك، اجتزت الدورة','Bravo, cours réussi','Congratulations, you passed'):tr('لم تبلغ '+PASS+'% بعد',PASS+' % pas encore atteints','Not at '+PASS+'% yet')}</h2><p>${R.timeout?tr('انتهى وقت الاختبار. ','Temps écoulé. ','Time ran out. '):''}${ok?(allPassed()?tr('أكملت كل الدورات، شهادتك جاهزة للإصدار.','Tous les cours principaux sont réussis : votre certificat est prêt.','All core courses passed: your certificate is ready.'):tr('تابع إلى الدورة التالية.','Passez au cours suivant.','Move on to the next course.')):tr('راجع الشرح أدناه ثم أعد المحاولة: ستتغير الأسئلة وترتيب الإجابات.','Relisez les explications ci-dessous puis réessayez : les questions et l’ordre des réponses changeront.','Read the explanations below, then try again: the questions and the order of answers will change.')}</p>
+ <div class="rstats"><div><b>${fmt(R.used)}</b><span>${tr('الوقت المستعمل','temps utilisé','time used')}</span></div><div><b>${R.best}</b><span>${tr('أطول سلسلة صحيحة','meilleure série','best streak')}</span></div><div><b>${PASS}%</b><span>${tr('علامة النجاح','note de réussite','pass mark')}</span></div></div>
+ <div class="row" style="justify-content:center">${ok?(allPassed()?`<a class="btn g" href="#cert">${tr('احصل على شهادتك','Obtenir votre certificat','Get your certificate')}</a>`:nx?`<button class="btn g" data-open="${nx.id}">${tr('الدورة التالية','Cours suivant','Next course')} <span class="code" style="color:inherit">${nx.code}</span></button>`:''):`<button class="btn g" data-open="${c.id}" data-mode="intro">${tr('إعادة الاختبار','Repasser le test','Retake the test')}</button>`}<button class="btn w" data-open="${c.id}">${tr('مراجعة الدروس','Revoir les leçons','Review the lessons')}</button></div>${R.offline?`<p class="msg" style="color:#fff">${tr('تعذّر الاتصال بالخادم، النتيجة محسوبة على الجهاز فقط.','Serveur injoignable : résultat calculé sur cet appareil seulement.','Server unreachable: the result is counted on this device only.')}</p>`:''}</section>
+ <div><div class="box brk"><h3 style="margin-bottom:8px">${tr('النتيجة حسب نوع السؤال','Résultat par type de question','Result by question type')}</h3>${Object.entries(R.byType).map(([t,b])=>`<div class="ln"><span>${TYPES[t]}</span><div class="bar"><i style="width:${b[0]/b[1]*100}%"></i></div><span class="s">${b[0]}/${b[1]}</span></div>`).join('')}</div>
+ <div class="rv"><h3 style="margin:18px 0 10px;font:700 19px Amiri,serif">${tr('مراجعة الإجابات','Revue des réponses','Answer review')}</h3>${R.qs.map((q,k)=>{const a=R.ans[q.id],key=a||R.keys[q.id]||{};const cs=key.c==null?[]:[].concat(key.c);const mine=a?[].concat(a.sel):[];return `<details ${a&&a.ok?'':'open'}><summary><span class="mk ${a&&a.ok?'ok':'no'}">${a&&a.ok?'✓':'✗'}</span><span>${k+1}. ${bx(q.t==='scn'?splitScn(q).say:q.q)}</span></summary><div class="ans">${a?`${tr('إجابتك:','Votre réponse :','Your answer:')} <b>${mine.map(i=>bx(optText(q,i))).join(tr('، ',', ',', '))}</b><br>`:`<b>${tr('لم تُجب عن هذا السؤال.','Pas de réponse à cette question.','You did not answer this question.')}</b><br>`}${cs.length?`${tr('الإجابة الصحيحة:','Bonne réponse :','Right answer:')} <b>${cs.map(i=>bx(optText(q,i))).join(tr('، ',', ',', '))}</b><br>`:''}${bx(key.w||'')}</div></details>`}).join('')}</div></div></div>`;
  bindOpen();
 }
 let CMP=[],techQ='',techCmp=false,trk='all';
 const norm=s=>String(s||'').toLowerCase().replace(/[ً-ٟ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 const hay=p=>norm([p.n,p.cat,p.target,...p.sp.flat(),...p.usp,...(p.str||[])].join(' '));
-const priceTxt=p=>p.price?(p.var&&p.var.length>1?'ابتداءً من ':'')+p.price.toLocaleString('fr-FR')+' دج':'';
+const priceTxt=p=>p.price?(p.var&&p.var.length>1?tr('ابتداءً من ','À partir de ','From '):'')+p.price.toLocaleString('fr-FR')+DA:'';
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(11,30,80,.72)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>';
 function prodCard(p){
  const on=CMP.includes(p.k);
- return `<section class="pc"><button class="cmpb" data-cmp="${esc(p.k)}" aria-pressed="${on}" aria-label="أضف Condor ${esc(p.n)} إلى المقارنة">${on?'✓ في المقارنة':'+ قارن'}</button><div class="top"><a class="stg" href="#p-${esc(p.k)}" aria-label="تفاصيل Condor ${esc(p.n)}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy" width="120" height="120">${p.vid?`<span class="vb">${PLAY}</span>`:''}</a><div><span class="tag">${esc(p.cat)}</span>${p.isnew?' <span class="tag gd">جديد</span>':''}<h3><a href="#p-${esc(p.k)}">Condor ${esc(p.n)}</a></h3>${p.price?`<div class="price">${priceTxt(p)}</div>`:''}</div></div><div class="bd">
- ${p.usp[0]?`<p style="margin:8px 0;color:var(--mut);font-size:14px">${bx(p.usp[0])}</p>`:''}${p.sp.filter(r=>r[1]&&!/^0/.test(r[1])).map(r=>`<div class="kv"><span>${r[0]}</span>${specV(r[1])}</div>`).join('')}${p.target?`<div class="kv"><span>لمن يناسب</span><span>${esc(p.target)}</span></div>`:''}
- <div class="pcf"><a class="btn sm" href="#p-${esc(p.k)}">التفاصيل الكاملة</a>${p.vid?`<button class="btn o sm" data-vid="${esc(p.k)}">${svg('<path d="M8 5l11 7-11 7z"/>')}الفيديو</button>`:''}</div></div></section>`;
+ return `<section class="pc"><button class="cmpb" data-cmp="${esc(p.k)}" aria-pressed="${on}" aria-label="${tr('أضف إلى المقارنة','Ajouter à la comparaison','Add to comparison')}: Condor ${esc(p.n)}">${on?'✓ '+tr('في المقارنة','Comparé','In comparison'):'+ '+tr('قارن','Comparer','Compare')}</button><div class="top"><a class="stg" href="#p-${esc(p.k)}" aria-label="${tr('تفاصيل','Détails','Details')} Condor ${esc(p.n)}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy" width="120" height="120">${p.vid?`<span class="vb">${PLAY}</span>`:''}</a><div><span class="tag">${esc(p.cat)}</span>${p.isnew?` <span class="tag gd">${tr('جديد','Nouveau','New')}</span>`:''}<h3><a href="#p-${esc(p.k)}">Condor ${esc(p.n)}</a></h3>${p.price?`<div class="price">${priceTxt(p)}</div>`:''}</div></div><div class="bd">
+ ${p.usp[0]?`<p style="margin:8px 0;color:var(--mut);font-size:14px">${bx(p.usp[0])}</p>`:''}${p.sp.filter(r=>r[1]&&!/^0/.test(r[1])).map(r=>`<div class="kv"><span>${r[0]}</span>${specV(r[1])}</div>`).join('')}${p.target?`<div class="kv"><span>${SPL.fit}</span><span>${esc(p.target)}</span></div>`:''}
+ <div class="pcf"><a class="btn sm" href="#p-${esc(p.k)}">${tr('التفاصيل الكاملة','Fiche complète','Full details')}</a>${p.vid?`<button class="btn o sm" data-vid="${esc(p.k)}">${svg('<path d="M8 5l11 7-11 7z"/>')}${tr('الفيديو','Vidéo','Video')}</button>`:''}</div></div></section>`;
 }
 const specV=v=>/[\u0600-\u06FF]/.test(v)?`<span>${bx(v)}</span>`:`<span dir="ltr">${esc(v)}</span>`;
 const firstNum=s=>{const m=/(\d+(?:[.,]\d+)?)/.exec(String(s||'').replace(/\s(?=\d{3}\b)/g,''));return m?parseFloat(m[1].replace(',','.')):NaN};
 const memN=s=>{const n=(String(s).match(/\d+/g)||[]).map(Number);return n.length?n[0]*10000+(n[1]||0):NaN};
-const BEST={'البطارية':[s=>firstNum(s),1],'الذاكرة':[memN,1],'الكاميرا':[s=>firstNum(s),1],'السعر':[s=>firstNum(s),-1]};
+const SPL={price:tr('السعر','Prix','Price'),bat:tr('البطارية','Batterie','Battery'),mem:tr('الذاكرة','Mémoire','Memory'),cam:tr('الكاميرا','Caméra','Camera'),fit:tr('لمن يناسب','Pour qui','Best for'),usp:tr('أهم ميزة','Atout principal','Key benefit')};
+const BEST={[SPL.bat]:[s=>firstNum(s),1],[SPL.mem]:[memN,1],[SPL.cam]:[s=>firstNum(s),1],[SPL.price]:[s=>firstNum(s),-1]};
 function cmpTable(){
  const ps=CMP.map(k=>PRODUCTS.find(p=>p.k===k)).filter(Boolean);
  const keys=[...new Set(ps.flatMap(p=>p.sp.map(r=>r[0])))];
- const rows=[['السعر',p=>p.price?p.price.toLocaleString('fr-FR')+' دج':'—'],...keys.map(k=>[k,p=>{const r=p.sp.find(x=>x[0]===k);return r&&r[1]&&!/^0/.test(r[1])?r[1]:'—'}]),['لمن يناسب',p=>p.target||'—'],['أهم ميزة',p=>p.usp[0]||'—']];
+ const rows=[[SPL.price,p=>p.price?p.price.toLocaleString('fr-FR')+DA:'—'],...keys.map(k=>[k,p=>{const r=p.sp.find(x=>x[0]===k);return r&&r[1]&&!/^0/.test(r[1])?r[1]:'—'}]),[SPL.fit,p=>p.target||'—'],[SPL.usp,p=>p.usp[0]||'—']];
  const body=rows.map(([k,f])=>{const vals=ps.map(f);let best=[];const B=BEST[k];if(B&&ps.length>1){const nums=vals.map(v=>B[0](v));const ok=nums.filter(n=>!isNaN(n));if(ok.length>1&&new Set(ok).size>1){const t=B[1]>0?Math.max(...ok):Math.min(...ok);best=nums.map((n,i)=>n===t?i:-1).filter(i=>i>=0)}}
-  return `<tr><th scope="row">${k}</th>${vals.map((v,i)=>`<td class="${best.includes(i)?'best':''}">${k==='السعر'||k==='لمن يناسب'||k==='أهم ميزة'||v==='—'?bx(v):specV(v)}</td>`).join('')}</tr>`}).join('');
- return `<div class="cmp"><table><caption class="sr">مقارنة ${ps.length} أجهزة</caption><thead><tr><th></th>${ps.map(p=>`<th scope="col"><span class="stg"><img src="${p.img}" alt=""></span><b>Condor ${esc(p.n)}</b><div style="text-align:center"><button class="btn o sm" data-rm="${esc(p.k)}">إزالة</button></div></th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div><p class="s" style="margin-top:10px;white-space:normal">★ الأفضل في هذا البند بين الأجهزة المختارة (أكبر بطارية، أكبر ذاكرة، أعلى دقة كاميرا، أقل سعر).</p>`;
+  return `<tr><th scope="row">${k}</th>${vals.map((v,i)=>`<td class="${best.includes(i)?'best':''}">${k===SPL.price||k===SPL.fit||k===SPL.usp||v==='—'?bx(v):specV(v)}</td>`).join('')}</tr>`}).join('');
+ return `<div class="cmp"><table><caption class="sr">${tr('مقارنة','Comparaison','Comparison')} · ${ps.length}</caption><thead><tr><th></th>${ps.map(p=>`<th scope="col"><span class="stg"><img src="${p.img}" alt=""></span><b>Condor ${esc(p.n)}</b><div style="text-align:center"><button class="btn o sm" data-rm="${esc(p.k)}">${tr('إزالة','Retirer','Remove')}</button></div></th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div><p class="s" style="margin-top:10px;white-space:normal">★ ${tr('الأفضل في هذا البند بين الأجهزة المختارة (أكبر بطارية، أكبر ذاكرة، أعلى دقة كاميرا، أقل سعر).','Le meilleur sur cette ligne parmi les appareils choisis (plus grosse batterie, plus de mémoire, caméra la plus précise, prix le plus bas).','Best on this row among the chosen devices (biggest battery, most memory, highest-res camera, lowest price).')}</p>`;
 }
 function vstrip(){const vs=PRODUCTS.filter(p=>p.vid);if(!vs.length)return '';
- return `<section class="vstrip" aria-label="فيديوهات للزبائن"><div class="vsh"><h2>فيديوهات للزبائن</h2><span>شغّلها على هاتف العرض أو أرسلها للزبون · ${vs.length} فيديوهات</span></div><div class="vrow">${vs.map(p=>`<button class="vcard" data-vid="${esc(p.k)}" aria-label="شاهد فيديو Condor ${esc(p.n)}"><img src="${p.poster}" alt="" loading="lazy"><span class="vp">${PLAY}</span><b>${esc(p.n)}</b></button>`).join('')}</div></section>`}
+ return `<section class="vstrip" aria-label="${tr('فيديوهات للزبائن','Vidéos pour les clients','Customer videos')}"><div class="vsh"><h2>${tr('فيديوهات للزبائن','Vidéos pour les clients','Customer videos')}</h2><span>${tr('شغّلها على هاتف العرض أو أرسلها للزبون','À lancer sur le téléphone de démo ou à envoyer au client','Play them on the demo phone or send them to the customer')} · ${vs.length} ${tr('فيديوهات','vidéos','videos')}</span></div><div class="vrow">${vs.map(p=>`<button class="vcard" data-vid="${esc(p.k)}" aria-label="${tr('شاهد فيديو','Voir la vidéo','Watch the video')} Condor ${esc(p.n)}"><img src="${p.poster}" alt="" loading="lazy"><span class="vp">${PLAY}</span><b>${esc(p.n)}</b></button>`).join('')}</div></section>`}
 function playVideo(k){const p=PRODUCTS.find(x=>x.k===k);if(!p||!p.vid)return;const d=document.getElementById('vdlg');
- d.querySelector('.vdb').innerHTML=`<video src="${p.vid}" poster="${p.poster}" controls autoplay playsinline preload="metadata"></video><div class="vdf"><b>Condor ${esc(p.n)}</b><div class="row" style="margin:0"><a class="btn sm" href="#p-${esc(p.k)}" data-close>صفحة الجهاز</a><button class="btn o sm" data-vshare="${esc(p.k)}">إرسال الفيديو</button><button class="btn o sm" data-close>إغلاق</button></div></div>`;
+ d.querySelector('.vdb').innerHTML=`<video src="${p.vid}" poster="${p.poster}" controls autoplay playsinline preload="metadata"></video><div class="vdf"><b>Condor ${esc(p.n)}</b><div class="row" style="margin:0"><a class="btn sm" href="#p-${esc(p.k)}" data-close>${tr('صفحة الجهاز','Fiche de l’appareil','Device page')}</a><button class="btn o sm" data-vshare="${esc(p.k)}">${tr('إرسال الفيديو','Envoyer la vidéo','Send the video')}</button><button class="btn o sm" data-close>${tr('إغلاق','Fermer','Close')}</button></div></div>`;
  d.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>d.close());const vsh=d.querySelector('[data-vshare]');if(vsh)vsh.onclick=()=>shareVideo(p);
  d.onclose=()=>{const v=d.querySelector('video');if(v)v.pause();d.querySelector('.vdb').innerHTML=''};d.showModal()}
 async function shareVideo(p){const u=new URL(p.vid,location.href).href;try{const r=await fetch(p.vid);const f=new File([await r.blob()],'Condor-'+p.n.replace(/\s+/g,'-')+'.mp4',{type:'video/mp4'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Condor '+p.n,text:'Condor '+p.n+' · '+priceTxt(p)});return}}catch(e){if(e&&e.name==='AbortError')return}
- if(navigator.share){try{await navigator.share({title:'Condor '+p.n,url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await copyText(u)?'تم نسخ رابط الفيديو':'تعذّر النسخ')}
+ if(navigator.share){try{await navigator.share({title:'Condor '+p.n,url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await copyText(u)?tr('تم نسخ رابط الفيديو','Lien de la vidéo copié','Video link copied'):tr('تعذّر النسخ','Copie impossible','Could not copy'))}
 async function shareProduct(p){const t=`Condor ${p.n}${p.price?' · '+priceTxt(p):''}\n${p.usp.map(x=>'• '+x).join('\n')}`;const u=location.href.split('#')[0]+'#p-'+p.k;
- if(navigator.share){try{await navigator.share({title:'Condor '+p.n,text:t,url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await copyText(t+'\n'+u)?'تم نسخ بطاقة الجهاز، الصقها في واتساب':'تعذّر النسخ')}
+ if(navigator.share){try{await navigator.share({title:'Condor '+p.n,text:t,url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await copyText(t+'\n'+u)?tr('تم نسخ بطاقة الجهاز، الصقها في واتساب','Fiche copiée, collez-la dans WhatsApp','Device card copied, paste it into WhatsApp'):tr('تعذّر النسخ','Copie impossible','Could not copy'))}
 function product(k){
  const p=PRODUCTS.find(x=>x.k===k);if(!p){location.hash='#tech';return}
  const media=[p.img,...p.gal];const rel=PRODUCTS.filter(x=>x.k!==p.k&&x.cat===p.cat).slice(0,4);
  const courses=COURSES.filter(c=>JSON.stringify(c.L).includes(p.n)||c.t.includes(p.n));
- app.innerHTML=`<div class="crumb"><a href="#tech">المكتبة التقنية</a> · ${esc(p.cat)} · <bdi>Condor ${esc(p.n)}</bdi></div>
- <section class="pd"><div class="pdm"><div class="pdmain"><img id="pdimg" src="${media[0]}" alt="Condor ${esc(p.n)}"></div>${media.length>1?`<div class="thumbs" role="group" aria-label="صور الجهاز">${media.map((m,i)=>`<button data-img="${m}" class="${i?'':'on'}" aria-label="صورة ${i+1}"><img src="${m}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
- ${p.vid?`<div class="pdv"><video src="${p.vid}" poster="${p.poster}" controls playsinline preload="none"></video><span>فيديو للزبائن · <button class="lnk" data-vshare>إرسال الفيديو</button></span></div>`:''}</div>
- <div class="pdi"><span class="tag">${esc(p.cat)}</span>${p.isnew?' <span class="tag gd">جديد</span>':''}<h1 dir="ltr" style="text-align:right">Condor ${esc(p.n)}</h1>${p.pitch?`<blockquote class="pitch">${bx(p.pitch.replace(/^[«“]|[»”]$/g,''))}</blockquote>`:''}
- ${p.price?`<div class="pprice">${priceTxt(p)}</div>`:''}${p.var.length>1?`<div class="vars">${p.var.map(v=>`<div><span dir="ltr">${esc(v[0])}</span><b>${v[1].toLocaleString('fr-FR')} دج</b></div>`).join('')}</div>`:''}
- ${p.colors.length?`<div class="cols"><span>الألوان:</span>${p.colors.map(c=>`<i>${esc(c)}</i>`).join('')}</div>`:''}${p.tags.length?`<div class="types">${p.tags.map(t=>`<span class="tag">${bx(t)}</span>`).join('')}</div>`:''}
- <div class="acts"><button class="btn g" data-share>${svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>')}أرسل للزبون</button><button class="btn o" data-cmp1 aria-pressed="${CMP.includes(p.k)}">${CMP.includes(p.k)?'✓ في المقارنة':'+ أضف للمقارنة'}</button>${p.url?`<a class="btn o" href="${esc(p.url)}" target="_blank" rel="noopener">الصفحة الرسمية</a>`:''}</div>
- <p class="s" style="white-space:normal;margin-top:10px">الأسعار عمومية مرجعية من Condor Guide. تحقق من آخر سعر قبل البيع.</p></div></section>
- <div class="pdg"><div class="box"><h3>أهم الفوائد للزبون</h3><ol class="usps">${p.usp.map(u=>`<li>${bx(u)}</li>`).join('')}</ol>${p.target?`<p class="tgt"><b>لمن يناسب:</b> ${bx(p.target)}</p>`:''}</div>
- <div class="box"><h3>المواصفات</h3>${p.sp.map(r=>`<div class="kv"><span>${r[0]}</span>${specV(r[1])}</div>`).join('')}${p.other.length?`<ul class="oth">${p.other.map(x=>`<li>${bx(x)}</li>`).join('')}</ul>`:''}</div>
- ${p.str.length?`<div class="box"><h3>نقاط قوة إضافية</h3><ul class="oth">${p.str.map(x=>`<li>${bx(x)}</li>`).join('')}</ul></div>`:''}
- ${p.obj.length?`<div class="box"><h3>الرد على اعتراضات الزبون</h3>${p.obj.map(x=>{const[a,b]=x.split('=>');return `<div class="objq"><b>${bx(a.trim())}</b><p>${bx((b||'').trim())}</p></div>`}).join('')}</div>`:''}</div>
- ${courses.length?`<div class="sect"><h2>تعلّم عنه في الدورات</h2><small>Courses</small></div><div class="row" style="margin:0">${courses.map(c=>`<button class="btn o" data-open="${c.id}"><span class="code" style="color:inherit">${c.code}</span> ${bx(c.t)}</button>`).join('')}</div>`:''}
- ${rel.length?`<div class="sect"><h2>أجهزة من نفس الفئة</h2><small>Related</small></div><div class="grid">${rel.map(prodCard).join('')}</div>`:''}`;
+ app.innerHTML=`<div class="crumb"><a href="#tech">${NAV[1][1]}</a> · ${esc(p.cat)} · <bdi>Condor ${esc(p.n)}</bdi></div>
+ <section class="pd"><div class="pdm"><div class="pdmain"><img id="pdimg" src="${media[0]}" alt="Condor ${esc(p.n)}"></div>${media.length>1?`<div class="thumbs" role="group" aria-label="${tr('صور الجهاز','Photos de l’appareil','Device photos')}">${media.map((m,i)=>`<button data-img="${m}" class="${i?'':'on'}" aria-label="${tr('صورة','Photo','Photo')} ${i+1}"><img src="${m}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+ ${p.vid?`<div class="pdv"><video src="${p.vid}" poster="${p.poster}" controls playsinline preload="none"></video><span>${tr('فيديو للزبائن','Vidéo pour les clients','Customer video')} · <button class="lnk" data-vshare>${tr('إرسال الفيديو','Envoyer la vidéo','Send the video')}</button></span></div>`:''}</div>
+ <div class="pdi"><span class="tag">${esc(p.cat)}</span>${p.isnew?` <span class="tag gd">${tr('جديد','Nouveau','New')}</span>`:''}<h1 dir="ltr" style="text-align:${LANG==='ar'?'right':'left'}">Condor ${esc(p.n)}</h1>${p.pitch?`<blockquote class="pitch">${bx(p.pitch.replace(/^[«“]|[»”]$/g,''))}</blockquote>`:''}
+ ${p.price?`<div class="pprice">${priceTxt(p)}</div>`:''}${p.var.length>1?`<div class="vars">${p.var.map(v=>`<div><span dir="ltr">${esc(v[0])}</span><b>${v[1].toLocaleString('fr-FR')}${DA}</b></div>`).join('')}</div>`:''}
+ ${p.colors.length?`<div class="cols"><span>${tr('الألوان:','Coloris :','Colours:')}</span>${p.colors.map(c=>`<i>${esc(c)}</i>`).join('')}</div>`:''}${p.tags.length?`<div class="types">${p.tags.map(t=>`<span class="tag">${bx(t)}</span>`).join('')}</div>`:''}
+ <div class="acts"><button class="btn g" data-share>${svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>')}${tr('أرسل للزبون','Envoyer au client','Send to customer')}</button><button class="btn o" data-cmp1 aria-pressed="${CMP.includes(p.k)}">${CMP.includes(p.k)?'✓ '+tr('في المقارنة','Comparé','In comparison'):'+ '+tr('أضف للمقارنة','Ajouter à la comparaison','Add to comparison')}</button><button class="btn o" data-rival>${svg('<path d="M7 7h10M7 12h10M7 17h6"/><circle cx="18" cy="17" r="3"/>')}${tr('قارن بهاتف منافس','Comparer à un concurrent','Compare with a rival')}</button>${p.url?`<a class="btn o" href="${esc(p.url)}" target="_blank" rel="noopener">${tr('الصفحة الرسمية','Page officielle','Official page')}</a>`:''}</div>
+ <p class="s" style="white-space:normal;margin-top:10px">${tr('الأسعار عمومية مرجعية من Condor Guide. تحقق من آخر سعر قبل البيع.','Prix publics de référence issus de Condor Guide. Vérifiez le dernier prix avant de vendre.','Reference retail prices from Condor Guide. Check the latest price before selling.')}</p></div></section>
+ <div class="pdg"><div class="box"><h3>${tr('أهم الفوائد للزبون','Les bénéfices clés pour le client','Key customer benefits')}</h3><ol class="usps">${p.usp.map(u=>`<li>${bx(u)}</li>`).join('')}</ol>${p.target?`<p class="tgt"><b>${SPL.fit}:</b> ${bx(p.target)}</p>`:''}</div>
+ <div class="box"><h3>${tr('المواصفات','Caractéristiques','Specifications')}</h3>${p.sp.map(r=>`<div class="kv"><span>${r[0]}</span>${specV(r[1])}</div>`).join('')}${p.other.length?`<ul class="oth">${p.other.map(x=>`<li>${bx(x)}</li>`).join('')}</ul>`:''}</div>
+ ${p.str.length?`<div class="box"><h3>${tr('نقاط قوة إضافية','Autres points forts','More strengths')}</h3><ul class="oth">${p.str.map(x=>`<li>${bx(x)}</li>`).join('')}</ul></div>`:''}
+ ${p.obj.length?`<div class="box"><h3>${tr('الرد على اعتراضات الزبون','Répondre aux objections','Handling objections')}</h3>${p.obj.map(x=>{const[a,b]=x.split('=>');return `<div class="objq"><b>${bx(a.trim())}</b><p>${bx((b||'').trim())}</p></div>`}).join('')}</div>`:''}</div>
+ ${courses.length?`<div class="sect"><h2>${tr('تعلّم عنه في الدورات','Les cours qui en parlent','Learn about it in the courses')}</h2><small>Courses</small></div><div class="row" style="margin:0">${courses.map(c=>`<button class="btn o" data-open="${c.id}"><span class="code" style="color:inherit">${c.code}</span> ${bx(c.t)}</button>`).join('')}</div>`:''}
+ ${rel.length?`<div class="sect"><h2>${tr('أجهزة من نفس الفئة','Dans la même gamme','In the same range')}</h2><small>Related</small></div><div class="grid">${rel.map(prodCard).join('')}</div>`:''}`;
  app.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{document.getElementById('pdimg').src=b.dataset.img;app.querySelectorAll('[data-img]').forEach(x=>x.classList.toggle('on',x===b))});
  const sh=app.querySelector('[data-share]');sh.onclick=()=>shareProduct(p);
  const vs=app.querySelector('[data-vshare]');if(vs)vs.onclick=()=>shareVideo(p);
- const c1=app.querySelector('[data-cmp1]');c1.onclick=()=>{const i=CMP.indexOf(p.k);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=3){toast('يمكنك مقارنة 3 أجهزة كحد أقصى');return}CMP.push(p.k)}const on=CMP.includes(p.k);c1.textContent=on?'✓ في المقارنة':'+ أضف للمقارنة';toast(on?`في المقارنة: ${CMP.length} ${CMP.length>2?'أجهزة':'جهاز'}، افتح المكتبة للمقارنة`:'أُزيل من المقارنة')};
+ const c1=app.querySelector('[data-cmp1]');c1.onclick=()=>{const i=CMP.indexOf(p.k);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=3){toast(tr('يمكنك مقارنة 3 أجهزة كحد أقصى','3 appareils au maximum','You can compare up to 3 devices'));return}CMP.push(p.k)}const on=CMP.includes(p.k);c1.textContent=on?'✓ '+tr('في المقارنة','Comparé','In comparison'):'+ '+tr('أضف للمقارنة','Ajouter à la comparaison','Add to comparison');toast(on?tr(`في المقارنة: ${CMP.length}، افتح المكتبة للمقارنة`,`Comparaison : ${CMP.length}, ouvrez la bibliothèque pour comparer`,`In comparison: ${CMP.length}, open the library to compare`):tr('أُزيل من المقارنة','Retiré de la comparaison','Removed from comparison'))};
+ const rv=app.querySelector('[data-rival]');if(rv)rv.onclick=()=>rivalPick(p);
  bindVid();bindOpen();
 }
 function bindVid(){app.querySelectorAll('[data-vid]').forEach(b=>b.onclick=()=>playVideo(b.dataset.vid))}
 function tech(){
- const cats=['الكل',...new Set(PRODUCTS.map(p=>p.cat)),...(PRODUCTS.some(p=>p.vid)?['بالفيديو']:[])];
+ const ALL=tr('الكل','Tous','All'),WV=tr('بالفيديو','Avec vidéo','With video');const cats=[ALL,...new Set(PRODUCTS.map(p=>p.cat)),...(PRODUCTS.some(p=>p.vid)?[WV]:[])];
  if(techCmp&&CMP.length<2)techCmp=false;
- app.innerHTML=`<div class="sect" style="margin-top:0"><div><h1>${techCmp?'مقارنة الأجهزة':'المكتبة التقنية'}</h1><p style="margin:0;color:var(--mut)">${techCmp?'ضع الأجهزة جنباً إلى جنب لتشرح الفرق للزبون في ثوانٍ.':`${PRODUCTS.length} جهازاً من هواتف كوندور والتابلت: المواصفات، نقاط البيع، والرد على اعتراضات الزبون. اختر جهازين أو ثلاثة لمقارنتها.`}</p></div><small>${techCmp?'Compare':'Technical Library'}</small></div>
- ${techCmp?`<div class="row" style="margin:0 0 16px"><button class="btn o" id="back">رجوع إلى المكتبة</button></div>${cmpTable()}`:
- `${vstrip()}<div class="tbar"><label class="srch"><span class="sr">ابحث في المكتبة</span>${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input type="text" id="q" inputmode="search" enterkeyhint="search" placeholder="ابحث: 5G، 6200mAh، الألعاب، Nova…" value="${esc(techQ)}" autocomplete="off"></label><div class="chips" role="group" aria-label="الفئات">${cats.map(c=>`<button class="${c===cat?'on':''}" aria-pressed="${c===cat}" data-c="${esc(c)}">${c==='بالفيديو'?'🎬 ':''}${esc(c)}</button>`).join('')}</div></div>
+ app.innerHTML=`<div class="sect" style="margin-top:0"><div><h1>${techCmp?tr('مقارنة الأجهزة','Comparer les appareils','Compare devices'):NAV[1][1]}</h1><p style="margin:0;color:var(--mut)">${techCmp?tr('ضع الأجهزة جنباً إلى جنب لتشرح الفرق للزبون في ثوانٍ.','Mettez les appareils côte à côte pour expliquer la différence au client en quelques secondes.','Put devices side by side to explain the difference to a customer in seconds.'):tr(`${PRODUCTS.length} جهازاً من هواتف كوندور والتابلت: المواصفات، نقاط البيع، والرد على اعتراضات الزبون. اختر جهازين أو ثلاثة لمقارنتها.`,`${PRODUCTS.length} smartphones et tablettes Condor : caractéristiques, arguments de vente et réponses aux objections. Choisissez deux ou trois appareils pour les comparer.`,`${PRODUCTS.length} Condor phones and tablets: specs, selling points and answers to objections. Pick two or three devices to compare them.`)}</p></div><small>${techCmp?'Compare':'Technical Library'}</small></div>
+ ${techCmp?`<div class="row" style="margin:0 0 16px"><button class="btn o" id="back">${tr('رجوع إلى المكتبة','Retour à la bibliothèque','Back to the library')}</button></div>${cmpTable()}`:
+ `${vstrip()}<div class="tbar"><label class="srch"><span class="sr">${tr('ابحث في المكتبة','Rechercher','Search the library')}</span>${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input type="text" id="q" inputmode="search" enterkeyhint="search" placeholder="${tr('ابحث: 5G، 6200mAh، الألعاب، Nova…','Rechercher : 5G, 6200mAh, jeux, Nova…','Search: 5G, 6200mAh, gaming, Nova…')}" value="${esc(techQ)}" autocomplete="off"></label><div class="chips" role="group" aria-label="${tr('الفئات','Catégories','Categories')}">${cats.map(c=>`<button class="${c===cat?'on':''}" aria-pressed="${c===cat}" data-c="${esc(c)}">${c===WV?'🎬 ':''}${esc(c)}</button>`).join('')}</div></div>
+ <button class="rivb" id="rivb">${svg('<path d="M4 7h11M4 12h16M4 17h9"/><path d="m17 4 3 3-3 3"/>')}<span><b>${tr('قارن كوندور بهواتف المنافسين','Comparer Condor aux concurrents','Compare Condor with rival phones')}</b><small>${tr(`سامسونغ، شاومي، ريلمي، إنفينكس، تكنو… ${RIV_N()} هاتفاً بمواصفات GSMArena`,`Samsung, Xiaomi, Realme, Infinix, Tecno… ${RIV_N()} téléphones, fiches GSMArena`,`Samsung, Xiaomi, Realme, Infinix, Tecno… ${RIV_N()} phones, GSMArena specs`)}</small></span>${I.arrow}</button>
  <div class="grid" id="pgrid" style="margin-top:20px" aria-live="polite"></div>
- <p class="s" style="margin-top:14px;white-space:normal">المواصفات والأسعار المرجعية من كتالوج Condor Pulse. تحقق من آخر سعر قبل البيع.</p>
- <div class="sect"><h2>قاموس المصطلحات</h2><small>Glossary</small></div><div class="gl">${GLOSS.map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join('')}</div>`}
+ <p class="s" style="margin-top:14px;white-space:normal">${tr('المواصفات والأسعار المرجعية من Condor Guide. تحقق من آخر سعر قبل البيع.','Caractéristiques et prix de référence issus de Condor Guide. Vérifiez le dernier prix avant de vendre.','Specs and reference prices from Condor Guide. Check the latest price before selling.')}</p>
+ <div class="sect"><h2>${tr('قاموس المصطلحات','Lexique','Glossary')}</h2><small>Glossary</small></div><div class="gl">${GLOSS.map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join('')}</div>`}
  <div id="tray"></div>`;
  const grid=document.getElementById('pgrid');
- const draw=()=>{const q=norm(techQ).trim().split(/\s+/).filter(Boolean);const list=PRODUCTS.filter(p=>(cat==='الكل'||p.cat===cat||(cat==='بالفيديو'&&p.vid))&&q.every(w=>hay(p).includes(w)));
-  grid.innerHTML=list.length?list.map(prodCard).join(''):`<div class="empty" style="grid-column:1/-1">لا يوجد جهاز يطابق «${esc(techQ)}». جرّب كلمة أخرى أو اختر «الكل».</div>`;bindCards();bindVid()};
- const tray=()=>{const t=document.getElementById('tray');t.innerHTML=CMP.length&&!techCmp?`<div class="cmptray" role="region" aria-label="المقارنة"><span>${CMP.length===1?'اختر جهازاً آخر للمقارنة':CMP.length+' أجهزة مختارة'}</span><button class="btn g" id="docmp" ${CMP.length<2?'disabled':''}>قارن الآن</button><button class="x" id="clr">مسح</button></div>`:'';
-  const d=document.getElementById('docmp'),c=document.getElementById('clr');if(d)d.onclick=()=>{techCmp=true;tech();afterRender('مقارنة الأجهزة');scrollTo(0,0)};if(c)c.onclick=()=>{CMP=[];if(grid)draw();tray()}};
- function bindCards(){app.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>{const k=b.dataset.cmp,i=CMP.indexOf(k);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=3){toast('يمكنك مقارنة 3 أجهزة كحد أقصى');return}CMP.push(k)}const on=CMP.includes(k);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ في المقارنة':'+ قارن';tray()})}
+ const draw=()=>{const q=norm(techQ).trim().split(/\s+/).filter(Boolean);const list=PRODUCTS.filter(p=>(cat===ALL||p.cat===cat||(cat===WV&&p.vid))&&q.every(w=>hay(p).includes(w)));
+  grid.innerHTML=list.length?list.map(prodCard).join(''):`<div class="empty" style="grid-column:1/-1">${tr(`لا يوجد جهاز يطابق «${esc(techQ)}». جرّب كلمة أخرى أو اختر «الكل».`,`Aucun appareil ne correspond à « ${esc(techQ)} ». Essayez un autre mot ou « Tous ».`,`No device matches “${esc(techQ)}”. Try another word or “All”.`)}</div>`;bindCards();bindVid()};
+ const tray=()=>{const t=document.getElementById('tray');t.innerHTML=CMP.length&&!techCmp?`<div class="cmptray" role="region" aria-label="${tr('المقارنة','Comparaison','Comparison')}"><span>${CMP.length===1?tr('اختر جهازاً آخر للمقارنة','Choisissez un autre appareil','Pick another device'):CMP.length+' '+tr('أجهزة مختارة','appareils choisis','devices chosen')}</span><button class="btn g" id="docmp" ${CMP.length<2?'disabled':''}>${tr('قارن الآن','Comparer','Compare now')}</button><button class="x" id="clr">${tr('مسح','Effacer','Clear')}</button></div>`:'';
+  const d=document.getElementById('docmp'),c=document.getElementById('clr');if(d)d.onclick=()=>{techCmp=true;tech();afterRender(tr('مقارنة الأجهزة','Comparer les appareils','Compare devices'));scrollTo(0,0)};if(c)c.onclick=()=>{CMP=[];if(grid)draw();tray()}};
+ function bindCards(){app.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>{const k=b.dataset.cmp,i=CMP.indexOf(k);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=3){toast(tr('يمكنك مقارنة 3 أجهزة كحد أقصى','3 appareils au maximum','You can compare up to 3 devices'));return}CMP.push(k)}const on=CMP.includes(k);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ '+tr('في المقارنة','Comparé','In comparison'):'+ '+tr('قارن','Comparer','Compare');tray()})}
  if(grid){draw();const qi=document.getElementById('q');let tm;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{techQ=qi.value;draw()},120)};
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;app.querySelectorAll('[data-c]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()})}
  const bk=document.getElementById('back');if(bk)bk.onclick=()=>{techCmp=false;tech();afterRender(TITLES.tech)};
  app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{CMP=CMP.filter(k=>k!==b.dataset.rm);tech()});
+ const rb=document.getElementById('rivb');if(rb)rb.onclick=()=>rivalPick(null);
  tray();bindVid();
 }
+/* ---------- Condor vs rival phones (specs from GSMArena, data/rivals.json) ---------- */
+let RIV=null,VS={k:'',s:'',q:'',b:''};
+const RIVCOUNT=149,RIV_N=()=>RIVCOUNT;
+async function rivals(){if(RIV)return RIV;try{const r=await fetch('data/rivals.json');RIV=await r.json()}catch(e){RIV={items:[]}}return RIV}
+function rivalPick(p){VS.k=p?p.k:(VS.k||PRODUCTS[0].k);VS.s='';location.hash='#vs'}
+const nmax=(s,re)=>{let m,b=0;re=new RegExp(re.source,'gi');while((m=re.exec(s||'')))b=Math.max(b,parseFloat(m[1])*(m[2]&&/tb/i.test(m[2])?1024:1));return b||NaN};
+function mOurs(p){const g=l=>((p.sp.find(r=>r[0]===l)||[])[1]||''),sp=p.sp.map(r=>r[1]),disp=sp[0]||'',mem=sp[2]||'',bat=sp[3]||'',cam=sp[4]||'',net=sp[5]||'',all=[...sp,...p.other,...p.tags].join(' ');
+ const mps=(cam.match(/([\d.]+)\s*MP/g)||[]).map(x=>parseFloat(x));
+ return {name:'Condor '+p.n,img:p.img,price:priceTxt(p)||'—',screen:disp,chip:sp[1]||'',mem:p.var.length?p.var.map(v=>v[0]).join(' · '):mem,cam:cam,bat:bat,net:net,ip:(all.match(/IP6\dK?(?:\s*(?:&|و|and|et|\/)\s*IP6\dK?)?/i)||[''])[0],thick:(all.match(/(\d\.\d+)\s*mm/)||[])[1]?(all.match(/(\d\.\d+)\s*mm/)[1]+' mm'):'',
+  n:{hz:nmax(disp,/(\d+)\s*Hz/),size:nmax(disp,/(\d+(?:\.\d+)?)\s*″/),ram:nmax(mem,/(\d+)\s*GB\s*RAM/),sto:nmax(mem+' '+p.var.map(v=>v[0]).join(' '),/\/\s*(\d+)\s*GB/)||nmax(mem,/·\s*(\d+)\s*GB/),cam:mps[0]||NaN,selfie:mps.length>1?mps[mps.length-1]:NaN,bat:nmax(bat,/(\d{4,5})\s*mAh/),chg:nmax(bat,/(\d+)\s*W\b/),g5:/5G/.test(net)?1:0,ip:/IP6/i.test(all)?1:0,thick:nmax(all,/(\d\.\d+)\s*mm/)}}}
+function mRiv(o){return {name:o.n,img:o.i,price:o.price||'—',screen:[o.disp,o.size,o.res].filter(Boolean).join(' · '),chip:o.chip,mem:o.mem,cam:[o.cam,o.selfie&&tr('أمامية ','selfie ','selfie ')+o.selfie].filter(Boolean).join(' · '),bat:[o.bat,o.chg].filter(Boolean).join(' · '),net:o.net,ip:o.ip,thick:(o.dim.match(/x\s*([\d.]+)\s*mm/)||[])[1]?o.dim.match(/x\s*([\d.]+)\s*mm/)[1]+' mm':'',os:o.os,
+  n:{hz:nmax(o.disp,/(\d+)\s*Hz/),size:nmax(o.size,/([\d.]+)\s*inch/),ram:nmax(o.mem,/(\d+)\s*GB\s*RAM/),sto:nmax(o.mem,/(\d+)\s*(GB|TB)\s+\d+\s*GB\s*RAM/),cam:nmax((o.cam||'').split(',')[0],/([\d.]+)\s*MP/),selfie:nmax((o.selfie||'').split(',')[0],/([\d.]+)\s*MP/),bat:nmax(o.bat,/(\d{4,5})\s*mAh/),chg:nmax(o.chg,/(\d+)\s*W\b/),g5:/5G/.test(o.net)?1:0,ip:o.ip?1:0,thick:nmax(o.dim,/x\s*([\d.]+)\s*mm/)}}}
+const VSR=()=>[['price',SPL.price],['screen',tr('الشاشة','Écran','Display'),'hz'],['chip',tr('المعالج','Processeur','Processor')],['mem',tr('الذاكرة','Mémoire','Memory'),'ram'],['cam',tr('الكاميرا','Caméra','Camera'),'cam'],['bat',tr('البطارية والشحن','Batterie et charge','Battery & charging'),'bat'],['net',tr('الشبكة','Réseau','Network'),'g5'],['ip',tr('مقاومة الماء','Étanchéité','Water resistance'),'ip'],['thick',tr('السُّمك','Épaisseur','Thickness'),'thick']];
+const VSW={hz:[1,tr('شاشة أنعم (Hz أعلى)','écran plus fluide (Hz)','smoother screen (higher Hz)')],size:[1,tr('شاشة أكبر','écran plus grand','bigger screen')],ram:[1,tr('رام أكبر','plus de RAM','more RAM')],sto:[1,tr('ذاكرة تخزين أكبر','plus de stockage','more storage')],cam:[1,tr('كاميرا خلفية أعلى دقة','caméra principale plus précise','higher-res main camera')],selfie:[1,tr('سيلفي أعلى دقة','selfie plus précis','higher-res selfie')],bat:[1,tr('بطارية أكبر','batterie plus grosse','bigger battery')],chg:[1,tr('شحن أسرع','charge plus rapide','faster charging')],g5:[1,tr('يدعم 5G','compatible 5G','5G')],ip:[1,tr('مقاوم للماء والغبار','résistant à l’eau et à la poussière','water and dust resistant')],thick:[-1,tr('أنحف','plus fin','thinner')]};
+function vsPage(){
+ const p=PRODUCTS.find(x=>x.k===VS.k)||PRODUCTS[0];VS.k=p.k;
+ app.innerHTML=`<div class="crumb"><a href="#tech">${NAV[1][1]}</a> · ${tr('المقارنة مع المنافسين','Comparaison concurrents','Rival comparison')}</div>
+ <div class="sect" style="margin-top:6px"><div><h1>${tr('كوندور مقابل المنافسين','Condor face aux concurrents','Condor vs rivals')}</h1><p style="margin:0;color:var(--mut)">${tr('اختر هاتف كوندور ثم هاتفاً منافساً: ترى نقاط تفوّق كوندور لتقولها للزبون، وأين المنافس أفضل مع موديل كوندور يتفوّق فيها.','Choisissez un Condor puis un concurrent : vous voyez où Condor gagne, à dire au client, et où le concurrent fait mieux, avec le Condor qui le dépasse sur ce point.','Pick a Condor phone, then a rival: see where Condor wins, to tell the customer, and where the rival is better, with the Condor model that beats it there.')}</p></div><small>Versus</small></div>
+ <div class="vsbar"><label class="field">${tr('هاتف كوندور','Téléphone Condor','Condor phone')}<select id="vsk">${PRODUCTS.filter(x=>x.sp.length).map(x=>`<option value="${x.k}" ${x.k===p.k?'selected':''}>Condor ${esc(x.n)}</option>`).join('')}</select></label>
+ <label class="field srch2">${tr('الهاتف المنافس','Téléphone concurrent','Rival phone')}<input id="vsq" type="text" inputmode="search" autocomplete="off" placeholder="${tr('ابحث: Galaxy A26، Redmi Note 15…','Rechercher : Galaxy A26, Redmi Note 15…','Search: Galaxy A26, Redmi Note 15…')}" value="${esc(VS.q)}"></label></div>
+ <div class="chips" id="vsb" role="group" aria-label="${tr('العلامات','Marques','Brands')}"></div>
+ <div id="vsl" class="rgrid" aria-live="polite"><p class="s">${tr('جارٍ التحميل…','Chargement…','Loading…')}</p></div>
+ <div id="vsr"></div>`;
+ document.getElementById('vsk').onchange=e=>{VS.k=e.target.value;drawVs()};
+ let tm;document.getElementById('vsq').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{VS.q=e.target.value;VS.s='';drawList()},120)};
+ rivals().then(()=>{const bs=[...new Set(RIV.items.map(o=>o.b))];document.getElementById('vsb').innerHTML=[['',tr('الكل','Toutes','All')],...bs.map(b=>[b,b])].map(([v,l])=>`<button data-b="${esc(v)}" class="${VS.b===v?'on':''}" aria-pressed="${VS.b===v}">${esc(l)}</button>`).join('');
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{VS.b=b.dataset.b;VS.s='';app.querySelectorAll('[data-b]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});drawList()});drawList()});
+}
+function drawList(){const box=document.getElementById('vsl');if(!box)return;const w=normQ(VS.q).split(' ').filter(Boolean);
+ const list=RIV.items.filter(o=>(!VS.b||o.b===VS.b)&&w.every(x=>normQ(o.n).includes(x)));
+ box.innerHTML=list.length?list.slice(0,VS.s?0:24).map(o=>`<button class="rc2" data-s="${esc(o.s)}"><span class="ri"><img src="${esc(o.i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><b>${esc(o.n)}</b><small>${esc(o.rel||'')}</small></button>`).join('')+(VS.s?`<button class="btn o sm" id="vsmore">${tr('اختر هاتفاً آخر','Choisir un autre téléphone','Pick another phone')}</button>`:''):`<p class="s" style="white-space:normal">${tr('لا يوجد هاتف بهذا الاسم في القائمة.','Aucun téléphone de ce nom dans la liste.','No phone with that name in the list.')}</p>`;
+ box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{VS.s=b.dataset.s;drawList();drawVs();document.getElementById('vsr').scrollIntoView({behavior:'smooth',block:'start'})});
+ const mo=document.getElementById('vsmore');if(mo)mo.onclick=()=>{VS.s='';drawList();document.getElementById('vsr').innerHTML=''};drawVs()}
+const normQ=x=>String(x||'').toLowerCase().replace(/[^a-z0-9+]+/g,' ').trim();
+function drawVs(){const out=document.getElementById('vsr');if(!out)return;const o=RIV&&RIV.items.find(x=>x.s===VS.s);if(!o){out.innerHTML='';return}
+ const p=PRODUCTS.find(x=>x.k===VS.k),A=mOurs(p),B=mRiv(o);
+ const win=[],lose=[];Object.entries(VSW).forEach(([k,[d,l]])=>{const a=A.n[k],b=B.n[k];if(isNaN(a)||isNaN(b)||a===b)return;((a-b)*d>0?win:lose).push([k,l])});
+ const alt=k=>{const [d]=VSW[k],bv=B.n[k];const c=PRODUCTS.filter(x=>x.k!==p.k&&x.sp.length).map(x=>[x,mOurs(x).n[k]]).filter(([,v])=>!isNaN(v)&&(v-bv)*d>0).sort((a,b)=>(a[0].price||9e9)-(b[0].price||9e9))[0];return c?c[0]:null};
+ const cell=(m,k,key)=>{const v=m[k]||'—';const other=m===A?B:A;const better=key&&!isNaN(m.n[key])&&!isNaN(other.n[key])&&(m.n[key]-other.n[key])*VSW[key][0]>0;return `<td class="${better?'best':''}">${k==='price'?bx(v):`<span dir="ltr">${esc(v)}</span>`}</td>`};
+ out.innerHTML=`<div class="vsres"><div class="cmp"><table><thead><tr><th></th><th scope="col"><span class="stg"><img src="${A.img}" alt=""></span><b>${esc(A.name)}</b></th><th scope="col"><span class="stg"><img src="${esc(B.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span><b>${esc(B.name)}</b></th></tr></thead><tbody>${VSR().map(([k,l,key])=>`<tr><th scope="row">${l}</th>${cell(A,k,key)}${cell(B,k,key)}</tr>`).join('')}</tbody></table></div>
+ <div class="vsk"><div class="box ok"><h3>${tr('نقاط تفوّق كوندور','Là où Condor gagne','Where Condor wins')}</h3>${win.length?`<ul>${win.map(([,l])=>`<li>${l}</li>`).join('')}</ul>`:`<p class="s" style="white-space:normal">${tr('لا تفوّق واضح في الأرقام: ركّز على السعر والضمان وخدمة ما بعد البيع.','Pas d’avantage net sur les chiffres : misez sur le prix, la garantie et le SAV.','No clear edge on the numbers: focus on price, warranty and after-sales service.')}</p>`}</div>
+ <div class="box no"><h3>${tr('أين المنافس أفضل','Là où le concurrent fait mieux','Where the rival is better')}</h3>${lose.length?`<ul>${lose.map(([k,l])=>{const a=alt(k);return `<li>${l}${a?` · <a href="#p-${a.k}">${tr('اقترح','proposez','suggest')} Condor ${esc(a.n)}</a>`:''}</li>`}).join('')}</ul>`:`<p class="s" style="white-space:normal">${tr('كوندور يساويه أو يتفوّق عليه في كل البنود المقارنة.','Condor fait jeu égal ou mieux sur tous les points comparés.','Condor matches or beats it on every point compared.')}</p>`}</div></div>
+ <p class="s" style="white-space:normal">${tr('مواصفات المنافس من','Fiche du concurrent :','Rival specs from')} <a href="https://www.gsmarena.com/${esc(o.s)}" target="_blank" rel="noopener">GSMArena</a> (${esc(RIV.at||'')}). ${tr('سعر المنافس عالمي تقريبي وليس سعر السوق الجزائرية. الخانات الفارغة غير متوفرة في المصدر.','Le prix du concurrent est un prix international indicatif, pas le prix du marché algérien. Les cases vides ne figurent pas dans la source.','The rival price is an approximate international price, not the Algerian market price. Empty cells are missing from the source.')}</p></div>`}
 /* ---------- certificate ---------- */
 const VERIFY='https://eb2abo-prog.github.io/condor-sav-demo/shahadati/';
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -3377,20 +3569,20 @@ const b64d=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-
 const isoOf=c=>c.iso||(c.issuedAt||'').slice(0,10);
 const packCert=c=>isoOf(c)?b64e([c.id,c.name,c.latin||'',c.avg,isoOf(c).replace(/-/g,''),(c.mods||[]).map(x=>x.s),(c.mods||[]).map(x=>String(x.c||'').replace('CND ',''))]):b64e({i:c.id,n:c.name,l:c.latin||'',a:c.avg,d:c.date,e:c.dateEn||'',c:(c.mods||[]).map(x=>x.c),s:(c.mods||[]).map(x=>x.s)});
 const OLD=['CND 101','CND 102','CND 201','CND 202'];
-const unpackCert=s=>{let o=b64d(s);if(Array.isArray(o)){const [i,n,l,a,d,sc,cd]=o;const dt=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));return {id:i,name:n,latin:l,avg:a,iso:d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6),date:dt.toLocaleDateString('ar-DZ',{year:'numeric',month:'long',day:'numeric'}),dateEn:dt.toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}).toUpperCase(),fromQr:true,mods:cd?cd.map((k,j)=>{const x=COURSES.find(y=>y.code==='CND '+k);return {c:'CND '+k,t:x?x.t:'',s:(sc||[])[j]??'—'}}):CORE().map((x,k)=>({c:x.code,t:x.t,s:(sc||[])[k]??'—'}))}}if(!o||!o.i)return null;const codes=o.c||OLD;return {id:o.i,name:o.n,latin:o.l,avg:o.a,date:o.d,dateEn:o.e,fromQr:true,mods:codes.map((cd,k)=>{const cc=COURSES.find(x=>x.code===cd);return {c:cd,t:cc&&o.c?cc.t:'',s:(o.s||[])[k]??'—'}})}};
+const unpackCert=s=>{let o=b64d(s);if(Array.isArray(o)){const [i,n,l,a,d,sc,cd]=o;const dt=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));return {id:i,name:n,latin:l,avg:a,iso:d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6),date:dt.toLocaleDateString(LOC,{year:'numeric',month:'long',day:'numeric'}),dateEn:dt.toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}).toUpperCase(),fromQr:true,mods:cd?cd.map((k,j)=>{const x=COURSES.find(y=>y.code==='CND '+k);return {c:'CND '+k,t:x?x.t:'',s:(sc||[])[j]??'—'}}):CORE().map((x,k)=>({c:x.code,t:x.t,s:(sc||[])[k]??'—'}))}}if(!o||!o.i)return null;const codes=o.c||OLD;return {id:o.i,name:o.n,latin:o.l,avg:o.a,date:o.d,dateEn:o.e,fromQr:true,mods:codes.map((cd,k)=>{const cc=COURSES.find(x=>x.code===cd);return {c:cd,t:cc&&o.c?cc.t:'',s:(o.s||[])[k]??'—'}})}};
 const verifyUrl=c=>API?location.origin+location.pathname+'?n='+encodeURIComponent(c.id)+'#certs':VERIFY+'?n='+encodeURIComponent(c.id)+'&d='+packCert(c)+'#certs';
 function qrSvg(text){try{const q=qrcode(0,text.length>120?'Q':'H');q.addData(text);q.make();const n=q.getModuleCount(),g='g'+rid(6);
  const fin=(r,c)=>(r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);let s=Math.round(n*.22);if((n-s)%2)s++;const a=(n-s)/2,b=a+s;
  let dots='';for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(fin(r,c)||(r>=a-.01&&r<b&&c>=a&&c<b)||!q.isDark(r,c))continue;dots+=`<circle cx="${c+.5}" cy="${r+.5}" r=".43"/>`}
  const eye=(x,y)=>`<rect x="${x+.5}" y="${y+.5}" width="6" height="6" rx="2.1" fill="none" stroke="url(#${g})" stroke-width="1"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx="1" fill="url(#${g})"/>`;
  return `<svg viewBox="-1 -1 ${n+2} ${n+2}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${n}" y2="${n}"><stop offset="0" stop-color="#0d1f52"/><stop offset=".55" stop-color="#0b4ea2"/><stop offset="1" stop-color="#1560c9"/></linearGradient></defs><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/><g fill="url(#${g})">${dots}</g>${eye(0,0)}${eye(n-7,0)}${eye(0,n-7)}<rect x="${a+.3}" y="${a+.3}" width="${s-.6}" height="${s-.6}" rx="${s*.28}" fill="#fff" stroke="#0b4ea2" stroke-width=".35"/></svg>`}catch(e){return ''}}
-function qrBlock(text){return `<div class="qrf"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><div class="qrb">${qrSvg(text)}<img src="brand/c-light.png" alt=""></div><em>امسح للتحقق · <b>Scan to verify</b></em></div>`}
+function qrBlock(text){return `<div class="qrf"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><div class="qrb">${qrSvg(text)}<img src="brand/c-light.png" alt=""></div><em>${tr('امسح للتحقق · <b>Scan to verify</b>','Scanner pour vérifier · <b>Scan to verify</b>','Scan to verify · <b>Scanner pour vérifier</b>')}</em></div>`}
 const DZ='M83.6 0.8L83.7 1.1L83.7 1.4L83.2 1.7L82.9 1.8L82.6 2.5L81.9 3.0L81.8 3.1L81.8 3.3L82.3 3.5L82.4 3.7L82.5 4.0L82.3 5.0L82.2 5.7L82.0 6.7L82.0 7.1L82.2 7.5L82.3 7.9L82.4 8.3L82.3 9.3L82.5 9.8L82.7 10.4L82.3 11.0L82.1 11.6L82.0 12.4L82.0 12.9L81.7 13.4L81.4 13.9L81.0 14.1L80.5 14.4L80.0 14.7L79.6 15.6L78.6 16.3L78.4 16.5L78.4 17.1L78.4 17.9L78.5 18.5L79.0 19.4L79.4 20.4L79.5 21.0L79.6 21.2L80.2 21.5L81.2 22.0L81.3 22.1L81.8 22.8L82.3 24.1L82.4 24.9L83.3 25.6L84.1 26.2L84.9 26.8L85.7 27.4L85.8 27.5L86.1 28.8L86.4 30.0L86.7 31.4L87.0 32.7L87.4 34.3L87.6 35.2L87.9 36.3L88.1 37.6L87.7 37.9L87.1 38.3L87.5 38.9L88.3 40.0L88.7 40.9L88.9 41.3L89.2 42.4L89.5 43.4L89.6 43.7L89.7 44.6L89.6 46.8L89.8 49.6L90.1 51.0L89.6 52.3L89.2 53.5L89.3 54.1L89.5 55.1L89.7 55.8L90.0 56.2L89.9 57.4L89.8 57.8L88.9 58.4L88.0 59.0L87.7 59.5L87.7 60.0L87.8 60.5L88.4 61.4L89.4 62.9L90.5 64.5L90.6 64.9L90.6 66.0L91.0 67.5L91.5 68.1L91.7 68.6L92.1 68.9L92.4 69.1L92.6 69.2L93.8 68.8L95.8 69.4L97.8 70.1L97.9 70.2L98.3 71.0L99.0 72.4L99.5 73.5L100.0 74.4L97.5 76.1L95.0 77.8L92.5 79.5L90.0 81.1L87.5 82.8L85.0 84.5L82.4 86.2L79.9 87.8L78.3 88.9L77.2 89.9L75.9 91.2L74.6 92.4L73.7 93.3L72.4 94.6L71.7 95.2L70.3 96.6L69.9 96.8L68.0 97.2L66.3 97.6L64.7 98.0L63.6 98.2L62.5 98.4L61.0 98.7L59.9 99.0L58.7 99.2L58.5 99.3L58.3 99.3L58.1 99.3L57.8 99.1L57.4 98.8L57.2 98.6L57.1 98.4L57.2 98.0L57.4 97.7L57.5 97.5L57.6 97.3L57.8 97.2L57.8 97.0L57.7 96.6L57.6 96.1L57.6 95.3L57.6 95.0L57.6 94.9L57.2 94.5L56.5 94.2L55.9 94.0L55.6 93.9L55.0 93.8L54.0 93.5L53.7 93.4L53.1 92.6L52.8 92.4L51.4 92.2L50.9 92.1L50.5 91.9L50.2 91.7L50.0 91.2L50.0 90.9L49.9 90.7L48.3 89.8L47.9 89.5L47.7 89.2L47.7 88.8L47.7 88.3L47.7 87.9L47.6 87.7L46.9 87.2L45.3 86.0L43.7 84.8L42.1 83.6L40.5 82.5L39.0 81.3L37.4 80.1L35.8 78.9L34.2 77.8L32.6 76.6L31.0 75.4L29.4 74.2L27.9 73.1L26.3 71.9L24.7 70.7L23.1 69.6L21.5 68.4L20.2 67.4L18.7 66.3L17.6 65.6L16.5 64.8L15.3 64.0L14.6 63.5L13.7 62.9L12.8 62.3L11.9 61.7L10.9 61.0L10.0 60.4L9.1 59.8L8.2 59.2L7.3 58.6L6.4 58.0L5.5 57.4L4.6 56.8L3.6 56.2L2.7 55.6L1.8 55.0L0.9 54.4L0.0 53.8L0.0 52.7L0.0 51.7L0.0 50.4L0.0 49.2L0.0 48.1L0.0 47.3L0.0 46.5L0.0 46.1L0.1 45.9L0.6 45.6L1.4 45.0L1.7 44.8L2.0 44.5L3.3 43.6L3.6 43.4L4.8 42.5L5.1 42.3L5.8 42.2L6.1 42.0L6.5 41.7L7.0 41.2L7.4 41.0L7.5 41.0L7.7 40.9L8.9 41.1L9.3 41.2L9.9 41.3L10.1 41.2L10.3 41.1L10.5 40.8L10.5 40.4L10.5 40.1L10.6 39.9L10.7 39.9L10.9 39.9L11.3 39.9L12.0 39.9L12.2 39.9L13.0 39.8L14.1 39.6L15.0 39.3L15.7 39.1L16.4 38.6L17.0 38.0L17.5 37.1L18.0 36.3L18.9 35.9L19.7 35.6L20.1 35.5L21.1 35.1L22.0 34.5L22.7 33.9L23.4 33.8L24.1 33.7L24.3 33.6L24.5 33.4L24.5 33.0L24.3 32.8L24.0 32.7L23.8 32.5L23.6 32.5L23.5 32.3L23.5 32.0L23.6 31.7L23.7 31.4L23.7 31.0L23.5 30.6L23.4 30.3L23.4 30.0L23.5 29.8L23.8 29.6L24.1 29.6L24.6 29.6L25.4 29.5L27.4 28.8L27.6 28.6L27.7 28.1L27.9 27.7L28.1 27.6L28.2 27.5L28.9 27.4L29.8 27.2L30.2 27.2L31.3 27.3L32.0 27.3L33.3 27.4L34.1 27.4L34.9 27.4L35.9 27.4L36.1 27.3L36.1 27.0L35.9 26.4L36.0 26.1L36.4 25.7L36.9 25.4L36.7 24.9L36.3 24.6L35.8 24.2L35.5 24.1L35.0 23.6L34.7 23.1L34.5 22.0L34.2 21.4L33.9 20.7L34.1 19.3L33.8 18.5L33.7 18.2L33.7 17.7L33.9 17.0L33.8 16.0L33.4 14.9L33.6 14.6L33.7 14.4L33.6 14.2L33.3 13.9L33.1 13.6L33.2 13.4L33.4 13.0L33.4 12.8L32.8 12.4L31.7 11.6L31.4 11.3L31.3 10.9L32.3 11.0L32.8 11.0L34.0 10.5L34.9 9.8L35.6 9.5L36.2 8.8L36.8 8.3L37.6 7.8L40.0 6.7L40.4 6.7L41.1 7.0L41.8 6.9L42.3 6.5L42.8 5.6L43.6 5.1L44.6 4.6L45.9 4.0L46.7 3.6L48.1 3.1L51.6 2.9L53.4 2.6L54.6 2.7L55.8 1.9L56.4 1.7L59.1 1.6L60.3 1.1L65.1 1.1L65.7 1.3L66.2 1.6L67.2 2.3L67.7 2.4L68.3 2.3L69.8 1.6L71.4 1.2L72.3 0.8L72.7 0.3L73.5 0.0L73.9 0.5L75.6 0.9L76.6 0.8L77.1 0.7L76.9 0.0L78.0 0.2L78.9 0.5L79.8 1.2L80.4 1.3L81.4 1.0L83.6 0.8Z';
 const SEAL2=`<div class="seal2"><svg viewBox="0 0 200 200" direction="ltr" style="direction:ltr" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="#fff" stroke="#0b4ea2" stroke-width="2"/><circle cx="100" cy="100" r="90" fill="none" stroke="#0b4ea2" stroke-width=".8"/><path id="sr2" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0" fill="none"/><text fill="#0b4ea2" font-family="EB Garamond,serif" font-size="13" letter-spacing="2.6" direction="ltr"><textPath href="#sr2">CONDOR MOBILE · CONDOR MULTIMEDIA · ALGÉRIE ·</textPath></text><g transform="translate(42 44) scale(1.16)"><path d="${DZ}" fill="#0b4ea2" stroke="#12204d" stroke-width="1" stroke-linejoin="round"/></g></svg><img src="brand/c-dark.png" alt=""></div>`;
-function dipBlock(c){return `<div class="dipwrap">${dipHTML(c)}<p class="hint">الشهادة بالعرض. أدِر الهاتف لرؤيتها أكبر.</p></div><div class="acts"><button class="btn" data-pdf="${esc(c.id)}">${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')}تحميل PDF</button><button class="btn o" data-print>${svg('<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/>')}طباعة</button><button class="btn o" data-share>${svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>')}${navigator.share?'مشاركة رابط التحقق':'نسخ رابط التحقق'}</button><span class="msg" id="pdfmsg" role="status"></span></div>`}
+function dipBlock(c){return `<div class="dipwrap">${dipHTML(c)}<p class="hint">${tr('الشهادة بالعرض. أدِر الهاتف لرؤيتها أكبر.','Certificat au format paysage : tournez le téléphone pour l’agrandir.','Landscape certificate: turn your phone to see it bigger.')}</p></div><div class="acts"><button class="btn" data-pdf="${esc(c.id)}">${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')}${tr('تحميل PDF','Télécharger le PDF','Download PDF')}</button><button class="btn o" data-print>${svg('<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/>')}${tr('طباعة','Imprimer','Print')}</button><button class="btn o" data-share>${svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>')}${navigator.share?tr('مشاركة رابط التحقق','Partager le lien de vérification','Share the verification link'):tr('نسخ رابط التحقق','Copier le lien de vérification','Copy the verification link')}</button><span class="msg" id="pdfmsg" role="status"></span></div>`}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function pdf(c,btn){
- const msg=document.getElementById('pdfmsg');btn.disabled=true;msg.className='msg';msg.textContent='جارٍ تجهيز الملف…';
+ const msg=document.getElementById('pdfmsg');btn.disabled=true;msg.className='msg';msg.textContent=tr('جارٍ تجهيز الملف…','Préparation du fichier…','Preparing the file…');
  try{
   if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
   if(!window.jspdf)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
@@ -3403,25 +3595,27 @@ async function pdf(c,btn){
   const dl=await dlP;
   if(dl){await dl.save({filename:fn,data:blob});}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();}
-  msg.className='msg ok';msg.textContent='تم تجهيز الشهادة.';
- }catch(e){msg.className='msg no';msg.textContent=e&&e.code==='declined'?'تم إلغاء التحميل.':'تعذّر التحميل هنا. افتح الصفحة في المتصفح وأعد المحاولة.'}
+  msg.className='msg ok';msg.textContent=tr('تم تجهيز الشهادة.','Certificat prêt.','Certificate ready.');
+ }catch(e){msg.className='msg no';msg.textContent=e&&e.code==='declined'?tr('تم إلغاء التحميل.','Téléchargement annulé.','Download cancelled.'):tr('تعذّر التحميل هنا. افتح الصفحة في المتصفح وأعد المحاولة.','Téléchargement impossible ici. Ouvrez la page dans le navigateur et réessayez.','Download failed here. Open the page in your browser and try again.')}
  btn.disabled=false;
 }
 function bindPdf(c){const b=app.querySelector('[data-pdf]');if(b)b.onclick=()=>pdf(c,b);
  const pr=app.querySelector('[data-print]');if(pr)pr.onclick=()=>{let a=document.getElementById('printarea');if(!a){a=document.createElement('div');a.id='printarea';document.body.appendChild(a)}a.innerHTML=dipHTML(c);setTimeout(()=>print(),150)};
- const sh=app.querySelector('[data-share]');if(sh)sh.onclick=async()=>{const u=verifyUrl(c);if(navigator.share){try{await navigator.share({title:'شهادة أكاديمية كوندور · '+c.name,text:'تحقق من شهادتي ('+c.id+'):',url:u});return}catch(e){if(e&&e.name==='AbortError')return}}toast(await copyText(u)?'تم نسخ رابط التحقق':'تعذّر النسخ، انسخ الرقم '+c.id)}}
+ const sh=app.querySelector('[data-share]');if(sh)sh.onclick=async()=>{const u=verifyUrl(c);if(navigator.share){try{await navigator.share({title:tr('شهادة أكاديمية كوندور · ','Certificat Académie Condor · ','Condor Academy certificate · ')+c.name,text:tr('تحقق من شهادتي (','Vérifiez mon certificat (','Verify my certificate (')+c.id+'):',url:u});return}catch(e){if(e&&e.name==='AbortError')return}}toast(await copyText(u)?tr('تم نسخ رابط التحقق','Lien de vérification copié','Verification link copied'):tr('تعذّر النسخ، انسخ الرقم ','Copie impossible, notez le numéro ','Could not copy, note the number ')+c.id)}}
 function dipHTML(c){
  const n=(c.mods||[]).length,isEl=m=>{const x=COURSES.find(y=>y.code===m.c);return !!(x&&x.tr)},ne=(c.mods||[]).filter(isEl).length,nc=n-ne,compact=n>6;
  return `<div class="dipc"><div class="dip"><img class="wm" src="brand/c-light.png" alt=""><img class="ph ph1" src="brand/ph1.webp" alt=""><img class="ph ph2" src="brand/ph2.webp" alt=""><img class="ph ph3" src="brand/ph3.webp" alt="">
- <div class="dtop"><div class="iss"><b>كوندور موبايل</b><b>كوندور ملتيميديا</b><i>Condor Mobile · Condor Multimedia</i></div>
- <div class="mid"><img class="lg" src="brand/c-light.png" alt="Condor"><div class="lat">Académie Condor</div></div>
+ <div class="dtop"><div class="iss">${tr('<b>كوندور موبايل</b><b>كوندور ملتيميديا</b><i>Condor Mobile · Condor Multimedia</i>','<b>Condor Mobile</b><b>Condor Multimedia</b><i>كوندور موبايل · كوندور ملتيميديا</i>','<b>Condor Mobile</b><b>Condor Multimedia</b><i>كوندور موبايل · كوندور ملتيميديا</i>')}</div>
+ <div class="mid"><img class="lg" src="brand/c-light.png" alt="Condor"><div class="lat">${tr('Académie Condor','أكاديمية كوندور','أكاديمية كوندور')}</div></div>
  <div class="qr">${qrBlock(verifyUrl(c))}<span>Nº ${esc(c.id)}</span><span>${esc(c.dateEn||'')}</span>${c.sig?`<span class="sigl">SIG ${esc(String(c.sig).slice(0,16))}</span>`:''}</div></div>
- <h2>شهادة اجتياز</h2><div class="fr">Certificat de réussite</div>
- <p class="t1">تشهد <b>كوندور موبايل</b> و<b>كوندور ملتيميديا</b>، عبر أكاديمية كوندور، بأنّ</p>
+ <h2>${tr('شهادة اجتياز','Certificat de réussite','Certificate of Achievement')}</h2><div class="fr">${tr('Certificat de réussite','شهادة اجتياز','شهادة اجتياز')}</div>
+ <p class="t1">${tr('تشهد <b>كوندور موبايل</b> و<b>كوندور ملتيميديا</b>، عبر أكاديمية كوندور، بأنّ','<b>Condor Mobile</b> et <b>Condor Multimedia</b>, par l’Académie Condor, certifient que','<b>Condor Mobile</b> and <b>Condor Multimedia</b>, through the Condor Academy, certify that')}</p>
  <div class="dn">${esc(c.name)}</div><div class="nml">${esc(c.latin||'')}</div>
- <p class="t1">قد أتمّ بنجاح برنامج «شهادتي» لمستشاري بيع الهواتف والتابلت، واجتاز دوراته الأساسية ${NUMW[nc]||nc}${ne?` و${ne} ${ne<=10&&ne>2?'دورات تخصصية':'دورة تخصصية'}`:''} بمعدّل عام قدره <b><bdi dir="ltr">${esc(c.avg)}%</bdi></b>.</p>
+ <p class="t1">${tr(`قد أتمّ بنجاح برنامج «شهادتي» لمستشاري بيع الهواتف والتابلت، واجتاز دوراته الأساسية ${NUMW[nc]||nc}${ne?` و${ne} ${ne<=10&&ne>2?'دورات تخصصية':'دورة تخصصية'}`:''} بمعدّل عام قدره <b><bdi dir="ltr">${esc(c.avg)}%</bdi></b>.`,
+`a suivi avec succès le programme « Shahadati » des conseillers de vente smartphones et tablettes, et réussi ses ${nc} cours principaux${ne?` et ${ne} cours de spécialité`:''}, avec une moyenne générale de <b>${esc(c.avg)} %</b>.`,
+`has successfully completed the “Shahadati” programme for phone and tablet sales advisers, passing its ${nc} core courses${ne?` and ${ne} specialist course${ne>1?'s':''}`:''} with an overall average of <b>${esc(c.avg)}%</b>.`)}</p>
  <div class="mods${compact?' cpt':''}">${(c.mods||[]).map(x=>`<span>${esc(x.c||'')}${x.t&&!compact?' '+bx(x.t):''} · <bdi dir="ltr">${esc(x.s)}%</bdi></span>`).join('')}</div>
- <div class="foot"><div class="sig"><svg viewBox="0 0 150 44"><path d="M8 32 C22 6 34 38 48 20 S70 8 78 28 S108 10 142 22" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div><b>مدير التكوين</b>Directeur de la formation</div></div>${SEAL2}<div class="sig"><svg viewBox="0 0 150 44"><path d="M10 26 C30 30 40 8 58 22 S84 36 96 16 S124 30 140 18" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div><b>المدير التجاري</b>Directeur commercial</div></div></div></div></div>`;
+ <div class="foot"><div class="sig"><svg viewBox="0 0 150 44"><path d="M8 32 C22 6 34 38 48 20 S70 8 78 28 S108 10 142 22" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div>${tr('<b>مدير التكوين</b>Directeur de la formation','<b>Directeur de la formation</b>مدير التكوين','<b>Training Director</b>Directeur de la formation')}</div></div>${SEAL2}<div class="sig"><svg viewBox="0 0 150 44"><path d="M10 26 C30 30 40 8 58 22 S84 36 96 16 S124 30 140 18" fill="none" stroke="#1b1a17" stroke-width="1.6"/></svg><div>${tr('<b>المدير التجاري</b>Directeur commercial','<b>Directeur commercial</b>المدير التجاري','<b>Sales Director</b>Directeur commercial')}</div></div></div></div></div>`;
 }
 async function storeCert(c){S.certs[c.id]=c;save()}
 let URLC=null;
@@ -3430,37 +3624,37 @@ const ownCert=()=>Object.values(S.certs).filter(c=>c.own&&c.mods&&CORE().every(k
 function cert(){
  const mine=ownCert();
  const more=mine?certCourses().filter(c=>c.tr&&!mine.mods.some(m=>m.c===c.code)):[];
- if(mine&&!view.reissue){app.innerHTML=`<div class="sect" style="margin-top:0"><div><h1>شهادتي</h1><p style="margin:0;color:var(--mut)">رقم شهادتك <span class="code">${esc(mine.id)}</span>. احتفظ به لتعيد تحميل الشهادة أو يتحقق منها أي شخص من قسم «التحقق من شهادة».</p></div><small>My Certificate</small></div>${more.length?`<div class="resume" style="margin:0 0 18px"><span class="rc">${svg('<path d="M12 5v14M5 12h14"/>')}</span><div><b>اجتزت ${more.length} ${more.length>2?'دورات تخصصية جديدة':'دورة تخصصية جديدة'}</b><span>أصدر شهادة محدّثة تتضمنها، برقم جديد. الشهادة الحالية تبقى صالحة.</span></div><button class="btn" id="reiss">شهادة محدّثة</button></div>`:''}${dipBlock(mine)}`;bindPdf(mine);const ri=document.getElementById('reiss');if(ri)ri.onclick=()=>{view.reissue=1;cert();afterRender()};return}
+ if(mine&&!view.reissue){app.innerHTML=`<div class="sect" style="margin-top:0"><div><h1>${tr('شهادتي','Mon certificat','My certificate')}</h1><p style="margin:0;color:var(--mut)">${tr('رقم شهادتك','Numéro de votre certificat :','Your certificate number:')} <span class="code">${esc(mine.id)}</span>. ${tr('احتفظ به لتعيد تحميل الشهادة أو يتحقق منها أي شخص من قسم «التحقق من شهادة».','Gardez-le pour retélécharger le certificat ; n’importe qui peut le vérifier dans « Vérifier un certificat ».','Keep it to download the certificate again; anyone can check it under “Verify a certificate”.')}</p></div><small>My Certificate</small></div>${more.length?`<div class="resume" style="margin:0 0 18px"><span class="rc">${svg('<path d="M12 5v14M5 12h14"/>')}</span><div><b>${tr(`اجتزت ${more.length} ${more.length>2?'دورات تخصصية جديدة':'دورة تخصصية جديدة'}`,`${more.length} nouveau(x) cours de spécialité réussi(s)`,`You passed ${more.length} new specialist course${more.length>1?'s':''}`)}</b><span>${tr('أصدر شهادة محدّثة تتضمنها، برقم جديد. الشهادة الحالية تبقى صالحة.','Émettez un certificat mis à jour, avec un nouveau numéro. Le certificat actuel reste valable.','Issue an updated certificate with a new number. The current one stays valid.')}</span></div><button class="btn" id="reiss">${tr('شهادة محدّثة','Certificat mis à jour','Updated certificate')}</button></div>`:''}${dipBlock(mine)}`;bindPdf(mine);const ri=document.getElementById('reiss');if(ri)ri.onclick=()=>{view.reissue=1;cert();afterRender()};return}
  view.reissue=0;
  const N=NUMW[CORE().length]||CORE().length;
- app.innerHTML=`<div class="lead"><div class="hall"><h1>سجلّي وشهادتي</h1><p>${allPassed()?`اجتزت الدورات الأساسية ${N}${certCourses().length>CORE().length?` و${certCourses().length-CORE().length} دورات تخصصية ستظهر أيضاً على شهادتك`:''}. اكتب اسمك كما سيظهر على الشهادة.`:`تصدر الشهادة بعد اجتياز الدورات الأساسية ${N}. أنجزت ${nPassed()} من ${CORE().length} دورات أساسية.`}</p>
- ${allPassed()?`<form id="nf" class="row" style="align-items:flex-end"><label class="field" style="color:#dce8ff">الاسم واللقب بالعربية<input type="text" id="fullname" value="${esc(S.name)}" maxlength="80" required></label><label class="field" style="color:#dce8ff">بالأحرف اللاتينية (اختياري)<input type="text" id="latin" dir="ltr" maxlength="80" value="${esc(S.latin)}"></label><button class="btn g">إصدار الشهادة</button></form><div class="prev" aria-live="polite"><small>هكذا سيظهر اسمك على الشهادة</small><b id="pvn">${esc(S.name)}</b><i id="pvl">${esc(S.latin)}</i></div><p class="warnn">تأكد من كتابة الاسم كاملاً وبدون أخطاء: لا يمكن تعديله بعد الإصدار.</p><p class="msg" id="smsg" style="color:#fff" role="status"></p>`:`<div class="row"><a class="btn g" href="#home">متابعة الدورات</a><button class="btn w" id="demo">عرض شهادة نموذجية</button></div>`}</div>${record()}</div><div id="demobox"></div>`;
+ app.innerHTML=`<div class="lead"><div class="hall"><h1>${NAV[2][1]}</h1><p>${allPassed()?tr(`اجتزت الدورات الأساسية ${N}${certCourses().length>CORE().length?` و${certCourses().length-CORE().length} دورات تخصصية ستظهر أيضاً على شهادتك`:''}. اكتب اسمك كما سيظهر على الشهادة.`,`Vous avez réussi les ${CORE().length} cours principaux${certCourses().length>CORE().length?` et ${certCourses().length-CORE().length} cours de spécialité, qui figureront aussi sur le certificat`:''}. Écrivez votre nom tel qu’il apparaîtra sur le certificat.`,`You passed the ${CORE().length} core courses${certCourses().length>CORE().length?` and ${certCourses().length-CORE().length} specialist courses, which will also appear on your certificate`:''}. Type your name as it should appear on the certificate.`):tr(`تصدر الشهادة بعد اجتياز الدورات الأساسية ${N}. أنجزت ${nPassed()} من ${CORE().length} دورات أساسية.`,`Le certificat est délivré après les ${CORE().length} cours principaux. Vous en avez réussi ${nPassed()} sur ${CORE().length}.`,`The certificate is issued after the ${CORE().length} core courses. You have passed ${nPassed()} of ${CORE().length}.`)}</p>
+ ${allPassed()?`<form id="nf" class="row" style="align-items:flex-end"><label class="field" style="color:#dce8ff">${tr('الاسم واللقب بالعربية','Nom et prénom','Full name')}<input type="text" id="fullname" value="${esc(S.name)}" maxlength="80" required></label><label class="field" style="color:#dce8ff">${tr('بالأحرف اللاتينية (اختياري)','En arabe (facultatif)','In Arabic (optional)')}<input type="text" id="latin" dir="${LANG==='ar'?'ltr':'rtl'}" maxlength="80" value="${esc(S.latin)}"></label><button class="btn g">${tr('إصدار الشهادة','Émettre le certificat','Issue the certificate')}</button></form><div class="prev" aria-live="polite"><small>${tr('هكذا سيظهر اسمك على الشهادة','Votre nom sur le certificat','How your name will appear')}</small><b id="pvn">${esc(S.name)}</b><i id="pvl">${esc(S.latin)}</i></div><p class="warnn">${tr('تأكد من كتابة الاسم كاملاً وبدون أخطاء: لا يمكن تعديله بعد الإصدار.','Vérifiez le nom complet et son orthographe : il ne pourra plus être modifié.','Check the full name and its spelling: it cannot be changed after issue.')}</p><p class="msg" id="smsg" style="color:#fff" role="status"></p>`:`<div class="row"><a class="btn g" href="#home">${tr('متابعة الدورات','Continuer les cours','Continue the courses')}</a><button class="btn w" id="demo">${tr('عرض شهادة نموذجية','Voir un certificat type','See a sample certificate')}</button></div>`}</div>${record()}</div><div id="demobox"></div>`;
  const nf=document.getElementById('nf');
  const tidy=s=>s.replace(/\s+/g,' ').trim();
  if(nf){const fn=document.getElementById('fullname'),lt=document.getElementById('latin');fn.oninput=()=>{document.getElementById('pvn').textContent=tidy(fn.value)};lt.oninput=()=>{document.getElementById('pvl').textContent=tidy(lt.value)}}
  if(nf)nf.onsubmit=async e=>{e.preventDefault();const nm=tidy(document.getElementById('fullname').value),la=tidy(document.getElementById('latin').value),m0=document.getElementById('smsg');
-  if(nm.split(' ').length<2||nm.length<5){m0.textContent='اكتب الاسم واللقب معاً (كلمتان على الأقل).';document.getElementById('fullname').focus();return}
-  if(/[0-9<>{}@#$%^*_=+|\\/]/.test(nm)||/[^A-Za-zÀ-ÿ' .-]/.test(la)){m0.textContent='الاسم يحتوي على رموز غير مقبولة. الاسم اللاتيني بالحروف اللاتينية فقط.';return}
-  if(!await ask('إصدار الشهادة باسم «'+nm+'»؟','سيظهر هذا الاسم على الشهادة ولا يمكن تعديله بعد الإصدار.','نعم، أصدر الشهادة'))return;
+  if(nm.split(' ').length<2||nm.length<5){m0.textContent=tr('اكتب الاسم واللقب معاً (كلمتان على الأقل).','Écrivez le nom et le prénom (au moins deux mots).','Type first and last name (at least two words).');document.getElementById('fullname').focus();return}
+  if(/[0-9<>{}@#$%^*_=+|\\/]/.test(nm)||/[0-9<>{}@#$%^*_=+|\\/]/.test(la)||(LANG==='ar'&&/[^A-Za-zÀ-ÿ' .-]/.test(la))){m0.textContent=tr('الاسم يحتوي على رموز غير مقبولة. الاسم اللاتيني بالحروف اللاتينية فقط.','Le nom contient des caractères non acceptés.','The name contains characters that are not accepted.');return}
+  if(!await ask(tr('إصدار الشهادة باسم «'+nm+'»؟','Émettre le certificat au nom de « '+nm+' » ?','Issue the certificate to “'+nm+'”?'),tr('سيظهر هذا الاسم على الشهادة ولا يمكن تعديله بعد الإصدار.','Ce nom figurera sur le certificat et ne pourra plus être modifié.','This name will appear on the certificate and cannot be changed later.'),tr('نعم، أصدر الشهادة','Oui, émettre','Yes, issue it')))return;
   document.getElementById('latin').value=la;S.name=nm;S.latin=document.getElementById('latin').value.trim();save();
-  const b=nf.querySelector('button'),m=document.getElementById('smsg');b.disabled=true;m.textContent='جارٍ إصدار الشهادة…';
-  try{const c=await E.issue({name:nm,latin:S.latin});c.own=true;await storeCert(c);cert();afterRender();setTimeout(celebrate,200);toast('مبروك! صدرت شهادتك')}catch(err){b.disabled=false;m.textContent=err.code==='not_passed'?'سجل الخادم لا يُظهر اجتياز كل الدورات بعد.':'تعذّر إصدار الشهادة. أعد المحاولة.'}};
+  const b=nf.querySelector('button'),m=document.getElementById('smsg');b.disabled=true;m.textContent=tr('جارٍ إصدار الشهادة…','Émission du certificat…','Issuing the certificate…');
+  try{const c=await E.issue({name:nm,latin:S.latin});c.own=true;await storeCert(c);cert();afterRender();setTimeout(celebrate,200);toast(tr('مبروك! صدرت شهادتك','Bravo ! Votre certificat est émis','Congratulations! Your certificate is issued'))}catch(err){b.disabled=false;m.textContent=err.code==='not_passed'?tr('سجل الخادم لا يُظهر اجتياز كل الدورات بعد.','Le serveur n’indique pas encore tous les cours réussis.','The server does not show all courses passed yet.'):tr('تعذّر إصدار الشهادة. أعد المحاولة.','Émission impossible. Réessayez.','Could not issue the certificate. Try again.')}};
  const d=document.getElementById('demo');
- if(d)d.onclick=()=>{const c={id:'CND-2026-SPECIMEN01',name:'أمين بن علي',latin:'Amine Benali',date:today(),dateEn:todayEn(),iso:new Date().toISOString().slice(0,10),avg:92,mods:[...CORE(),...COURSES.filter(x=>x.tr).slice(0,4)].map((x,i)=>({c:x.code,t:x.t,s:[100,89,95,88,88,92,96,90,85][i]||90}))};document.getElementById('demobox').innerHTML='<div class="sect"><h2>شهادة نموذجية</h2><small>Specimen</small></div>'+dipBlock(c);bindPdf(c)};
+ if(d)d.onclick=()=>{const c={id:'CND-2026-SPECIMEN01',name:tr('أمين بن علي','Amine Benali','Amine Benali'),latin:tr('Amine Benali','أمين بن علي','أمين بن علي'),date:today(),dateEn:todayEn(),iso:new Date().toISOString().slice(0,10),avg:92,mods:[...CORE(),...COURSES.filter(x=>x.tr).slice(0,4)].map((x,i)=>({c:x.code,t:x.t,s:[100,89,95,88,88,92,96,90,85][i]||90}))};document.getElementById('demobox').innerHTML='<div class="sect"><h2>'+tr('شهادة نموذجية','Certificat type','Sample certificate')+'</h2><small>Specimen</small></div>'+dipBlock(c);bindPdf(c)};
 }
 function certs(){
  const mineList=Object.values(S.certs);
- app.innerHTML=`<div class="lead"><div class="hall"><h1>التحقق من شهادة</h1><p>أدخل رقم الشهادة أو امسح رمز QR الموجود عليها، للتأكد من صحتها وعرضها وإعادة تحميلها بصيغة PDF.</p>
- <form id="vf" class="row" style="align-items:flex-end"><label class="field" style="color:#dce8ff">رقم الشهادة<input type="text" id="cid" dir="ltr" placeholder="CND-2026-XXXXXXXXXX" autocomplete="off"></label><button class="btn g">تحقق</button></form><p class="msg" id="vmsg" style="color:#fff"></p></div>
- <div class="box"><h3 style="margin-bottom:8px">الشهادات على هذا الجهاز</h3>${mineList.length?mineList.map(c=>`<div class="pr" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:14px"><span class="code">${esc(c.id)}</span><span>${esc(c.name)}</span><button class="btn o sm" data-id="${esc(c.id)}">عرض</button></div>`).join(''):'<p class="s" style="margin:0;white-space:normal">لا توجد شهادات صادرة من هذا الجهاز بعد.</p>'}
- <p class="mode">${API?'التحقق يتم من سجل كوندور المركزي مع فحص التوقيع الرقمي.':'نسخة عرض: التحقق يتم على هذا الجهاز ومن رمز QR. التحقق المركزي والتوقيع الرقمي يعملان في نسخة الخادم.'}</p></div></div><div id="res"></div>`;
- const show=async id=>{id=id.trim().toUpperCase();const m=document.getElementById('vmsg'),r=document.getElementById('res');if(!/^CND-\d{4}-[A-Z0-9]{6,12}$/.test(id)){m.textContent='صيغة الرقم: CND-2026-XXXXXXXXXX';r.innerHTML='';return}
-  m.textContent='جارٍ التحقق…';let v;try{v=await E.verify(id)}catch(e){v={status:'error'}}m.textContent='';
-  if(v.status==='notfound'||v.status==='error'){r.innerHTML=`<div class="vstat no">${I.shieldx}<div><b>${v.status==='error'?'تعذّر الاتصال بسجل الشهادات':'لا توجد شهادة بهذا الرقم'}</b><span>${v.status==='error'?'أعد المحاولة بعد قليل.':'تأكد من الرقم. أي شهادة غير موجودة في السجل لا تعتبر صادرة عن كوندور.'}</span></div></div>`;return}
+ app.innerHTML=`<div class="lead"><div class="hall"><h1>${NAV[3][1]}</h1><p>${tr('أدخل رقم الشهادة أو امسح رمز QR الموجود عليها، للتأكد من صحتها وعرضها وإعادة تحميلها بصيغة PDF.','Saisissez le numéro du certificat ou scannez son QR code pour vérifier son authenticité, l’afficher et le retélécharger en PDF.','Enter the certificate number or scan its QR code to check it is genuine, view it and download it again as a PDF.')}</p>
+ <form id="vf" class="row" style="align-items:flex-end"><label class="field" style="color:#dce8ff">${tr('رقم الشهادة','Numéro du certificat','Certificate number')}<input type="text" id="cid" dir="ltr" placeholder="CND-2026-XXXXXXXXXX" autocomplete="off"></label><button class="btn g">${tr('تحقق','Vérifier','Verify')}</button></form><p class="msg" id="vmsg" style="color:#fff"></p></div>
+ <div class="box"><h3 style="margin-bottom:8px">${tr('الشهادات على هذا الجهاز','Certificats sur cet appareil','Certificates on this device')}</h3>${mineList.length?mineList.map(c=>`<div class="pr" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:14px"><span class="code">${esc(c.id)}</span><span>${esc(c.name)}</span><button class="btn o sm" data-id="${esc(c.id)}">${tr('عرض','Afficher','View')}</button></div>`).join(''):'<p class="s" style="margin:0;white-space:normal">'+tr('لا توجد شهادات صادرة من هذا الجهاز بعد.','Aucun certificat émis depuis cet appareil.','No certificate issued from this device yet.')+'</p>'}
+ <p class="mode">${API?tr('التحقق يتم من سجل كوندور المركزي مع فحص التوقيع الرقمي.','Vérification dans le registre central Condor, signature numérique contrôlée.','Checked against the central Condor register, with the digital signature verified.'):tr('نسخة عرض: التحقق يتم على هذا الجهاز ومن رمز QR. التحقق المركزي والتوقيع الرقمي يعملان في نسخة الخادم.','Version de démonstration : vérification sur cet appareil et par QR code. Le registre central et la signature numérique fonctionnent dans la version serveur.','Demo version: checks run on this device and from the QR code. The central register and digital signature work in the server version.')}</p></div></div><div id="res"></div>`;
+ const show=async id=>{id=id.trim().toUpperCase();const m=document.getElementById('vmsg'),r=document.getElementById('res');if(!/^CND-\d{4}-[A-Z0-9]{6,12}$/.test(id)){m.textContent=tr('صيغة الرقم: ','Format : ','Format: ')+'CND-2026-XXXXXXXXXX';r.innerHTML='';return}
+  m.textContent=tr('جارٍ التحقق…','Vérification…','Checking…');let v;try{v=await E.verify(id)}catch(e){v={status:'error'}}m.textContent='';
+  if(v.status==='notfound'||v.status==='error'){r.innerHTML=`<div class="vstat no">${I.shieldx}<div><b>${v.status==='error'?tr('تعذّر الاتصال بسجل الشهادات','Registre injoignable','Could not reach the register'):tr('لا توجد شهادة بهذا الرقم','Aucun certificat avec ce numéro','No certificate with this number')}</b><span>${v.status==='error'?tr('أعد المحاولة بعد قليل.','Réessayez dans un instant.','Try again in a moment.'):tr('تأكد من الرقم. أي شهادة غير موجودة في السجل لا تعتبر صادرة عن كوندور.','Vérifiez le numéro. Un certificat absent du registre n’est pas délivré par Condor.','Check the number. A certificate that is not in the register was not issued by Condor.')}</span></div></div>`;return}
   const c=v.cert;
-  if(v.status==='revoked'){r.innerHTML=`<div class="vstat no">${I.shieldx}<div><b>هذه الشهادة ملغاة</b><span>${esc(c.name)} · ${esc(c.id)}${c.reason?' · السبب: '+esc(c.reason):''}</span></div></div>`;return}
-  const how=v.mode==='server'?(v.sigValid?'مسجلة في سجل كوندور، والتوقيع الرقمي سليم.':'تحذير: التوقيع الرقمي غير مطابق.'):c.fromQr?'بيانات من رمز QR (نسخة عرض، بلا توقيع رقمي).':'موجودة على هذا الجهاز (نسخة عرض).';
-  r.innerHTML=`<div class="vstat ${v.mode==='server'&&!v.sigValid?'no':'ok'}">${I.shield}<div><b>شهادة صحيحة · ${esc(c.name)}</b><span>صادرة بتاريخ ${esc(c.date||'')}. ${how}</span></div></div>`+dipBlock(c);bindPdf(c)};
+  if(v.status==='revoked'){r.innerHTML=`<div class="vstat no">${I.shieldx}<div><b>${tr('هذه الشهادة ملغاة','Ce certificat est révoqué','This certificate has been revoked')}</b><span>${esc(c.name)} · ${esc(c.id)}${c.reason?' · '+tr('السبب: ','Motif : ','Reason: ')+esc(c.reason):''}</span></div></div>`;return}
+  const how=v.mode==='server'?(v.sigValid?tr('مسجلة في سجل كوندور، والتوقيع الرقمي سليم.','Enregistré au registre Condor, signature numérique valide.','Recorded in the Condor register, digital signature valid.'):tr('تحذير: التوقيع الرقمي غير مطابق.','Attention : signature numérique non conforme.','Warning: the digital signature does not match.')):c.fromQr?tr('بيانات من رمز QR (نسخة عرض، بلا توقيع رقمي).','Données du QR code (démo, sans signature numérique).','Data from the QR code (demo, no digital signature).'):tr('موجودة على هذا الجهاز (نسخة عرض).','Présent sur cet appareil (démo).','Stored on this device (demo).');
+  r.innerHTML=`<div class="vstat ${v.mode==='server'&&!v.sigValid?'no':'ok'}">${I.shield}<div><b>${tr('شهادة صحيحة','Certificat authentique','Genuine certificate')} · ${esc(c.name)}</b><span>${tr('صادرة بتاريخ','Délivré le','Issued on')} ${esc(c.date||'')}. ${how}</span></div></div>`+dipBlock(c);bindPdf(c)};
  document.getElementById('vf').onsubmit=e=>{e.preventDefault();show(document.getElementById('cid').value)};
  app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{document.getElementById('cid').value=b.dataset.id;show(b.dataset.id)});
  const sp=new URLSearchParams(location.search),q=sp.get('n'),qd=sp.get('d');if(qd&&!API){const c=unpackCert(qd);if(c&&(!q||c.id===q.toUpperCase()))URLC=c}if(q){document.getElementById('cid').value=q;show(q)}
@@ -3469,20 +3663,35 @@ document.addEventListener('keydown',e=>{if(!QZ||view.mode!=='exam'||/INPUT|TEXTA
  if(/^[1-6]$/.test(e.key)){const b=app.querySelectorAll('.opt')[+e.key-1];if(b&&!b.disabled){e.preventDefault();b.click()}}
  else if(e.key==='Enter'){const b=document.getElementById('confirm')||document.getElementById('next')||document.getElementById('finish');if(b&&!b.disabled&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();b.click()}}});
 addEventListener('hashchange',route);
+/* ---------- language: static texts and switch ---------- */
+(function(){const set=(sel,v,attr)=>{const e=document.querySelector(sel);if(e){if(attr)e.setAttribute(attr,v);else e.innerHTML=v}};
+ document.querySelectorAll('#lng [data-lang]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.lang===LANG);b.onclick=()=>{if(b.dataset.lang===LANG)return;if(QZ&&!QZ.finishing){toast(tr('أنهِ الاختبار أولاً','Terminez d’abord le test','Finish the test first'));return}try{localStorage.setItem('shahadati.lang',b.dataset.lang)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.href)}});
+ if(LANG==='ar')return;
+ set('.skip',tr('','Aller au contenu','Skip to content'));
+ set('.nm b',tr('','Académie Condor','Condor Academy'));set('.nm i',tr('','أكاديمية كوندور · Retail Excellence','أكاديمية كوندور · Retail Excellence'));
+ set('#nav',NAV[0][1],'aria-label');set('#tabbar',NAV[0][1],'aria-label');set('#lng',tr('','Langue','Language'),'aria-label');
+ set('#install',tr('','Installer l’application','Install the app'),'aria-label');set('#install',tr('','Installer','Install'),'title');
+ set('#theme',tr('','Mode sombre / clair','Dark / light mode'),'aria-label');set('#theme',tr('','Mode sombre / clair','Dark / light mode'),'title');
+ set('#offline',tr('','Vous êtes hors ligne. Les leçons et la bibliothèque fonctionnent, et les tests enregistrent leurs résultats sur cet appareil.','You are offline. Lessons and the library still work, and tests save their results on this device.'));
+ set('#vdlg',tr('','Vidéo','Video'),'aria-label');set('#dlgok',tr('','Confirmer','Confirm'));set('#dlg [value=cancel]',tr('','Annuler','Cancel'));
+ set('footer .in>span',tr('','Académie Condor · Programme « Shahadati » pour les conseillers de vente smartphones et tablettes','Condor Academy · “Shahadati” programme for phone and tablet sales advisers'));
+ set('footer .fv',tr('','Version 10 · <i>Condor Mobile · Condor Multimedia</i>','Version 10 · <i>Condor Mobile · Condor Multimedia</i>'));
+ set('meta[name=description]',tr('','Académie Condor : cours courts, tests interactifs et certificat signé pour les conseillers de vente Condor.','Condor Academy: short courses, interactive tests and a signed certificate for Condor sales advisers.'),'content');
+})();
 /* ---------- v7 shell behaviour ---------- */
 // theme: follows the device until the user picks one
 const root=document.documentElement,themeKey='shahadati.theme';
 try{const t=localStorage.getItem(themeKey);if(t)root.dataset.theme=t}catch(e){}
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 const syncThemeColor=()=>document.querySelector('meta[name=theme-color]').content=isDark()?'#0b1122':'#0d1f52';syncThemeColor();
-document.getElementById('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem(themeKey,t)}catch(e){}syncThemeColor();toast(t==='dark'?'الوضع الليلي':'الوضع النهاري')};
+document.getElementById('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem(themeKey,t)}catch(e){}syncThemeColor();toast(t==='dark'?tr('الوضع الليلي','Mode sombre','Dark mode'):tr('الوضع النهاري','Mode clair','Light mode'))};
 // install as an app (Android/Chrome); iPhone users get a hint
 let deferredInstall=null;const ib=document.getElementById('install');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;ib.hidden=false});
-addEventListener('appinstalled',()=>{ib.hidden=true;toast('تم تثبيت «شهادتي» على جهازك')});
+addEventListener('appinstalled',()=>{ib.hidden=true;toast(tr('تم تثبيت «شهادتي» على جهازك','Shahadati est installée sur votre appareil','Shahadati is installed on your device'))});
 ib.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;ib.hidden=true};
 // offline banner
-const net=()=>{document.getElementById('offline').hidden=navigator.onLine};addEventListener('online',()=>{net();toast('عاد الاتصال بالإنترنت')});addEventListener('offline',net);net();
+const net=()=>{document.getElementById('offline').hidden=navigator.onLine};addEventListener('online',()=>{net();toast(tr('عاد الاتصال بالإنترنت','Connexion rétablie','Back online'))});addEventListener('offline',net);net();
 // service worker (only on a real site, not inside a preview frame)
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window&&!C){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 // leaving the page mid-exam
@@ -3492,11 +3701,11 @@ addEventListener('scroll',()=>{const r=document.getElementById('rd');if(!r)retur
 // skip link
 document.querySelector('.skip').onclick=e=>{e.preventDefault();app.focus()};
 // last-resort error message instead of a blank page
-addEventListener('error',e=>{if(e.message&&!/ResizeObserver|Script error/.test(e.message))toast('حدث خطأ غير متوقع. أعد تحميل الصفحة إذا استمر.')});
+addEventListener('error',e=>{if(e.message&&!/ResizeObserver|Script error/.test(e.message))toast(tr('حدث خطأ غير متوقع. أعد تحميل الصفحة إذا استمر.','Erreur inattendue. Rechargez la page si elle persiste.','Unexpected error. Reload the page if it keeps happening.'))});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(a&&location.hash===a.getAttribute('href'))route()});
 (async()=>{
- app.innerHTML='<p class="s" style="text-align:center;padding:60px 0">جارٍ التحميل…</p>';
- try{COURSES=await E.courses()}catch(e){app.innerHTML='<div class="box" style="text-align:center"><h3>تعذّر الاتصال بالمنصة</h3><p class="s">أعد تحميل الصفحة بعد قليل.</p></div>';return}
+ app.innerHTML='<p class="s" style="text-align:center;padding:60px 0">'+tr('جارٍ التحميل…','Chargement…','Loading…')+'</p>';
+ try{COURSES=await E.courses()}catch(e){app.innerHTML='<div class="box" style="text-align:center"><h3>'+tr('تعذّر الاتصال بالمنصة','Plateforme injoignable','Could not reach the platform')+'</h3><p class="s">'+tr('أعد تحميل الصفحة بعد قليل.','Rechargez la page dans un instant.','Reload the page in a moment.')+'</p></div>';return}
  if(API){try{const me=await E.me();if(me&&me.res){S.res=me.res;save()}}catch(e){}}
  route();
 })();
