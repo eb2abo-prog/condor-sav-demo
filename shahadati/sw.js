@@ -1,7 +1,7 @@
 // Offline support for «شهادتي»: the page and its pictures are cached so lessons and the tech library
 // open in the shop even with a weak connection. The page itself is network-first, so updates arrive
 // as soon as the device is online; the API and other sites are never cached.
-const V='shahadati-v10.1';
+const V='shahadati-v10.2';
 const SHELL=['./','index.html','manifest.json','i18n/fr.js','i18n/en.js','brand/apple-touch-icon.png','brand/c-dark.png','brand/c-light.png','brand/favicon.png','brand/icon-192.png','brand/icon-512.png','brand/logo-dark.png','brand/logo-light.png','brand/ph1.webp','brand/ph2.webp','brand/ph3.webp','catalog/80air-1.webp','catalog/80air-2.webp','catalog/80lite-1.webp','catalog/80lite-2.webp','catalog/80lite-3.webp','catalog/80pro-1.webp','catalog/a5.webp','catalog/gt70.webp','catalog/gt80pro-1.webp','catalog/mate70.webp','catalog/nova70.webp','catalog/nova70i.webp','catalog/nova70pro.webp','catalog/nova70s.webp','catalog/nova70se.webp','catalog/nova80-1.webp','catalog/nova80a-1.webp','catalog/nova80i-1.webp','catalog/nova80pro-1.webp','catalog/pad10.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('shahadati-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
