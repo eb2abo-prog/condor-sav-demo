@@ -132,7 +132,7 @@ main{margin-top:-110px;position:relative}
 .steps{list-style:none}
 .steps li{display:flex;gap:14px;position:relative;padding-bottom:20px}
 .steps li:last-child{padding-bottom:0}
-.steps li::after{content:"";position:absolute;right:21px;top:46px;bottom:4px;width:2px;background:linear-gradient(var(--blue-2),transparent)}
+.steps li::after{content:"";position:absolute;inset-inline-start:21px;top:46px;bottom:4px;width:2px;background:linear-gradient(var(--blue-2),transparent)}
 .steps li:last-child::after{display:none}
 .steps .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--blue);background:rgba(255,255,255,.8);border:1px solid var(--line);flex-shrink:0}
 .steps b{display:block;font-size:16px}
@@ -476,6 +476,29 @@ main:focus,.res:focus,.vh:focus,#vT:focus{outline:none}
 .appbar .call{background:var(--ok)}
 html[dir="ltr"] .appbar .bk svg{transform:scaleX(-1)}
 @media (min-width:861px){.appbar{padding-left:max(24px,calc((100vw - 1180px)/2 + 16px));padding-right:max(24px,calc((100vw - 1180px)/2 + 16px))}}
+
+bdi{white-space:nowrap}
+/* ===== v9: live tickets shared with the service-point desk, my requests, rating ===== */
+.c-n{background:rgba(13,26,51,.07);color:var(--muted)}
+.devtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.estline{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 14px;border-radius:14px;background:rgba(21,101,255,.07);font-size:14px}
+.estline.over{background:var(--warn-soft)}
+.quote .btns .yes{background:#047857;color:#fff;border:0}
+.quote .kv:last-of-type b{font-size:18px}
+.rate{margin-top:14px;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.7)}
+.rate .sr{display:flex;gap:4px;margin:8px 0;direction:ltr;justify-content:flex-start}
+html[dir="rtl"] .rate .sr{justify-content:flex-end}
+.rate .sr button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:30px;line-height:1;color:rgba(13,26,51,.2)}
+.rate .sr button.on{color:#f59e0b}
+.rate textarea{width:100%;font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);resize:vertical;min-height:72px}
+.rate .b{margin-top:10px}
+.req{padding:12px 0;border-bottom:1px solid var(--line)}
+.req:last-child{border:0;padding-bottom:0}
+.req .rt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.req .rt b{direction:ltr;unicode-bidi:isolate}
+.req .linkbtn{font-size:13px;min-height:32px;padding:0}
+.stafflink{display:inline-block;margin-top:14px;padding:8px 16px;font-size:13px;font-weight:700;color:#9cc2ff;border:1px solid rgba(156,194,255,.3);border-radius:999px}
+.stafflink:hover{background:rgba(156,194,255,.1)}
 </style>
 </head>
 <body data-view="home">
@@ -507,9 +530,9 @@ html[dir="ltr"] .appbar .bk svg{transform:scaleX(-1)}
         </div>
       </div>
       <div class="stage" aria-hidden="true">
-        <img class="p1" src="https://condormobile.dz/wp-content/uploads/2026/01/GT-80-PRO-copie.webp" alt="" onerror="this.remove()">
-        <img class="p2" fetchpriority="high" src="https://condormobile.dz/wp-content/uploads/2026/01/nova-80-pro-thegem-product-justified-portrait-l.webp" alt="" onerror="this.remove()">
-        <img class="p3" src="https://condormobile.dz/wp-content/uploads/2026/09/80-air-gold.webp" alt="" onerror="this.remove()">
+        <img class="p1" src="https://condormobile.dz/wp-content/uploads/2026/01/GT-80-PRO-copie.webp" alt="" onerror="const s=this.parentNode;this.remove();if(!s.children.length)s.remove()">
+        <img class="p2" fetchpriority="high" src="https://condormobile.dz/wp-content/uploads/2026/01/nova-80-pro-thegem-product-justified-portrait-l.webp" alt="" onerror="const s=this.parentNode;this.remove();if(!s.children.length)s.remove()">
+        <img class="p3" src="https://condormobile.dz/wp-content/uploads/2026/09/80-air-gold.webp" alt="" onerror="const s=this.parentNode;this.remove();if(!s.children.length)s.remove()">
       </div>
     </div>
     <div class="road"><span><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9h2M2 12h3M3 15h2"/></svg></span></div>
@@ -542,6 +565,10 @@ html[dir="ltr"] .appbar .bk svg{transform:scaleX(-1)}
   <div class="rsbar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" id="rsBar"><i style="width:60%"></i></div>
   <div class="rsrow"><span class="muted" id="rsD">Condor Nova 80 Pro · تغيير الشاشة</span><a class="b" href="#/track" id="rsGo"><span data-t7="details">التفاصيل</span></a></div>
 </section>
+<section class="card" id="mine" hidden>
+  <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3M9 12h6M9 16h4"/></svg></div><h3 data-t9="mineT">طلباتي</h3></div>
+  <div id="mineL"></div>
+</section>
       <!-- POINT -->
       <section class="card">
         <div class="ch">
@@ -549,7 +576,7 @@ html[dir="ltr"] .appbar .bk svg{transform:scaleX(-1)}
           <div><div class="kicker" data-t="pointK">نقطة الخدمة · الرمز TUT</div><h3>Bou Saada</h3></div>
           <span class="sp"></span><span class="status" id="st0"><i></i><span class="stT">مفتوح</span></span>
         </div>
-        <div class="muted">حي وسط المدينة، بوسعادة<br>28000 M'Sila، الجزائر</div>
+        <div class="muted">حي وسط المدينة، بوسعادة<br>ولاية بوسعادة (68)، الجزائر</div>
         <div class="btns">
           <a class="b" href="tel:3075"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">3075</span> <small data-t="green">الرقم الأخضر</small></a>
           <a class="b" href="tel:0560000000"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">05 60 00 00 00</span></a>
@@ -602,12 +629,7 @@ html[dir="ltr"] .appbar .bk svg{transform:scaleX(-1)}
           <input id="q" value="SAV-24817" aria-label="رقم التذكرة">
           <button class="b" id="goBtn" data-t="go">تتبّع</button>
         </div>
-        <div class="res" id="rSav">
-          <div class="devhead"><img src="https://condormobile.dz/wp-content/uploads/2026/01/nova-80-pro-thegem-product-justified-portrait-l.webp" alt="" onerror="this.remove()">
-            <div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b>Condor Nova 80 Pro</b><span class="chip c-a" data-t="s3s">قيد الإصلاح</span></div><div class="muted">IMEI ••••4471 · <span data-t="scr">تغيير الشاشة</span></div></div></div>
-          <div class="prog"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></div>
-          <ol class="tl" id="tl-SAV-24817"></ol>
-        </div>
+        <div class="res" id="rGen"></div>
         <div class="res" id="rWar">
           <div class="devhead"><img src="https://condormobile.dz/wp-content/uploads/2026/01/nova-80-1-thegem-product-justified-portrait-l.webp" alt="" onerror="this.remove()">
             <div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b>Condor Nova 80</b><span class="chip c-ok" data-t="valid">ضمان ساري</span></div><div class="muted" id="wLeft"></div></div></div>
@@ -617,32 +639,7 @@ html[dir="ltr"] .appbar .bk svg{transform:scaleX(-1)}
           <div class="kv"><span class="muted" data-t="wa3">القطع المستبدلة</span><span data-t="wa3v">ضمان 3 أشهر لكل قطعة</span></div>
         </div>
 
-        <div class="res" id="rQuote">
-          <div class="devhead"><img src="https://condormobile.dz/wp-content/uploads/2026/01/GT-80-PRO-copie.webp" alt="" onerror="this.remove()">
-            <div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b>Condor GT 80 PRO</b><span class="chip c-w" data-t="qWait">بانتظار موافقتك</span></div><div class="muted">IMEI ••••9032 · <span data-t="qIssue">منفذ الشحن + البطارية</span></div></div></div>
-          <div class="prog"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></div>
-          <div class="quote" id="quoteBox">
-            <div class="muted" data-t="qHead">الهاتف خارج الضمان. عرض السعر بعد التشخيص:</div>
-            <div class="kv"><span data-t="qL1">منفذ شحن Type-C</span><b dir="ltr">2 100 DA</b></div>
-            <div class="kv"><span data-t="qL2">بطارية أصلية</span><b dir="ltr">3 900 DA</b></div>
-            <div class="kv"><span data-t="qL3">المجموع (قطع + يد عاملة)</span><b dir="ltr" style="font-size:18px">6 000 DA</b></div>
-            <div class="btns"><button class="b" id="qOk" style="background:var(--ok);color:#fff;border:0" data-t="qAccept">أوافق، ابدأ الإصلاح</button><button class="b gray" id="qNo" data-t="qRefuse">أرفض وأسترجع الهاتف</button></div>
-          </div>
-        </div>
-        <div class="res" id="rReady">
-          <div class="devhead"><img src="https://condormobile.dz/wp-content/uploads/2026/01/nova-80-1-thegem-product-justified-portrait-l.webp" alt="" onerror="this.remove()">
-            <div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b>Condor Nova 80</b><span class="chip c-ok" data-t8="rdy">جاهز للاستلام</span></div><div class="muted">IMEI ••••2208 · <span data-t8="bat">استبدال البطارية</span></div></div></div>
-          <div class="prog"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div>
-          <div class="pickup">
-            <div class="pkqr" id="pkQr" aria-hidden="true"></div>
-            <div><div class="muted" data-t8="pkCode">رمز الاستلام</div><b class="pkcode" dir="ltr">4821</b><p class="muted" data-t8="pkNote"></p></div>
-          </div>
-          <div class="pkwar" id="pkWar"></div>
-          <div class="btns"><a class="b" href="tel:3075"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-t8="pkCall">اتصل بالنقطة</span></a><a class="b gray" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Bou+Saada+M%27Sila+Algeria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7.5 3L14 21z"/></svg><span data-t8="pkMap">الاتجاهات</span></a></div>
-          <ol class="tl" id="tl-SAV-24816"></ol>
-          <ol class="tl" id="tl-SAV-24818"></ol>
-        </div>
-        <div class="hint"><span data-t="trTry">أرقام تجريبية:</span> <button class="linkbtn" data-demo="SAV-24817">SAV-24817</button> <button class="linkbtn" data-demo="SAV-24818">SAV-24818</button> <button class="linkbtn" data-demo="SAV-24816">SAV-24816</button></div>
+        <div class="hint"><span data-t="trTry">أرقام تجريبية:</span> <button class="linkbtn" data-demo="SAV-24817">SAV-24817</button> <button class="linkbtn" data-demo="SAV-24818">SAV-24818</button> <button class="linkbtn" data-demo="SAV-24816">SAV-24816</button> <button class="linkbtn" data-demo="SAV-24811">SAV-24811</button></div>
       </section>
 </div>
 <div class="col">
@@ -767,6 +764,10 @@ html[dir="ltr"] .appbar .bk svg{transform:scaleX(-1)}
           <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
           <div><h3 data-t="bookT">احجز موعدًا</h3><div class="muted" data-t="bookD">تجنّب الانتظار في النقطة</div></div>
         </div>
+        <div class="two" style="margin:0 0 4px">
+          <select id="bkModel" data-t9a="model"></select>
+          <select id="bkIssue" data-t9a="issue"></select>
+        </div>
         <div class="slots" id="dates"></div>
         <div class="slots" id="times"></div>
         <div class="two">
@@ -877,6 +878,7 @@ html[dir="ltr"] .appbar .bk svg{transform:scaleX(-1)}
   <img src="data:image/png;base64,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" alt="Condor">
   <p data-t="foot">هاتفك في أيدٍ أمينة، في كل أنحاء الجزائر</p>
   <small>© 2026 Khadamaty SPA · Condor Mobile</small>
+  <a class="stafflink" href="staff.html" data-t9="staff">فضاء المركز</a>
 </footer>
 <a class="wa" href="https://wa.me/213560000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3142,6 +3144,7 @@ var qrcode = function() {
 }();
 
 </script>
+<script src="store.js"></script>
 <script>
 const U='https://condormobile.dz/wp-content/uploads/';
 const PH={pro:U+'2026/01/nova-80-pro-thegem-product-justified-portrait-l.webp',n80:U+'2026/01/nova-80-1-thegem-product-justified-portrait-l.webp',n80i:U+'2026/01/nova-80i-thegem-product-justified-portrait-l.webp',n80a:U+'2026/01/nova-80a-1-thegem-product-justified-portrait-l.webp',gt:U+'2026/01/GT-80-PRO-copie.webp',p80:U+'2026/01/80-PRO-copie-1.webp',air:U+'2026/09/80-air-gold.webp',n70p:U+'2022/03/Nova-70-pro-thegem-product-justified-portrait-l.webp',pad:U+'2026/06/pad10-black-1.webp'};
@@ -3158,7 +3161,7 @@ const I={
   stockT:'المتوفر في هذه النقطة',parts:'قطع الغيار',phones:'هواتف للبيع',in:'متوفر',low:'كمية محدودة',out:'نفد',
   mapT:'الموقع والنقاط القريبة',openMap:'فتح في خرائط جوجل',km:'كم',revT:'آراء الزبائن',r1:'غيّروا شاشة Nova 80 Pro في يومين فقط، والخدمة ممتازة.',r2:'التتبع بالرسائل مريح جدًا، عرفت متى أستلم هاتفي.',
   showT:'هواتف كوندور المتوفرة',showD:'اسأل عنها في النقطة أو احجزها مسبقًا',reserve:'احجز',reserved:'سيتصل بك فريق النقطة',
-  demo:'نسخة تجريبية v8 · العنوان والهاتف والتذاكر والأسعار وأرقام IMEI والتقييمات بيانات وهمية',foot:'هاتفك في أيدٍ أمينة، في كل أنحاء الجزائر',
+  demo:'نسخة تجريبية v9 · العنوان والهاتف والتذاكر والأسعار وأرقام IMEI والتقييمات بيانات وهمية',foot:'هاتفك في أيدٍ أمينة، في كل أنحاء الجزائر',
   days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],sdays:['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت']},
  fr:{badge:'Point SAV officiel',title1:'Votre point',title2:'de réparation',office:'Centre',st1:'1 240 avis',st2v:'48 h',st2:'Délai moyen',st3:'Pièces d’origine',
   w1:'Garantie 3 mois',w1d:'sur chaque pièce remplacée',w2:'Pièces d’origine',w2d:'directement de Condor',w3:'Techniciens agréés',w3d:'formés aux produits Condor',w4:'Alertes SMS',w4d:'à chaque étape',
@@ -3178,12 +3181,11 @@ const I={
 let L='ar';const T=k=>I[L][k];const $=id=>document.getElementById(id);
 const models=[['Nova 80 Pro',PH.pro,1],['GT 80 PRO',PH.gt,1.25],['80 PRO',PH.p80,1.15],['80 Air 5G',PH.air,1.35],['Nova 80',PH.n80,.9],['Nova 80i',PH.n80i,.75],['Nova 80A',PH.n80a,.7],['Nova 70 Pro',PH.n70p,.85],['Pad 10',PH.pad,1.1]];
 const issueBase=[[6500,9500,'24–48 h'],[2800,3800,'1–2 h'],[1500,2200,'2–4 h'],[3500,5200,'24 h'],[2500,3500,'24 h'],[0,1000,'1 h']];
-const stock={part:[['شاشة Nova 80 Pro','Écran Nova 80 Pro',12,PH.pro],['بطارية Nova 80','Batterie Nova 80',3,PH.n80],['منفذ شحن Type-C','Connecteur Type-C',0],['كاميرا خلفية GT 80 PRO','Caméra GT 80 PRO',6,PH.gt]],
- phone:[['Condor Nova 80 Pro','Condor Nova 80 Pro',8,PH.pro],['Condor GT 80 PRO','Condor GT 80 PRO',2,PH.gt],['Condor 80 Air 5G','Condor 80 Air 5G',0,PH.air]]};
+const stock={phone:[['Condor Nova 80 Pro','Condor Nova 80 Pro',8,PH.pro],['Condor GT 80 PRO','Condor GT 80 PRO',2,PH.gt],['Condor 80 Air 5G','Condor 80 Air 5G',0,PH.air]]};
 const near=[['Bou Saada · TUT','بوسعادة',0,1],["M'Sila · MSL",'المسيلة',68,1],['Biskra · BSK','بسكرة',145,1],['Bordj Bou Arreridj · BBA','برج بوعريريج (المركز الرئيسي)',170,1]];
 let sTab='part',tab='sav',selDate=null,selTime=null;
 const fmt=n=>n.toLocaleString(L==='ar'?'fr-DZ':'fr-DZ');
-function renderStock(){$('stock').innerHTML=stock[sTab].map(([a,f,q,im])=>`<div class="kv"><span class="pname">${im?`<img class="thumb" src="${im}" alt="" onerror="this.remove()">`:''}<span>${L==='ar'?a:f}</span></span><span class="chip ${q===0?'c-b':q<5?'c-w':'c-ok'}">${q===0?T('out'):q<5?T('low')+' · '+q:T('in')}</span></div>`).join('')}
+function renderStock(){const rows=sTab==='part'?KS.load().parts.map(p=>[p.ar,p.fr,p.q,p.m===null?null:models[p.m][1]]):stock.phone;$('stock').innerHTML=rows.map(([a,f,q,im])=>`<div class="kv"><span class="pname">${im?`<img class="thumb" src="${im}" alt="" onerror="this.remove()">`:''}<span>${KS.esc(L==='ar'?a:f)}</span></span><span class="chip ${q===0?'c-b':q<5?'c-w':'c-ok'}">${q===0?T('out'):q<5?T('low')+' · '+q:T('in')}</span></div>`).join('')}
 function renderEst(){const em=$('eModel'),ei=$('eIssue');const mv=em.value||'0',iv=ei.value||'0';em.innerHTML=models.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');ei.innerHTML=T('issues').map((x,i)=>`<option value="${i}">${x}</option>`).join('');em.value=mv;ei.value=iv;calc()}
 function calc(){const m=models[+$('eModel').value][2],b=issueBase[+$('eIssue').value];const r=v=>Math.round(v*m/100)*100;$('ePrice').textContent=b[0]===0?`0 – ${fmt(b[1])} ${T('dz')}`:`${fmt(r(b[0]))} – ${fmt(r(b[1]))} ${T('dz')}`;$('eTime').textContent=`${T('days_')}: ${b[2]}`}
 function renderRail(){$('rail').innerHTML=models.map(m=>`<div class="phone"><div class="ph"><img src="${m[1]}" alt="Condor ${m[0]}" loading="lazy" onerror="this.parentNode.innerHTML='<svg viewBox=&quot;0 0 24 24&quot; style=&quot;width:60px;height:60px;color:#9db4dc&quot;><rect x=&quot;7&quot; y=&quot;2&quot; width=&quot;10&quot; height=&quot;20&quot; rx=&quot;2&quot;/></svg>'"></div><b>Condor ${m[0]}</b><small>${T('in')}</small><div style="margin-top:10px"><button class="b" data-res="${m[0]}" style="width:100%;justify-content:center">${T('reserve')}</button></div></div>`).join('')}
@@ -3197,7 +3199,7 @@ function hours(){const now=algNow(),d=now.getDay(),mins=now.getHours()*60+now.ge
 function renderBook(){const base=algNow();const ds=[];let dt=new Date(base);const nowM=base.getHours()*60+base.getMinutes();if(nowM>=15*60+30)dt.setDate(dt.getDate()+1);while(ds.length<6){if(dt.getDay()!==5)ds.push(new Date(dt));dt.setDate(dt.getDate()+1)}
   if(!selDate)selDate=ds[0].toDateString();
   $('dates').innerHTML=ds.map(x=>`<button class="slot ${x.toDateString()===selDate?'on':''}" data-d="${x.toDateString()}"><small>${T('sdays')[x.getDay()]}</small><b>${x.getDate()}</b></button>`).join('');
-  const sd=new Date(selDate),seed=sd.getDate()*7+sd.getMonth()*3,isToday=sd.toDateString()===base.toDateString();const all0=['08:30','09:30','10:00','11:00','13:30','14:30','15:30','16:00'];const busy=all0.filter((t,i)=>(seed+i*5)%7<2||(isToday&&(+t.slice(0,2))*60+(+t.slice(3))<=nowM+30));if(busy.includes(selTime))selTime=null;const ts=['08:30','09:30','10:00','11:00','13:30','14:30','15:30','16:00'];
+  const sd=new Date(selDate),seed=sd.getDate()*7+sd.getMonth()*3,isToday=sd.toDateString()===base.toDateString();const all0=['08:30','09:30','10:00','11:00','13:30','14:30','15:30','16:00'];const busy=all0.filter((t,i)=>(seed+i*5)%7<2||KS.taken(new Date(sd).setHours(+t.slice(0,2),+t.slice(3),0,0))||(isToday&&(+t.slice(0,2))*60+(+t.slice(3))<=nowM+30));if(busy.includes(selTime))selTime=null;const ts=['08:30','09:30','10:00','11:00','13:30','14:30','15:30','16:00'];
   $('times').innerHTML=ts.map(t=>`<button class="slot ${t===selTime?'on':''}" data-t2="${t}" ${busy.includes(t)?'disabled':''}><b style="font-size:14px">${t}</b></button>`).join('')}
 function apply(){const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>{const v=I[L][e.dataset.t];if(typeof v==='string')e.textContent=v});document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));hours();renderStock();renderEst();renderRail();renderNear();renderBook();if(window.applyV5)applyV5()}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
@@ -3207,9 +3209,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   else if(t.dataset.d){selDate=t.dataset.d;renderBook()}
   else if(t.dataset.t2){selTime=t.dataset.t2;renderBook()}
   else if(t.dataset.res){toast(T('reserved'))}
-  else if(t.id==='goBtn'){document.querySelectorAll('.res').forEach(r=>r.classList.remove('show'));$(tab==='sav'?($('q').value.trim().toUpperCase()==='SAV-24818'?'rQuote':'rSav'):'rWar').classList.add('show')}
-  else if(t.id==='copyBtn'){try{navigator.clipboard.writeText("Bou Saada, 28000 M'Sila, Algérie").catch(()=>{})}catch(_){}toast(T('copied'))}
-  else if(t.id==='bookBtn'){if(!selTime||!$('bName').value.trim()||!$('bPhone').value.trim()){toast(T('needAll'));return}const d=new Date(selDate);const code='RDV-'+Math.floor(1000+Math.random()*9000);$('bookOk').textContent=T('booked')(`${T('days')[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`,selTime,code);$('bookOk').classList.add('show');showTicket(code)}
+  else if(t.id==='goBtn'){document.querySelectorAll('.res').forEach(r=>r.classList.remove('show'));$('rWar').classList.add('show')}
+  else if(t.id==='copyBtn'){try{navigator.clipboard.writeText("Centre-ville, Bou Saâda, wilaya de Bou Saâda (68), Algérie").catch(()=>{})}catch(_){}toast(T('copied'))}
+  else if(t.id==='bookBtn'){if(!selTime||!$('bName').value.trim()||!$('bPhone').value.trim()){toast(T('needAll'));return}const d=new Date(selDate);const [hh,mm]=selTime.split(':');d.setHours(+hh,+mm,0,0);
+    const r=KS.addReq({kind:'rdv',name:$('bName').value.trim(),phone:$('bPhone').value.trim(),model:+$('bkModel').value,iss:+$('bkIssue').value,when:d.getTime()});
+    if(r.err){toast(t9('taken'));selTime=null;renderBook();return}
+    $('bookOk').textContent=T('booked')(`${T('days')[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`,selTime,r.id);$('bookOk').classList.add('show');showTicket(r.id);renderMine();selTime=null;renderBook()}
   else if(t.id==='prev'||t.id==='next'){const r=$('rail');const dir=(t.id==='next'?1:-1)*(L==='ar'?-1:1);r.scrollBy({left:dir*220,behavior:'smooth'})}
 });
 $('eModel').addEventListener('change',calc);$('eIssue').addEventListener('change',calc);
@@ -3235,7 +3240,6 @@ Object.assign(I.ar,{newTag:'جديد',qa1:'تتبّع الإصلاح',qa2:'فح�
  shT:'استلام وتوصيل من منزلك',shD:'لا نقطة قريبة منك؟ نأخذ الهاتف ونعيده إليك',shFee:'تكلفة النقل ذهابًا وإيابًا',shFeeD:'مجانًا إذا كان الهاتف تحت الضمان',shGo:'اطلب الاستلام',
  shSteps:[['اطلب الاستلام هنا','تصلك رسالة SMS برقم الطلب'],['يأتي الموزّع إلى بابك','خلال 24 إلى 48 ساعة، في علبة محمية'],['الإصلاح في المركز المعتمد','تتبّعه برقم الطلب وتوافق على السعر'],['نعيد الهاتف إليك','الدفع عند الاستلام']],
  shOk:c=>`تم تسجيل طلبك رقم ${c}. سيتصل بك الموزّع خلال 24 ساعة لتحديد موعد الاستلام.`,
- wil:['01 أدرار','05 باتنة','06 بجاية','07 بسكرة','09 البليدة','10 البويرة','15 تيزي وزو','16 الجزائر','17 الجلفة','19 سطيف','23 عنابة','25 قسنطينة','28 المسيلة','30 ورقلة','31 وهران','34 برج بوعريريج','39 الوادي','47 غرداية'],
  swT:'تحديثات النظام',swD:'آخر إصدار متاح لهاتفك وما الجديد فيه',swHow:'للتحديث: الإعدادات ← النظام ← تحديث النظام. اشحن البطارية فوق 50% واتصل بشبكة Wi-Fi.',swLast:'آخر إصدار',swSec:'تصحيح أمني',swSize:'الحجم',
  swNotes:['تحسين استهلاك البطارية','تصحيحات أمنية من Google','تحسين جودة الكاميرا في الإضاءة المنخفضة','إصلاح مشاكل الاتصال بالبلوتوث'],
  prT:'جهّز هاتفك قبل الإصلاح',prD:'احمِ بياناتك وسرّع الاستلام',
@@ -3269,7 +3273,6 @@ Object.assign(I.fr,{newTag:'Nouveau',qa1:'Suivi réparation',qa2:'Vérifier gara
  shT:'Collecte et livraison à domicile',shD:'Pas de point proche ? On récupère et on vous le rend',shFee:'Transport aller-retour',shFeeD:'Gratuit si le téléphone est sous garantie',shGo:'Demander la collecte',
  shSteps:[['Demandez la collecte ici','Un SMS vous donne le numéro'],['Le livreur passe chez vous','Sous 24 à 48 h, dans une boîte protégée'],['Réparation au centre agréé','Suivi et accord du devis en ligne'],['Retour chez vous','Paiement à la livraison']],
  shOk:c=>`Demande ${c} enregistrée. Le livreur vous appellera sous 24 h.`,
- wil:['01 Adrar','05 Batna','06 Béjaïa','07 Biskra','09 Blida','10 Bouira','15 Tizi Ouzou','16 Alger','17 Djelfa','19 Sétif','23 Annaba','25 Constantine',"28 M'Sila",'30 Ouargla','31 Oran','34 Bordj Bou Arreridj','39 El Oued','47 Ghardaïa'],
  swT:'Mises à jour système',swD:'Dernière version disponible et nouveautés',swHow:'Pour mettre à jour : Paramètres → Système → Mise à jour. Batterie > 50 % et Wi-Fi.',swLast:'Dernière version',swSec:'Correctif de sécurité',swSize:'Taille',
  swNotes:['Autonomie optimisée','Correctifs de sécurité Google','Photo de nuit améliorée','Corrections Bluetooth'],
  prT:'Préparez votre téléphone',prD:'Protégez vos données, gagnez du temps',
@@ -3288,7 +3291,6 @@ Object.assign(I.fr,{newTag:'Nouveau',qa1:'Suivi réparation',qa2:'Vérifier gara
 const IC_OK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>';
 const partBase=[[7500,'24–48 h'],[3200,'1 h'],[1800,'2 h'],[4200,'24 h'],[2200,'24 h'],[2800,'24 h'],[1500,'2 h'],[3500,'48 h']];
 const swData=[['V2.4.1','2026-11-18','01/11/2026','612 MB',15],['V1.9.0','2026-11-02','01/10/2026','540 MB',15],['V1.8.3','2026-10-27','01/10/2026','498 MB',15],['V1.3.2','2026-11-25','01/11/2026','701 MB',16],['V2.2.0','2026-10-14','01/10/2026','455 MB',15],['V2.1.5','2026-09-30','01/09/2026','430 MB',14],['V2.1.2','2026-09-30','01/09/2026','410 MB',14],['V4.0.7','2026-08-12','01/08/2026','380 MB',14],['V1.5.0','2026-10-05','01/10/2026','520 MB',15]];
-const wilFee=[900,500,500,400,500,500,600,500,400,400,600,500,0,800,700,400,800,700];
 let sym=null,prepState=[];
 const R=n=>Math.round(n/100)*100;
 const fmtD=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
@@ -3328,9 +3330,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('touchOv').classL
 
 function renderParts(){selFill('ppModel',models.map(m=>'Condor '+m[0]));const m=models[+$('ppModel').value][2];
   $('ppList').innerHTML=T('pparts').map((p,i)=>`<div class="kv"><span>${p}<small>${T('ppTime')}: ${partBase[i][1]}</small></span><b>${fmt(R(partBase[i][0]*m))} ${T('dz')}</b></div>`).join('')}
-function renderShip(){$('shipSteps').innerHTML=T('shSteps').map(([a,b],i)=>`<li class="${i===0?'n':''}"><i></i><span><b>${a}</b> · ${b}</span></li>`).join('');
-  const el=$('shWil');const v=el.value||'12';el.innerHTML=T('wil').map((x,i)=>`<option value="${i}">${x}</option>`).join('');el.value=v;selFill('shModel',models.map(m=>'Condor '+m[0]));shipFee()}
-function shipFee(){const f=wilFee[+$('shWil').value];$('shPrice').textContent=f===0?(L==='ar'?'مجانًا':'Gratuit'):`${fmt(f)} ${T('dz')}`}
+function renderShip(){$('shipSteps').innerHTML=T('shSteps').map(([a,b],i)=>`<li class="${i===0?'n':''}"><i></i><span><b>${a}</b>${b}</span></li>`).join('');
+  const el=$('shWil');const v=el.value||'68';el.innerHTML=KS.WILAYAS.map((w,i)=>`<option value="${i+1}">${String(i+1).padStart(2,'0')} ${w[L==='ar'?0:1]}</option>`).join('');el.value=v;selFill('shModel',models.map(m=>'Condor '+m[0]));shipFee()}
+function shipFee(){const f=KS.fee(+$('shWil').value);$('shPrice').textContent=f===0?(L==='ar'?'مجانًا':'Gratuit'):`${fmt(f)} ${T('dz')}`}
 function renderSw(){selFill('swModel',models.map(m=>'Condor '+m[0]));const i=+$('swModel').value,s=swData[i];
   $('swBox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div style="font-size:12px;opacity:.8">${T('swLast')}</div><span class="v">Android ${s[4]} · ${s[0]}</span></div><span class="chip" style="background:rgba(255,255,255,.18);color:#fff">${s[1].split('-').reverse().join('/')}</span></div><div class="meta"><span>${T('swSec')}: ${s[2]}</span><span>${T('swSize')}: ${s[3]}</span></div><ul>${T('swNotes').map(x=>`<li>${x}</li>`).join('')}</ul>`}
 function renderPrep(){const items=T('prep');if(prepState.length!==items.length)prepState=items.map(()=>false);
@@ -3343,11 +3345,11 @@ function showTicket(code){const d=new Date(selDate);lastTicket={code,d,t:selTime
 function drawTicket(){if(!lastTicket)return;const {code,d,t}=lastTicket;const tk=$('ticket');
   tk.innerHTML=`<div class="qr">${qrSvgStr(`CONDOR-SAV|${code}|TUT|${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()} ${t}`)}</div><div style="min-width:0"><div class="kicker">${T('tkT')}</div><span class="code">${code}</span><div class="muted">${T('days')[d.getDay()]} ${d.getDate()}/${d.getMonth()+1} · <span dir="ltr">${t}</span> · Bou Saada</div><div class="muted" style="font-size:12px;margin-top:4px">${T('tkD')}</div><button class="linkbtn" id="icsBtn" style="margin-top:6px">${T('tkSave')}</button></div>`;tk.classList.add('show')}
 function ics(){if(!lastTicket)return;const {code,d,t}=lastTicket;const [hh,mm]=t.split(':');const p=n=>String(n).padStart(2,'0');const s=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${hh}${mm}00`;
-  const body=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Khadamaty//SAV//FR\r\nBEGIN:VEVENT\r\nUID:${code}@khadamaty\r\nDTSTART;TZID=Africa/Algiers:${s}\r\nDURATION:PT30M\r\nSUMMARY:SAV Condor · ${code}\r\nLOCATION:Bou Saada\\, M'Sila\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+  const body=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Khadamaty//SAV//FR\r\nBEGIN:VEVENT\r\nUID:${code}@khadamaty\r\nDTSTART;TZID=Africa/Algiers:${s}\r\nDURATION:PT30M\r\nSUMMARY:SAV Condor · ${code}\r\nLOCATION:Bou Saada\r\nEND:VEVENT\r\nEND:VCALENDAR`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download=code+'.ics';a.click()}
 /* chat */
 function bubble(t,me){const b=document.createElement('div');b.className='msgb'+(me?' me':'');b.textContent=t;$('chatBody').appendChild(b);$('chatBody').scrollTop=1e6;return b}
-function botReply(q){const s=q.toLowerCase();const map=[['track',/تتب|حال|اصلاح|إصلاح|sav-|suivi|répar|repar|ticket|تذكر/],['war',/ضمان|garant|imei/],['price',/سعر|ثمن|كم|شاش|prix|tarif|écran|ecran|co[uû]t/],['book',/موعد|حجز|rdv|rendez|réserv/],['hours',/ساع|وقت|مفتوح|horaire|ouvert|heure/],['human',/تقني|انسان|إنسان|واتس|whats|technicien|humain|parler|اتصل/]];
+function botReply(q){const tk=q.match(/sav[\s-]*(\d{5})/i);if(tk){setTimeout(()=>{const k=KS.get('SAV-'+tk[1]);bubble(k?t9('botSt')(k):window.t7x('notFound'))},450);return}const s=q.toLowerCase();const map=[['track',/تتب|حال|اصلاح|إصلاح|sav-|suivi|répar|repar|ticket|تذكر/],['war',/ضمان|garant|imei/],['price',/سعر|ثمن|كم|شاش|prix|tarif|écran|ecran|co[uû]t/],['book',/موعد|حجز|rdv|rendez|réserv/],['hours',/ساع|وقت|مفتوح|horaire|ouvert|heure/],['human',/تقني|انسان|إنسان|واتس|whats|technicien|humain|parler|اتصل/]];
   const hit=map.find(([,r])=>r.test(s));const k=hit?hit[0]:'none';
   setTimeout(()=>{bubble(T('botA')[k]);if(k==='human'||k==='none'){const a=document.createElement('a');a.className='b';a.style.cssText='align-self:flex-start;background:var(--wa);color:#fff;border:0';a.href='https://wa.me/213560000000';a.target='_blank';a.rel='noopener';a.textContent=T('waGo');$('chatBody').appendChild(a);$('chatBody').scrollTop=1e6}},450)}
 function renderChat(){$('chatQ').innerHTML=T('botQ').map(x=>`<button type="button" data-bq="${x}">${x}</button>`).join('');if(!$('chatBody').children.length)bubble(T('botHi'))}
@@ -3365,8 +3367,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,input')
   else if(t.dataset.pi!==undefined){prepState[+t.dataset.pi]=t.checked;prepUpd()}
   else if(t.dataset.plan!==undefined)toast(T('reserved'));
   else if(t.dataset.demo){$('q').value=t.dataset.demo;if(tab!=='sav')document.querySelector('#trTabs [data-tab="sav"]').click(),$('q').value=t.dataset.demo;$('goBtn').click()}
-  else if(t.id==='qOk'||t.id==='qNo'){$('quoteBox').innerHTML=`<b style="color:${t.id==='qOk'?'var(--ok)':'var(--ink)'}">${T(t.id==='qOk'?'qDone':'qBack')}</b>`}
-  else if(t.id==='shipBtn'){if(!$('shName').value.trim()||!$('shPhone').value.trim()){toast(T('shNeed'));return}$('shipOk').textContent=T('shOk')('EXP-'+Math.floor(10000+Math.random()*90000));$('shipOk').classList.add('show')}
+  else if(t.id==='shipBtn'){if(!$('shName').value.trim()||!$('shPhone').value.trim()){toast(T('shNeed'));return}const r=KS.addReq({kind:'exp',name:$('shName').value.trim(),phone:$('shPhone').value.trim(),model:+$('shModel').value,wil:+$('shWil').value});$('shipOk').textContent=T('shOk')(r.id);$('shipOk').classList.add('show');renderMine()}
   else if(t.id==='icsBtn')ics();
   else if(t.id==='botBtn'){$('chat').classList.toggle('show');if($('chat').classList.contains('show'))setTimeout(()=>$('chatIn').focus(),50)}
   else if(t.id==='botX')$('chat').classList.remove('show');
@@ -3567,7 +3568,7 @@ function apply7(){
 const a6=window.applyV5;window.applyV5=function(){a6&&a6();apply7()};
 
 /* ---- tracking: validation, fake latency, not-found, recent tickets ---- */
-const KNOWN={'SAV-24817':{st:'s3s',step:3,dev:'Condor Nova 80 Pro',iss:'scr',chip:'c-a'},'SAV-24818':{st:'qWait',step:2,dev:'Condor GT 80 PRO',iss:'qIssue',chip:'c-w'},'SAV-24816':{st:'rdy',step:5,dev:'Condor Nova 80',iss:'bat',chip:'c-ok',panel:'rReady'}};window.KNOWN7=KNOWN;
+window.t7x=t7;
 const RK='khd_recent';
 const getR=()=>{try{return JSON.parse(localStorage.getItem(RK))||[]}catch(e){return[]}};
 const setR=a=>{try{localStorage.setItem(RK,JSON.stringify(a.slice(0,4)))}catch(e){}};
@@ -3592,9 +3593,9 @@ $('goBtn').addEventListener('click',e=>{
   $('q').value=v;const b=$('goBtn');b.classList.add('loading');b.setAttribute('aria-busy','true');
   setTimeout(()=>{
     b.classList.remove('loading');b.removeAttribute('aria-busy');
-    if(!war&&!KNOWN[v]){err.textContent=t7('notFound');err.classList.add('show');return}
+    if(!war&&!KS.get(v)){err.textContent=t7('notFound');err.classList.add('show');return}
     if(!war){setR([v,...getR().filter(x=>x!==v)]);recent();resume()}
-    if(!war&&KNOWN[v].panel){$(KNOWN[v].panel).classList.add('show')}else{bypass=true;b.click()}if(!war&&window.renderTL)renderTL(v);
+    if(war){bypass=true;b.click()}else showTicket9(v);
     const shown=document.querySelector('.res.show');if(shown){shown.setAttribute('tabindex','-1');shown.focus({preventScroll:true})}
   },550);
 },true);
@@ -3604,10 +3605,11 @@ function recent(){
 }
 rec.addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;const sv=document.querySelector('#trTabs [data-tab="sav"]');if(!sv.classList.contains('on'))sv.click();$('q').value=b.dataset.rq;$('goBtn').click()});
 window.resume7=()=>resume();function resume(){
-  const id=getR()[0]||'SAV-24817';const k=KNOWN[id]||KNOWN['SAV-24817'];
-  $('rsT').textContent=id;const s=$('rsS');s.textContent=(window.t8&&t8(k.st))||T(k.st);s.className='chip '+k.chip;
-  $('rsD').textContent=k.dev+' · '+((window.t8&&t8(k.iss))||T(k.iss));
-  $('rsBar').firstElementChild.style.width=(k.step*20)+'%';$('rsBar').setAttribute('aria-valuenow',k.step);
+  const k=getR().map(KS.get).find(Boolean)||KS.get('SAV-24817');if(!k)return;
+  $('rsT').textContent=k.id;const s=$('rsS');s.textContent=KS.TXT[L].st[KS.stKey(k)];s.className='chip '+KS.chip(k);
+  $('rsD').textContent='Condor '+KS.MODELS[k.model][0]+' · '+KS.issues(k,L);
+  const step=Math.min(5,Math.max(1,KS.STAGES.indexOf(k.stage)));
+  $('rsBar').firstElementChild.style.width=(step*20)+'%';$('rsBar').setAttribute('aria-valuenow',step);
 }
 $('rsGo').addEventListener('click',()=>{setTimeout(()=>{$('q').value=$('rsT').textContent;$('goBtn').click()},60)});
 
@@ -3651,33 +3653,8 @@ apply7();route(false);
 const I8={"ar": {"tl_dep": "استلام الجهاز في النقطة", "tl_diag": "التشخيص", "tl_appr": "موافقتك على عرض السعر", "tl_rep": "الإصلاح", "tl_qc": "مراقبة الجودة والاختبار", "tl_ready": "جاهز للاستلام", "n_dep": "سُلّم في نقطة Bou Saada · أُرسلت رسالة SMS", "n_diag1": "شاشة معيبة · مشمول بالضمان", "n_rep1": "وصلت القطعة الأصلية والإصلاح جارٍ", "n_diag2": "منفذ الشحن والبطارية · خارج الضمان", "n_appr": "بانتظار ردّك على عرض السعر", "n_appr_ok": "وافقت على العرض · بدأ الإصلاح", "n_diag3": "البطارية ضعيفة · مشمول بالضمان", "n_ready": "أُرسلت رسالة SMS · يمكنك المرور لاستلامه", "est": "متوقع", "rdy": "جاهز للاستلام", "bat": "استبدال البطارية", "pkCode": "رمز الاستلام", "pkNote": "قدّم هذا الرمز مع بطاقة التعريف عند الاستلام. نحتفظ بهاتفك 30 يومًا.", "pkWar": "البطارية الجديدة مضمونة 3 أشهر، حتى ", "pkCall": "اتصل بالنقطة", "pkMap": "الاتجاهات", "left": "متبقٍ {n} يومًا", "expired": "انتهى الضمان", "fdNo": "لا توجد نقطة تطابق بحثك", "fdNoD": "جرّب اسم مدينة أخرى أو اختر «كل الولايات»، أو اتصل بالرقم الأخضر 3075.", "fdReset": "مسح البحث", "tlH": "مراحل الإصلاح"}, "fr": {"tl_dep": "Dépôt au point de service", "tl_diag": "Diagnostic", "tl_appr": "Votre accord sur le devis", "tl_rep": "Réparation", "tl_qc": "Contrôle qualité et tests", "tl_ready": "Prêt à retirer", "n_dep": "Déposé au point Bou Saada · SMS envoyé", "n_diag1": "Écran défectueux · pris en charge par la garantie", "n_rep1": "Pièce d'origine reçue, réparation en cours", "n_diag2": "Connecteur de charge et batterie · hors garantie", "n_appr": "En attente de votre réponse au devis", "n_appr_ok": "Devis accepté · réparation lancée", "n_diag3": "Batterie usée · prise en charge par la garantie", "n_ready": "SMS envoyé · vous pouvez passer le récupérer", "est": "prévu", "rdy": "Prêt à retirer", "bat": "Remplacement de batterie", "pkCode": "Code de retrait", "pkNote": "Présentez ce code avec votre pièce d'identité. Nous gardons votre téléphone 30 jours.", "pkWar": "Nouvelle batterie garantie 3 mois, jusqu'au ", "pkCall": "Appeler le point", "pkMap": "Itinéraire", "left": "{n} jours restants", "expired": "Garantie expirée", "fdNo": "Aucun point ne correspond à votre recherche", "fdNoD": "Essayez une autre ville ou « Toutes les wilayas », ou appelez le numéro vert 3075.", "fdReset": "Effacer la recherche", "tlH": "Étapes de la réparation"}};
 window.t8=k=>(I8[L]&&I8[L][k])||'';
 const now=()=>algNow();
-const day=(n,h,m)=>{const d=now();d.setDate(d.getDate()+n);if(d.getDay()===5)d.setDate(d.getDate()+(n<0?-1:1));d.setHours(h,m,0,0);return d};
 const p2=n=>String(n).padStart(2,'0');
-const fd=d=>`${T('sdays')[d.getDay()]} ${p2(d.getDate())}/${p2(d.getMonth()+1)}`;
-const ft=d=>`${fd(d)} · ${p2(d.getHours())}:${p2(d.getMinutes())}`;
 const full=d=>`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`;
-const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
-let approved=false;
-function steps(id){
-  if(id==='SAV-24817')return[
-    ['d','tl_dep',day(-3,10,12),'n_dep'],['d','tl_diag',day(-2,14,40),'n_diag1'],['n','tl_rep',day(-1,9,5),'n_rep1'],['','tl_qc',null,''],['','tl_ready',day(1,15,0),'',1]];
-  if(id==='SAV-24818')return approved?[
-    ['d','tl_dep',day(-1,16,20),'n_dep'],['d','tl_diag',day(0,11,20),'n_diag2'],['d','tl_appr',now(),'n_appr_ok'],['n','tl_rep',null,''],['','tl_qc',null,''],['','tl_ready',day(2,15,0),'',1]]:[
-    ['d','tl_dep',day(-1,16,20),'n_dep'],['d','tl_diag',day(0,11,20),'n_diag2'],['w','tl_appr',null,'n_appr'],['','tl_rep',null,''],['','tl_ready',null,'']];
-  if(id==='SAV-24816')return[
-    ['d','tl_dep',day(-4,9,30),'n_dep'],['d','tl_diag',day(-4,11,0),'n_diag3'],['d','tl_rep',day(-2,13,45),''],['d','tl_qc',day(-1,10,15),''],['d','tl_ready',day(-1,10,20),'n_ready']];
-  return[];
-}
-window.renderTL=function(id){
-  const ol=document.getElementById('tl-'+id);if(!ol)return;
-  ol.setAttribute('aria-label',t8('tlH'));
-  ol.innerHTML=steps(id).map(([s,l,d,n,est])=>`<li class="${s}"${s==='n'||s==='w'?' aria-current="step"':''}><span class="dot">${s==='d'?CHK:''}</span><div><b>${t8(l)}</b>${d?`<time>${est?t8('est')+' · '+fd(d):ft(d)}</time>`:''}${n?`<span class="tn">${t8(n)}</span>`:''}</div></li>`).join('');
-  if(id==='SAV-24816'){
-    const q=$('pkQr');if(q&&!q.innerHTML&&window.qrSvgStr)q.innerHTML=qrSvgStr('KHADAMATY|SAV-24816|4821');
-    const w=day(-1,10,20);w.setMonth(w.getMonth()+3);$('pkWar').textContent=t8('pkWar')+full(w);
-  }
-};
-document.addEventListener('click',e=>{const t=e.target.closest('#qOk');if(t&&t.id==='qOk'){approved=true;Object.assign(window.KNOWN7['SAV-24818'],{st:'s3s',step:3,chip:'c-a'});setTimeout(()=>{renderTL('SAV-24818');window.resume7&&resume7()},0)}});
 function war(){
   const buy=now();buy.setDate(buy.getDate()-268);const end=new Date(buy);end.setFullYear(end.getFullYear()+1);
   const left=Math.ceil((end-now())/864e5);
@@ -3701,13 +3678,103 @@ const sc=()=>{const on=document.body.dataset.view!=='home'&&scrollY>170;bar.clas
 addEventListener('scroll',sc,{passive:true});addEventListener('hashchange',()=>setTimeout(sc,50));
 function apply8(){
   document.querySelectorAll('[data-t8]').forEach(e=>e.textContent=t8(e.dataset.t8));
-  ['SAV-24817','SAV-24818','SAV-24816'].forEach(renderTL);war();
+  war();
   const fe=fl.querySelector('.fdempty');if(fe){fe.remove();empty()}sc();
 }
 const a7=window.applyV5;window.applyV5=function(){a7&&a7();apply8()};
 apply8();
 /* resume card might have been drawn before t8 existed */
 window.resume7&&resume7();
+})();
+</script>
+
+<script>
+/* v9: tickets, requests and stock come from store.js and stay in step with staff.html */
+(function(){
+const I9={
+ar:{mineT:'طلباتي',staff:'فضاء المركز',model:'الموديل',issue:'العطل',taken:'هذا الوقت حُجز للتو. اختر وقتًا آخر',
+ tl:{dep:'استلام الجهاز في النقطة',diag:'التشخيص',appr:'موافقتك على عرض السعر',rep:'الإصلاح',qc:'مراقبة الجودة والاختبار',ready:'جاهز للاستلام',out:'استلمت هاتفك'},
+ war:'مشمول بالضمان',nowar:'خارج الضمان',wait:'بانتظار ردّك على عرض السعر',ok:'وافقت على العرض، ويبدأ الإصلاح قريبًا',no:'رفضت العرض',back:'يمكنك استرجاع هاتفك دون مقابل',go:'يمكنك المرور لاستلامه',tlH:'مراحل الإصلاح',
+ est:'الجاهزية المتوقعة',over:'تأخرنا عن الموعد المتوقع. نعتذر، ويمكنك الاتصال بنا على 3075',
+ pw:'القطعة المستبدلة مضمونة 3 أشهر، حتى ',qHead:'الهاتف خارج الضمان. عرض السعر بعد التشخيص:',tot:'المجموع (قطع + يد عاملة)',
+ rT:'كيف كانت الخدمة؟',rPh:'ملاحظة (اختياري)',rGo:'أرسل التقييم',rNeed:'اختر عدد النجوم أولًا',rOk:'شكرًا على تقييمك',star:n=>`${n} من 5`,
+ rdv:'موعد في النقطة',exp:'استلام من المنزل',s:{new:'مُسجَّل',done:'تم فتح تذكرة',cancel:'ملغى'},cancel:'إلغاء الطلب',sure:'اضغط مرة ثانية لتأكيد الإلغاء',cancelled:'أُلغي الطلب',track:'تتبّع',
+ upd:(id,s)=>`تحديث ${id}: ${s}`,botSt:t=>`التذكرة ${t.id}: ${KS.TXT.ar.st[KS.stKey(t)]}.`+(['ready','out'].includes(t.stage)?'':` الجاهزية المتوقعة ${KS.fmtDate(t.est)}.`)},
+fr:{mineT:'Mes demandes',staff:'Espace centre',model:'Modèle',issue:'Panne',taken:"Ce créneau vient d'être réservé. Choisissez-en un autre",
+ tl:{dep:'Dépôt au point de service',diag:'Diagnostic',appr:'Votre accord sur le devis',rep:'Réparation',qc:'Contrôle qualité et tests',ready:'Prêt à retirer',out:'Téléphone récupéré'},
+ war:'Sous garantie',nowar:'Hors garantie',wait:'En attente de votre réponse au devis',ok:'Devis accepté, la réparation va commencer',no:'Devis refusé',back:'Vous pouvez récupérer votre téléphone sans frais',go:'Vous pouvez passer le récupérer',tlH:'Étapes de la réparation',
+ est:'Prêt prévu le',over:"Nous avons dépassé la date prévue. Toutes nos excuses, appelez-nous au 3075",
+ pw:"Pièce remplacée garantie 3 mois, jusqu'au ",qHead:'Hors garantie. Devis après diagnostic :',tot:"Total (pièces + main-d'œuvre)",
+ rT:'Comment était le service ?',rPh:'Commentaire (facultatif)',rGo:"Envoyer l'avis",rNeed:"Choisissez d'abord le nombre d'étoiles",rOk:'Merci pour votre avis',star:n=>`${n} sur 5`,
+ rdv:'Rendez-vous au point',exp:'Collecte à domicile',s:{new:'Enregistrée',done:'Ticket ouvert',cancel:'Annulée'},cancel:'Annuler la demande',sure:'Appuyez encore pour confirmer',cancelled:'Demande annulée',track:'Suivre',
+ upd:(id,s)=>`${id} : ${s}`,botSt:t=>`Ticket ${t.id} : ${KS.TXT.fr.st[KS.stKey(t)]}.`+(['ready','out'].includes(t.stage)?'':` Prêt prévu le ${KS.fmtDate(t.est)}.`)}};
+const t9=window.t9=k=>I9[L][k];
+const E=KS.esc,CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+let openId=null,stars=0;
+
+function timeline(t){
+  const cur=KS.STAGES.indexOf(t.stage),refused=t.qs==='no';
+  const path=KS.STAGES.filter(s=>(s!=='appr'||t.quote)&&!(refused&&(s==='rep'||s==='qc'))&&(s!=='out'||t.stage==='out'));
+  return path.map(s=>{
+    const i=KS.STAGES.indexOf(s);let c='',time='',n='';
+    if(i<cur||s==='dep'||(s===t.stage&&(s==='ready'||s==='out')))c='d';
+    else if(i===cur)c=s==='appr'?(t.qs==='ok'?'d':'w'):'n';
+    if(c&&t.hist[s])time=KS.fmtTime(s==='appr'&&t.okAt?t.okAt:t.hist[s]);
+    if(s==='diag'&&c==='d')n=KS.issues(t,L)+' · '+t9(t.war?'war':'nowar');
+    if(s==='appr'&&c)n=t9(t.qs);
+    if(s==='ready'&&t.stage==='ready')n=t9(refused?'back':'go');
+    return `<li class="${c}"${c==='n'||c==='w'?' aria-current="step"':''}><span class="dot">${c==='d'?CHK:''}</span><div><b>${t9('tl')[s]}</b>${time?`<time><bdi dir="ltr">${time}</bdi></time>`:''}${n?`<span class="tn">${n}</span>`:''}</div></li>`}).join('');
+}
+function panel(t){
+  const m=models[t.model],refused=t.qs==='no',da=n=>`<b>${fmt(n)} ${T('dz')}</b>`;
+  let h=`<div class="devhead"><img src="${m[1]}" alt="" onerror="this.remove()"><div style="flex:1;min-width:0"><div class="devtop"><b>Condor ${m[0]}</b><span class="chip ${KS.chip(t)}">${KS.TXT[L].st[KS.stKey(t)]}</span></div><div class="muted">${t.imei?`<bdi dir="ltr">IMEI ••••${E(t.imei.slice(-4))}</bdi> · `:''}${KS.issues(t,L)}</div></div></div>`;
+  if(!['ready','out'].includes(t.stage))h+=KS.late(t)?`<div class="estline over">${t9('over')}</div>`:`<div class="estline"><span class="muted">${t9('est')}</span><b dir="ltr">${KS.fmtDate(t.est)}</b></div>`;
+  if(t.stage==='appr'&&t.qs==='wait')h+=`<div class="quote"><div class="muted">${t9('qHead')}</div>${t.quote.map(l=>`<div class="kv"><span>${KS.TXT[L].iss[l.i]}</span>${da(l.a)}</div>`).join('')}<div class="kv"><span>${t9('tot')}</span>${da(KS.total(t))}</div><div class="btns"><button class="b yes" data-ans="1">${T('qAccept')}</button><button class="b gray" data-ans="0">${T('qRefuse')}</button></div></div>`;
+  if(t.stage==='ready'){h+=`<div class="pickup"><div class="pkqr" aria-hidden="true">${qrSvgStr(`KHADAMATY|${t.id}|${t.code}`)}</div><div><div class="muted">${t8('pkCode')}</div><b class="pkcode" dir="ltr">${E(t.code)}</b><p class="muted">${t8('pkNote')}</p></div></div>`;
+    h+=`<div class="btns"><a class="b" href="tel:3075">${t8('pkCall')}</a><a class="b gray" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Bou+Saada+Algeria">${t8('pkMap')}</a></div>`}
+  if((t.stage==='ready'||t.stage==='out')&&!refused&&t.hist.ready&&!(t.iss.length===1&&t.iss[0]===5)){const w=new Date(t.hist.ready);w.setMonth(w.getMonth()+3);h+=`<div class="pkwar">${t9('pw')}<bdi dir="ltr">${KS.fmtDate(w)}</bdi></div>`}
+  if(t.stage==='out')h+=t.rate?`<div class="verified">${CHK}<span>${t9('rOk')} · <bdi dir="ltr">${'★'.repeat(t.rate.n)}</bdi></span></div>`:`<div class="rate"><b>${t9('rT')}</b><div class="sr">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" aria-label="${t9('star')(n)}" aria-pressed="${n===stars}" class="${n<=stars?'on':''}">★</button>`).join('')}</div><textarea id="rateC" maxlength="300" placeholder="${t9('rPh')}" aria-label="${t9('rPh')}"></textarea><button class="b" type="button" id="rateGo">${t9('rGo')}</button></div>`;
+  return h+`<ol class="tl" aria-label="${t9('tlH')}">${timeline(t)}</ol>`;
+}
+function draw(){const t=openId&&KS.get(openId);if(!t||!$('rGen').classList.contains('show'))return;const c=$('rateC')&&$('rateC').value;$('rGen').innerHTML=panel(t);if(c&&$('rateC'))$('rateC').value=c}
+window.showTicket9=id=>{if(openId!==id)stars=0;openId=id;$('rGen').classList.add('show');draw()};
+$('rGen').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ans){KS.answer(openId,b.dataset.ans==='1');toast(T(b.dataset.ans==='1'?'qDone':'qBack'));draw();resume7()}
+  else if(b.dataset.star){stars=+b.dataset.star;draw();$('rGen').querySelector(`[data-star="${stars}"]`).focus()}
+  else if(b.id==='rateGo'){if(!stars){toast(t9('rNeed'));return}const n=stars,c=$('rateC').value.trim();KS.change(d=>{d.tickets.find(t=>t.id===openId).rate={n,c}});draw()}
+});
+
+/* my requests */
+let arm=null;
+window.renderMine=function(){
+  const d=KS.load(),rs=KS.mine().map(id=>d.reqs.find(r=>r.id===id)).filter(Boolean);$('mine').hidden=!rs.length;
+  $('mineL').innerHTML=rs.slice(0,5).map(r=>`<div class="req"><div class="rt"><b>${r.id}</b><span class="chip ${r.state==='new'?'c-a':r.state==='done'?'c-ok':'c-n'}">${t9('s')[r.state]}</span></div><div class="muted">${t9(r.kind)} · Condor ${models[r.model][0]}${r.when?` · <bdi dir="ltr">${KS.fmtTime(r.when)}</bdi>`:''}</div>${r.state==='new'?`<button class="linkbtn" data-cx="${r.id}">${t9(arm===r.id?'sure':'cancel')}</button>`:r.ticket?`<button class="linkbtn" data-go="${r.ticket}">${t9('track')} <bdi>${r.ticket}</bdi></button>`:''}</div>`).join('');
+};
+$('mineL').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){goTicket(b.dataset.go);return}
+  const id=b.dataset.cx;if(arm!==id){arm=id;renderMine();$('mineL').querySelector(`[data-cx="${id}"]`).focus();return}
+  arm=null;KS.change(d=>{const r=d.reqs.find(r=>r.id===id);if(r&&r.state==='new')r.state='cancel'});renderMine();renderBook();toast(t9('cancelled'));
+});
+function goTicket(id){location.hash='#/track';const s=document.querySelector('#trTabs [data-tab="sav"]');if(!s.classList.contains('on'))s.click();$('q').value=id;$('goBtn').click()}
+
+function apply9(){
+  document.querySelectorAll('[data-t9]').forEach(e=>e.textContent=t9(e.dataset.t9));
+  document.querySelectorAll('[data-t9a]').forEach(e=>e.setAttribute('aria-label',t9(e.dataset.t9a)));
+  selFill('bkModel',models.map(m=>'Condor '+m[0]));selFill('bkIssue',T('issues'));
+  renderMine();draw();
+}
+const a8=window.applyV5;window.applyV5=function(){a8&&a8();apply9()};
+apply9();
+/* the desk changed something in another tab */
+KS.onRemote(old=>{
+  let msg='';try{const b=JSON.parse(old),t=openId&&KS.get(openId),o=t&&b.tickets.find(x=>x.id===openId);if(o&&KS.stKey(o)!==KS.stKey(t))msg=t9('upd')(t.id,KS.TXT[L].st[KS.stKey(t)])}catch(e){}
+  renderMine();renderStock();renderBook();draw();resume7();if(msg)toast(msg);
+});
+/* tracking link printed on the receipt: index.html?t=SAV-24817 */
+const dl=(new URLSearchParams(location.search).get('t')||'').toUpperCase();
+if(/^SAV-\d{5}$/.test(dl)){history.replaceState(null,'',location.pathname);goTicket(dl)}
 })();
 </script>
 </body>
