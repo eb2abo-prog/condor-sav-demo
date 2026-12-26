@@ -20,3 +20,7 @@ class_name = "ShahadatiDB"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["ShahadatiDB"]
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "shahadati-media"
