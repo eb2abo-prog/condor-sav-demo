@@ -11,4 +11,5 @@ Demo page for a Condor Mobile after-sales service point (Khadamaty). All address
 - `v5.html`, `v4.html`, `v3.html`: older versions of the service point page
 - `v1/`: first app-style draft
 - `shahadati/`: «شهادتي» training and certificate platform (Condor Academy)
+- `shahadati/khadamaty/`: copy of the v9 app served at https://shahadati.app/khadamaty/ and linked from the academy's navigation. Differs from the root copy only in `index.html` (trial strip with a link back, noindex, starts in the academy's language)
 - `shahadati-server/`: hosting-ready server for «شهادتي» (central record, Ed25519 signatures, server-side grading, revocation). See its README.

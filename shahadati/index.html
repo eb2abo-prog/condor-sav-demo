@@ -349,6 +349,9 @@ main:focus{outline:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ib .sun{display:block}:root:not([data-theme=light]) .ib .moon{display:none}}
 .offline{position:relative;z-index:1;background:#f0a81c;color:#3b2a00;font-size:13px;text-align:center;padding:6px 16px}
 .offline[hidden]{display:none}
+/* five sections: below 1240px the desktop menu takes its own row under the name and the tools */
+@media(min-width:701px){.tools{flex-shrink:0}nav.top a{padding:6px 11px}}
+@media(min-width:701px) and (max-width:1240px){.mast{flex-wrap:wrap;row-gap:10px}.mast .tools{margin-inline-start:auto}nav.top{order:3;width:100%;margin-inline-start:0}}
 .tabbar{display:none}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#0f1b3d;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -407,7 +410,7 @@ footer .fv{display:inline-flex;gap:6px}
  nav.top{display:none}
  .mast{flex-wrap:nowrap}
  .tools{margin-inline-start:auto}
- .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:500;padding:4px 2px;border-radius:12px}
  .tabbar a svg{width:22px;height:22px}
  .tabbar a.on{color:var(--bl)}
@@ -3450,9 +3453,11 @@ const NAV=[['home',tr('الدورات','Cours','Courses'),tr('الدورات','C
  ['tech',tr('المكتبة التقنية','Bibliothèque technique','Technical library'),tr('المكتبة','Bibliothèque','Library'),'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'],
  ['cert',tr('سجلّي وشهادتي','Mon parcours','My record'),tr('شهادتي','Certificat','Certificate'),'<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/>'],
  ['certs',tr('التحقق من شهادة','Vérifier un certificat','Verify a certificate'),tr('التحقق','Vérifier','Verify'),'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>']];
+/* the after-sales demo is a separate app in khadamaty/, so it is a plain link and not a route */
+const KHD=`<a href="khadamaty/" title="${tr('منصة خدماتي لما بعد البيع (تجريبية)','Plateforme SAV Khadamaty (démo)','Khadamaty after-sales platform (demo)')}">`,KHDN=tr('خدماتي','Khadamaty','Khadamaty');
 const TITLES={home:NAV[0][1],tech:NAV[1][1],cert:NAV[2][1],certs:NAV[3][1],course:''};
-document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${n[1]}</a>`).join('');
-document.getElementById('tabbar').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${svg(n[3])}<span>${n[2]}</span></a>`).join('');
+document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" title="${n[1]}" data-nav>${n[2]}</a>`).join('')+`${KHD}${KHDN}</a>`;
+document.getElementById('tabbar').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${svg(n[3])}<span>${n[2]}</span></a>`).join('')+`${KHD}${svg('<path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a2 2 0 0 0 3.3 3.3l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.5-.6-.6-2.5z"/>')}<span>${KHDN}</span></a>`;
 /* ---------- small UI helpers: toast, confirm dialog ---------- */
 let toastT=null;
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
