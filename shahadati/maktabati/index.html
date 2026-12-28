@@ -91,11 +91,12 @@ dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;
 </style>
 <dialog id="book" aria-labelledby="ttl"><div class="rh" id="rh"><div class="t"><div><h2 id="ttl" tabindex="-1"></h2><p id="meta" style="font-size:14px"></p></div><button id="close" data-t="close"></button></div><div class="tabs" id="tabs"></div></div><div id="pages"></div><div id="gate" hidden><div><h2 id="gt"></h2><p data-t="gp"></p><div class="row"><a class="btn gold" id="glog" href="../#login" data-t="glog"></a><a class="btn" id="gsig" href="../#signup" data-t="gsig"></a></div><p data-t="gw" style="font-size:15px"></p></div></div><div class="rf" id="rf"><button id="prev" data-t="prev"></button><span id="pn"></span><button class="gold" id="next" data-t="next"></button></div></dialog>
 
-<script src="i18n.js"></script>
-<script src="scenes.js"></script>
-<script src="books.js"></script>
-<script src="tr.js"></script>
-<script src="daily.js"></script>
+<!-- change ?v= here and in need() with every update, so a browser never mixes old and new files -->
+<script src="i18n.js?v=20261228-3"></script>
+<script src="scenes.js?v=20261228-3"></script>
+<script src="books.js?v=20261228-3"></script>
+<script src="tr.js?v=20261228-3"></script>
+<script src="daily.js?v=20261228-3"></script>
 <script>
 {
 const $=i=>document.getElementById(i),C={b:'#0b4ea2',s:'#8a2f4b',l:'#0d6670',p:'#a8461a',u:'#5a3a9e',g:'#1b2a63'},KO=['p','u','g','b','s','l'];
@@ -112,7 +113,7 @@ if(!SITE)$('acad').href='https://shahadati.app/';
 /* مسافات غير منقسمة قبل علامات الفرنسية، وفواصل عليا صحيحة */
 const nb=s=>LG==='ar'?s:String(s).replace(/'/g,'’').replace(/« /g,'«\u00a0').replace(/ ([»?!:;%])/g,'\u00a0$1');
 const esc=s=>nb(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const li=()=>LG==='fr'?1:LG==='en'?2:0,T=(k,o)=>{let s=UI[k][li()];for(const x in o)s=s.replace('{'+x+'}',o[x]);return nb(s)};
+const li=()=>LG==='fr'?1:LG==='en'?2:0,T=(k,o)=>{let s=(UI[k]||['','',''])[li()];for(const x in o)s=s.replace('{'+x+'}',o[x]);return nb(s)};
 const ST=[['read','s1',10],['quiz','s2',20],['act','s3',30],['done','s4',40]],RK=[0,100,300,600,1000,2000];
 let S={},cur=null,page=0,col=null,dirty=new Set,busy={},order={},flt='all',mins=15;
 LG=document.documentElement.lang;
@@ -122,7 +123,7 @@ const own=b=>ST.reduce((m,s)=>m+(st(b.id)[s[0]]?s[2]:0),0);
 /* نص الكتاب باللغة الحالية */
 const X=b=>{const a=LG!=='ar'&&((b.tr||(window.TR||{})[b.id]||{})[LG]);return a?{t:a[0],h:a[1],i:a[2],l:a[3],a:a[4],q:a[5],c:a[6],y:a[7],plan:a[8]}:b};
 const deep=b=>(b.deep&&(b.deep[LG]||b.deep.ar))||((window.DEEP||{})[LG]||{})[b.id];
-const loads={},need=l=>loads[l]||=new Promise(r=>{const s=document.createElement('script');s.src='deep.'+l+'.js';s.onload=r;s.onerror=()=>{delete loads[l];r()};document.body.append(s)});
+const loads={},need=l=>loads[l]||=new Promise(r=>{const s=document.createElement('script');s.src='deep.'+l+'.js?v=20261228-3';s.onload=r;s.onerror=()=>{delete loads[l];r()};document.body.append(s)});
 const iso=(d=new Date)=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
 const dt=d=>{const[y,m,q]=d.split('-');return new Date(y,m-1,q).toLocaleDateString(['ar-DZ','fr-FR','en-GB'][li()],{weekday:'long',day:'numeric',month:'long'})};
 /* صور */
