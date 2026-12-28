@@ -3456,7 +3456,7 @@ const NAV=[['home',tr('الدورات','Cours','Courses'),tr('الدورات','C
 /* the after-sales demo is a separate app in khadamaty/, so it is a plain link and not a route */
 const KHD=`<a href="khadamaty/" title="${tr('منصة خدماتي لما بعد البيع (تجريبية)','Plateforme SAV Khadamaty (démo)','Khadamaty after-sales platform (demo)')}">`,KHDN=tr('خدماتي','Khadamaty','Khadamaty');
 /* the reading library is a separate page in maktabati/ */
-const MKT=`<a href="maktabati/" title="${tr('مكتبتي: ملخصات كتب تفاعلية','Mes livres : résumés interactifs (en arabe)','My books: interactive summaries (in Arabic)')}">`,MKTN=tr('مكتبتي','Mes livres','My books');
+const MKT=`<a href="maktabati/" title="${tr('مكتبتي: ملخصات كتب تفاعلية','Ma bibliothèque : résumés de livres','My library: book summaries')}">`,MKTN=tr('مكتبتي','Mes livres','My books');
 const TITLES={home:NAV[0][1],tech:NAV[1][1],cert:NAV[2][1],certs:NAV[3][1],course:''};
 document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" title="${n[1]}" data-nav>${n[2]}</a>`).join('')+`${MKT}${MKTN}</a>${KHD}${KHDN}</a>`;
 document.getElementById('tabbar').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${svg(n[3])}<span>${n[2]}</span></a>`).join('')+`${MKT}${svg('<path d="M4 4h4v16H4zM8 4h4v16H8zM13.2 5.2l3.9-1 4 15.4-3.9 1z"/>')}<span>${MKTN}</span></a>${KHD}${svg('<path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a2 2 0 0 0 3.3 3.3l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.5-.6-.6-2.5z"/>')}<span>${KHDN}</span></a>`;
