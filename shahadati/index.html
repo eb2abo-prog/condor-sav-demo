@@ -45,6 +45,12 @@ header::after{content:"";position:absolute;inset:0;background:radial-gradient(60
 .nm i{font:italic 13px "EB Garamond",serif;opacity:.85;display:block}
 nav.top{margin-inline-start:auto;display:flex;gap:6px;font-size:14px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px}
 nav.top a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;white-space:nowrap;opacity:.9}
+.apps{display:flex;gap:10px;padding-bottom:12px;position:relative;z-index:1}
+.apps a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:6px 16px 6px 8px;padding-inline:8px 18px;border-radius:16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);transition:background .2s,transform .2s;min-width:0}
+.apps a:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}.apps a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.apps img{width:40px;height:40px;flex:none}.apps b{display:block;font:700 15px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif}.apps small{display:block;font:500 12px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;color:#dbe7ff}
+body.exam-on .apps{display:none}
+@media(max-width:700px){.apps a{flex:1 1 0;padding-inline:7px 8px;gap:8px}.apps img{width:36px;height:36px}.apps b{font-size:14px}.apps small{font-size:11.5px}}
 nav.top a:hover{background:rgba(255,255,255,.14)}
 nav.top a.on{background:#fff;color:#0b2a6b;opacity:1;font-weight:600}
 main{padding-block:28px 64px}
@@ -410,7 +416,7 @@ footer .fv{display:inline-flex;gap:6px}
  nav.top{display:none}
  .mast{flex-wrap:nowrap}
  .tools{margin-inline-start:auto}
- .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:500;padding:4px 2px;border-radius:12px}
  .tabbar a svg{width:22px;height:22px}
  .tabbar a.on{color:var(--bl)}
@@ -535,7 +541,7 @@ html[dir=ltr] .srch svg{right:auto;left:14px}html[dir=ltr] .cmpb{left:auto;right
 @keyframes float{50%{transform:translateY(-10px)}}
 .hx-stage .cap{position:absolute;bottom:-1%;inset-inline:0;text-align:center;display:grid;gap:2px}
 .hx-stage .cap b{font:700 17px "IBM Plex Sans Arabic",system-ui;direction:ltr}.hx-stage .cap span{font-size:12.5px;color:#a9c4f2}
-.fl{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.25);color:#fff;text-decoration:none;animation:float 7s ease-in-out infinite}
+.fl{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(13,31,82,.86);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.25);color:#fff;text-decoration:none;animation:float 7s ease-in-out infinite}
 .fl b{display:block;font-size:13.5px}.fl small{font-size:11.5px;color:#bcd3fa}
 .fl.f1{top:8%;inset-inline-start:-2%}.fl.f2{top:40%;inset-inline-end:-3%;animation-delay:-2.3s}.fl.f3{bottom:16%;inset-inline-start:2%;animation-delay:-4.6s}
 .fl.f3 svg{width:30px;height:30px}
@@ -805,6 +811,7 @@ footer .fa{color:var(--bl);font-weight:600;text-decoration:underline;text-underl
    <button class="ib" id="theme" aria-label="تبديل الوضع الليلي" title="الوضع الليلي/النهاري"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
  </div>
+ <nav class="in apps" id="apps"></nav>
  <div class="offline" id="offline" hidden>أنت غير متصل بالإنترنت. الدروس والمكتبة التقنية تعمل، والاختبارات تحفظ نتائجها على هذا الجهاز.</div>
 </header>
 <main class="in" id="app" tabindex="-1"></main>
@@ -3453,13 +3460,11 @@ const NAV=[['home',tr('الدورات','Cours','Courses'),tr('الدورات','C
  ['tech',tr('المكتبة التقنية','Bibliothèque technique','Technical library'),tr('المكتبة','Bibliothèque','Library'),'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'],
  ['cert',tr('سجلّي وشهادتي','Mon parcours','My record'),tr('شهادتي','Certificat','Certificate'),'<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/>'],
  ['certs',tr('التحقق من شهادة','Vérifier un certificat','Verify a certificate'),tr('التحقق','Vérifier','Verify'),'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>']];
-/* the after-sales demo is a separate app in khadamaty/, so it is a plain link and not a route */
-const KHD=`<a href="khadamaty/" title="${tr('منصة خدماتي لما بعد البيع (تجريبية)','Plateforme SAV Khadamaty (démo)','Khadamaty after-sales platform (demo)')}">`,KHDN=tr('خدماتي','Khadamaty','Khadamaty');
-/* the reading library is a separate page in maktabati/ */
-const MKT=`<a href="maktabati/" title="${tr('مكتبتي: ملخصات كتب تفاعلية','Ma bibliothèque : résumés de livres','My library: book summaries')}">`,MKTN=tr('مكتبتي','Mes livres','My books');
 const TITLES={home:NAV[0][1],tech:NAV[1][1],cert:NAV[2][1],certs:NAV[3][1],course:''};
-document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" title="${n[1]}" data-nav>${n[2]}</a>`).join('')+`${MKT}${MKTN}</a>${KHD}${KHDN}</a>`;
-document.getElementById('tabbar').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${svg(n[3])}<span>${n[2]}</span></a>`).join('')+`${MKT}${svg('<path d="M4 4h4v16H4zM8 4h4v16H8zM13.2 5.2l3.9-1 4 15.4-3.9 1z"/>')}<span>${MKTN}</span></a>${KHD}${svg('<path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a2 2 0 0 0 3.3 3.3l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.5-.6-.6-2.5z"/>')}<span>${KHDN}</span></a>`;
+document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" title="${n[1]}" data-nav>${n[2]}</a>`).join('');
+document.getElementById('tabbar').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${svg(n[3])}<span>${n[2]}</span></a>`).join('');
+/* مكتبتي and خدماتي are separate apps with their own logos, so they sit in their own strip and not among the sections */
+document.getElementById('apps').innerHTML=[['maktabati',tr('مكتبتي','Ma bibliothèque','My library'),tr('ملخصات الكتب','Résumés de livres','Book summaries')],['khadamaty',tr('خدماتي','Khadamaty','Khadamaty'),tr('ما بعد البيع · تجريبي','SAV · démo','After-sales · demo')]].map(a=>`<a class="${a[0]}" href="${a[0]}/"><img src="brand/${a[0]}.svg" alt="" width="40" height="40"><span><b>${a[1]}</b><small>${a[2]}</small></span></a>`).join('');document.getElementById('apps').setAttribute('aria-label',tr('تطبيقات أخرى','Autres applications','Other apps'));
 /* ---------- small UI helpers: toast, confirm dialog ---------- */
 let toastT=null;
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}

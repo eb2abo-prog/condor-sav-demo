@@ -11,7 +11,7 @@ en:["Start With Why","Everyone knows what you sell. Few know why, and that is wh
 w:[['Raison d’être','Purpose','غاية'],['Inspirer','To inspire','يُلهم'],['Conviction','Belief','قناعة']],
 S:{tx:{'ادخل إلى المركز':['Allez au centre','Go to the centre'],'ماذا':['Quoi','What'],'كيف':['Comment','How'],'لماذا':['Pourquoi','Why'],'ماذا نبيع؟ الكل يعرف الجواب.':['Que vendons-nous ? Tous connaissent la réponse.','What do we sell? Everyone knows.'],'كيف نتميز؟ بعضهم يعرف.':['En quoi sommes-nous différents ? Certains le savent.','How are we different? Some know.'],'لماذا نفعل ذلك؟ هنا تبدأ الثقة.':['Pourquoi le faisons-nous ? La confiance commence ici.','Why do we do it? Trust starts here.']},
 bg:'#12204d',sl:['ادخل إلى المركز','ماذا','لماذا'],
- f:(v,{c,t,G,B,R,W,S})=>c(160,100,92,v<.34?B:'#2c4384')+c(160,100,62,v>=.34&&v<.67?R:'#4a63a8')+c(160,100,33+v*4,v>=.67?G:'#7c92cc')+t(160,28,'ماذا',W,16)+t(160,55,'كيف',W,16)+t(160,107,'لماذا',v>=.67?'#12204d':W,18),
+ f:(v,{c,t,G,B,R,W,LTR})=>c(160,100,92,v<.34?B:'#2c4384')+c(160,100,62,v>=.34&&v<.67?R:'#4a63a8')+c(160,100,33+v*4,v>=.67?G:'#7c92cc')+t(160,28,'ماذا',W,16)+t(160,55,'كيف',W,16)+t(160,107,'لماذا',v>=.67?'#12204d':W,LTR()?14:18),
  cap:v=>v<.34?'ماذا نبيع؟ الكل يعرف الجواب.':v<.67?'كيف نتميز؟ بعضهم يعرف.':'لماذا نفعل ذلك؟ هنا تبدأ الثقة.'}}
 /*NEXT*/
 ];
