@@ -410,7 +410,7 @@ footer .fv{display:inline-flex;gap:6px}
  nav.top{display:none}
  .mast{flex-wrap:nowrap}
  .tools{margin-inline-start:auto}
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:500;padding:4px 2px;border-radius:12px}
  .tabbar a svg{width:22px;height:22px}
  .tabbar a.on{color:var(--bl)}
@@ -3455,9 +3455,11 @@ const NAV=[['home',tr('الدورات','Cours','Courses'),tr('الدورات','C
  ['certs',tr('التحقق من شهادة','Vérifier un certificat','Verify a certificate'),tr('التحقق','Vérifier','Verify'),'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>']];
 /* the after-sales demo is a separate app in khadamaty/, so it is a plain link and not a route */
 const KHD=`<a href="khadamaty/" title="${tr('منصة خدماتي لما بعد البيع (تجريبية)','Plateforme SAV Khadamaty (démo)','Khadamaty after-sales platform (demo)')}">`,KHDN=tr('خدماتي','Khadamaty','Khadamaty');
+/* the reading library is a separate page in maktabati/ */
+const MKT=`<a href="maktabati/" title="${tr('مكتبتي: ملخصات كتب تفاعلية','Ma bibliothèque : résumés de livres','My library: book summaries')}">`,MKTN=tr('مكتبتي','Mes livres','My books');
 const TITLES={home:NAV[0][1],tech:NAV[1][1],cert:NAV[2][1],certs:NAV[3][1],course:''};
-document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" title="${n[1]}" data-nav>${n[2]}</a>`).join('')+`${KHD}${KHDN}</a>`;
-document.getElementById('tabbar').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${svg(n[3])}<span>${n[2]}</span></a>`).join('')+`${KHD}${svg('<path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a2 2 0 0 0 3.3 3.3l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.5-.6-.6-2.5z"/>')}<span>${KHDN}</span></a>`;
+document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" title="${n[1]}" data-nav>${n[2]}</a>`).join('')+`${MKT}${MKTN}</a>${KHD}${KHDN}</a>`;
+document.getElementById('tabbar').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${svg(n[3])}<span>${n[2]}</span></a>`).join('')+`${MKT}${svg('<path d="M4 4h4v16H4zM8 4h4v16H8zM13.2 5.2l3.9-1 4 15.4-3.9 1z"/>')}<span>${MKTN}</span></a>${KHD}${svg('<path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a2 2 0 0 0 3.3 3.3l5.7-5.7a4 4 0 0 0 5-5.3l-2.6 2.6-2.5-.6-.6-2.5z"/>')}<span>${KHDN}</span></a>`;
 /* ---------- small UI helpers: toast, confirm dialog ---------- */
 let toastT=null;
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -3903,8 +3905,11 @@ function accHead(){const t=document.querySelector('header .tools');if(!t||!ACC)r
 
 /* progress sync: the server copy follows every local save */
 let syncT=null;
-function syncProgress(){if(!ACC||!AUok())return;clearTimeout(syncT);syncT=setTimeout(()=>{const p={res:S.res,seen:S.seen,at:S.at,last:S.last,name:S.name,latin:S.latin,certs:Object.fromEntries(Object.entries(S.certs).filter(([,c])=>c.own))};acall('PUT','/api/me/progress',{progress:p}).catch(()=>{})},1200)}
+/* reading library (maktabati/): kept in its own key, the newer copy of each book wins */
+const LIBK=()=>'shahadati.books.'+AU.user.id,LIB=()=>{try{return JSON.parse(localStorage.getItem(LIBK())||'{}')||{}}catch(e){return {}}};
+function syncProgress(){if(!ACC||!AUok())return;clearTimeout(syncT);syncT=setTimeout(()=>{const p={books:LIB(),res:S.res,seen:S.seen,at:S.at,last:S.last,name:S.name,latin:S.latin,certs:Object.fromEntries(Object.entries(S.certs).filter(([,c])=>c.own))};acall('PUT','/api/me/progress',{progress:p}).catch(()=>{})},1200)}
 function mergeProgress(p){if(!p)return;
+ if(p.books){const l=LIB();Object.entries(p.books).forEach(([k,v])=>{if(v&&!((l[k]||{}).u>=v.u))l[k]=v});try{localStorage.setItem(LIBK(),JSON.stringify(l))}catch(e){}}
  Object.entries(p.res||{}).forEach(([k,v])=>{if(!S.res[k]||(v&&v.score>S.res[k].score))S.res[k]=v});
  ['seen','at'].forEach(f=>Object.entries(p[f]||{}).forEach(([k,v])=>{if(!(S[f][k]>=v))S[f][k]=v}));
  Object.entries(p.certs||{}).forEach(([k,c])=>{if(!S.certs[k])S.certs[k]=c});
@@ -3964,7 +3969,8 @@ function bindAuth(){
    if(r.status!=='approved'){busy(fl,false);return pendingCard(r.status,r.note,email)}
    AU={token:r.token,user:r.user};saveAU();mergeProgress(r.progress);syncProgress();accHead();
    if(isMgr())acall('GET','/api/admin/stats').then(s=>{AU.pending=s.pending;saveAU();accHead()}).catch(()=>{});
-   toast(tr('أهلاً ','Bienvenue ','Welcome ')+r.user.name.split(' ')[0]);const n=authNext||'home';authNext='';location.hash='#'+n}catch(err){busy(fl,false);msg(aerr(err))}};
+   toast(tr('أهلاً ','Bienvenue ','Welcome ')+r.user.name.split(' ')[0]);let nx='';try{nx=sessionStorage.getItem('shahadati.next')||'';sessionStorage.removeItem('shahadati.next')}catch(e){}if(/^maktabati\/(#[a-z0-9-]+)?$/.test(nx)){location.href=nx;return}
+   const n=authNext||'home';authNext='';location.hash='#'+n}catch(err){busy(fl,false);msg(aerr(err))}};
  const fs=document.getElementById('fs');
  if(fs){const px=document.getElementById('sx'),pm=document.getElementById('pwm'),pt=document.getElementById('pwt');
   fs.querySelector('.eye').onclick=()=>{px.type=px.type==='password'?'text':'password'};

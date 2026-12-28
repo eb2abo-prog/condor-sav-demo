@@ -12,4 +12,5 @@ Demo page for a Condor Mobile after-sales service point (Khadamaty). All address
 - `v1/`: first app-style draft
 - `shahadati/`: «شهادتي» training and certificate platform (Condor Academy)
 - `shahadati/khadamaty/`: copy of the v9 app served at https://shahadati.app/khadamaty/ and linked from the academy's navigation. Differs from the root copy only in `index.html` (trial strip with a link back, noindex, starts in the academy's language)
+- `shahadati/maktabati/`: «مكتبتي» reading library (https://shahadati.app/maktabati/): `books.js` core books and role paths, `tr.js` French and English, `deep.{ar,fr,en}.js` detailed summaries, `daily.js` one added per day, `scenes.js` interactive drawings, `i18n.js` interface text. Uses the academy session: shelves are public, books need an approved account, progress is saved in the account (`progress.books`, local copy `shahadati.books.<user id>`)
 - `shahadati-server/`: hosting-ready server for «شهادتي» (central record, Ed25519 signatures, server-side grading, revocation). See its README.
