@@ -3906,10 +3906,10 @@ function accHead(){const t=document.querySelector('header .tools');if(!t||!ACC)r
 /* progress sync: the server copy follows every local save */
 let syncT=null;
 /* reading library (maktabati/): kept in its own key, the newer copy of each book wins */
-const LIB=()=>{try{return JSON.parse(localStorage.getItem('shahadati.books')||'{}')||{}}catch(e){return {}}};
+const LIBK=()=>'shahadati.books.'+AU.user.id,LIB=()=>{try{return JSON.parse(localStorage.getItem(LIBK())||'{}')||{}}catch(e){return {}}};
 function syncProgress(){if(!ACC||!AUok())return;clearTimeout(syncT);syncT=setTimeout(()=>{const p={books:LIB(),res:S.res,seen:S.seen,at:S.at,last:S.last,name:S.name,latin:S.latin,certs:Object.fromEntries(Object.entries(S.certs).filter(([,c])=>c.own))};acall('PUT','/api/me/progress',{progress:p}).catch(()=>{})},1200)}
 function mergeProgress(p){if(!p)return;
- if(p.books){const l=LIB();Object.entries(p.books).forEach(([k,v])=>{if(v&&!((l[k]||{}).u>=v.u))l[k]=v});try{localStorage.setItem('shahadati.books',JSON.stringify(l))}catch(e){}}
+ if(p.books){const l=LIB();Object.entries(p.books).forEach(([k,v])=>{if(v&&!((l[k]||{}).u>=v.u))l[k]=v});try{localStorage.setItem(LIBK(),JSON.stringify(l))}catch(e){}}
  Object.entries(p.res||{}).forEach(([k,v])=>{if(!S.res[k]||(v&&v.score>S.res[k].score))S.res[k]=v});
  ['seen','at'].forEach(f=>Object.entries(p[f]||{}).forEach(([k,v])=>{if(!(S[f][k]>=v))S[f][k]=v}));
  Object.entries(p.certs||{}).forEach(([k,c])=>{if(!S.certs[k])S.certs[k]=c});
@@ -3969,7 +3969,8 @@ function bindAuth(){
    if(r.status!=='approved'){busy(fl,false);return pendingCard(r.status,r.note,email)}
    AU={token:r.token,user:r.user};saveAU();mergeProgress(r.progress);syncProgress();accHead();
    if(isMgr())acall('GET','/api/admin/stats').then(s=>{AU.pending=s.pending;saveAU();accHead()}).catch(()=>{});
-   toast(tr('أهلاً ','Bienvenue ','Welcome ')+r.user.name.split(' ')[0]);const n=authNext||'home';authNext='';location.hash='#'+n}catch(err){busy(fl,false);msg(aerr(err))}};
+   toast(tr('أهلاً ','Bienvenue ','Welcome ')+r.user.name.split(' ')[0]);let nx='';try{nx=sessionStorage.getItem('shahadati.next')||'';sessionStorage.removeItem('shahadati.next')}catch(e){}if(/^maktabati\/(#[a-z0-9-]+)?$/.test(nx)){location.href=nx;return}
+   const n=authNext||'home';authNext='';location.hash='#'+n}catch(err){busy(fl,false);msg(aerr(err))}};
  const fs=document.getElementById('fs');
  if(fs){const px=document.getElementById('sx'),pm=document.getElementById('pwm'),pt=document.getElementById('pwt');
   fs.querySelector('.eye').onclick=()=>{px.type=px.type==='password'?'text':'password'};

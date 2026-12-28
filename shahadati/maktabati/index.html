@@ -28,7 +28,7 @@ svg{display:block;width:100%;height:auto}:focus-visible{outline:3px solid var(--
 <style>
 .top{background:linear-gradient(100deg,#0d1f52,#0b4ea2 60%,#1f7bf2);color:#fff;padding:14px max(5vw,16px)}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:12px}.top img{height:32px;display:block}
-.top a.btn{background:#ffffff1f;border-color:#ffffff55;min-height:44px;font-size:15px}
+.top .row{flex-wrap:nowrap;gap:8px}#accb{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top a.btn{background:#ffffff1f;border-color:#ffffff55;min-height:44px;font-size:15px}
 .hero{background:#12204d;color:#fff}.hero .in{display:grid;gap:22px}
 .hero h1{font-size:clamp(40px,9vw,58px)}.hero h2{font-size:clamp(28px,5vw,40px)}
 .today{display:grid;gap:18px;align-items:center}
@@ -38,7 +38,7 @@ svg{display:block;width:100%;height:auto}:focus-visible{outline:3px solid var(--
 .row{display:flex;flex-wrap:wrap;gap:10px}
 @media(min-width:760px){.today{grid-template-columns:1fr 1.05fr;gap:44px}}
 </style>
-<div class="top"><div class="in"><img src="../brand/logo-dark.png" alt="Condor" width="98" height="32"><a class="btn" id="acad" href="../">شهادتي: كوندور أكاديمي</a></div></div>
+<div class="top"><div class="in"><img src="../brand/logo-dark.png" alt="Condor" width="98" height="32"><span class="row"><a class="btn" id="accb" href="../#login" hidden>دخول</a><a class="btn" id="acad" href="../">شهادتي</a></span></div></div>
 <section class="band hero"><div class="in">
 <div class="row" style="justify-content:space-between;align-items:end;gap:14px 40px"><div><h1>مكتبتي</h1><p id="sub">كتاب جديد كل يوم. حرّك الصورة وافهم الفكرة.</p></div>
 <div class="stats"><div><b id="pts">0</b><span id="rank">نقطة</span></div><div><b id="fin">0</b><span>كتب أنهيتها</span></div><div><b id="str">0</b><span>أيام متتالية</span></div></div></div>
@@ -66,6 +66,7 @@ ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}ol b{display:block;f
 .act{background:var(--sky)}.opts{display:grid;gap:9px;margin-top:12px}.opts button{text-align:start;font-weight:400}.opts .good{border-color:var(--ok);color:var(--ok);font-weight:700}.opts .bad{border-color:var(--no);color:var(--no)}.say{margin-top:10px;font-weight:600}
 .words{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.words button{padding:12px 4px;border:0;background:var(--sky);min-height:104px;text-align:center;font-size:15px}.words em{display:block;font-style:normal;font-weight:400}
 </style>
+<section class="band act" id="gate" hidden><div class="in" style="max-width:640px"><h2 id="gt" tabindex="-1"></h2><p style="margin:8px 0 16px">الدخول إلى الكتب بحسابك نفسه في «شهادتي». تقدمك وملاحظاتك تبقى في حسابك وتجدها على أي جهاز.</p><div class="row"><a class="btn gold" id="glog" href="../#login">دخول بحساب شهادتي</a><a class="btn" id="gsig" href="../#signup">إنشاء حساب</a></div><p style="margin-top:14px;font-size:15px">الحساب الجديد يعمل بعد موافقة مدير المنصة.</p></div></section>
 <main id="book">
 <section class="band" id="cover"><div class="in"><div id="bpic"></div><div><p id="meta" style="font-size:15px"></p><h2 id="ttl" tabindex="-1"></h2><p id="hook" style="font-size:19px"></p><div class="steps" id="steps"></div></div></div></section>
 <section class="band"><div class="in two"><div><h3>الفكرة في دقيقة</h3><p id="idea"></p></div><div><h3>ثلاثة دروس تأخذها معك</h3><ol id="les"></ol><button class="go" id="bread"></button></div></div></section>
@@ -85,13 +86,18 @@ ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}ol b{display:block;f
 const $=i=>document.getElementById(i),C={b:'#0b4ea2',s:'#8a2f4b',l:'#0d6670'};
 const K={b:'الاقتصاد والتسويق وتسيير المشاريع',s:'الثقافة العامة وتطوير النفس',l:'الفرنسية والإنجليزية'};
 const DAY=(window.DAILY||[]).filter(b=>b&&b.id&&b.S&&C[b.k]),B=[...DAY].reverse().concat(BOOKS),NEW=DAY[DAY.length-1]||B[0];
-const SITE=/shahadati|github\.io|localhost/.test(location.hostname),KEY=SITE?'shahadati.books':'atawer';
+const SITE=/shahadati|github\.io|localhost/.test(location.hostname);
+/* الحساب: نفس جلسة شهادتي (shahadati.auth) ونفس الخادم */
+let AU=null,ACC='https://shahadati.app';
+if(SITE)try{ACC=(localStorage.getItem('shahadati.acc')||ACC).replace(/\/$/,'');AU=JSON.parse(localStorage.getItem('shahadati.auth')||'null')}catch{}
+const inn=()=>!SITE||!!(AU&&AU.token&&AU.user&&AU.user.status==='approved');
+const KEY=!SITE?'atawer':inn()?'shahadati.books.'+AU.user.id:null;
 if(!SITE)$('acad').href='https://shahadati.app/';
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const ST=[['read','قرأت الملخص',10],['quiz','أجبت',20],['act','نفّذت التحدي',30],['done','أنهيت الكتاب',40]];
 const R=[[0,'قارئ جديد'],[100,'فضولي'],[300,'قارئ ثابت'],[600,'مثقف عملي'],[1000,'خبير الرف'],[2000,'سيد المكتبة']];
 let S={},cur='atomic-habits',col=null,dirty=new Set,busy={},order={},flt='all';
-try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};$('min').value=localStorage.getItem('atawer-min')||15}catch{}
+try{S=KEY&&JSON.parse(localStorage.getItem(KEY)||'{}')||{};$('min').value=localStorage.getItem('atawer-min')||15}catch{}
 const note=t=>$('save').textContent=t,get=i=>B.find(b=>b.id===i),st=i=>S[i]||{};
 const own=b=>ST.reduce((m,s)=>m+(st(b.id)[s[0]]?s[2]:0),0);
 const iso=(d=new Date)=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
@@ -102,13 +108,32 @@ const draw=(b,v)=>{try{const s=SC(b);return `<svg viewBox="0 0 320 200" preserve
 function scene(el,b,id){const s=SC(b);el.innerHTML=`<div class="pic"></div><div class="sl"><label for="${id}">حرّك الصورة: ${esc(s.sl[0])}</label><input type="range" id="${id}" min="0" max="100" value="12"><div><span>${esc(s.sl[1])}</span><span>${esc(s.sl[2])}</span></div><p aria-live="polite"></p></div>`;
   const i=el.querySelector('input'),go=()=>{const v=i.value/100;el.querySelector('.pic').innerHTML=draw(b,v);try{el.querySelector('p').textContent=s.cap(v)}catch{}};i.oninput=go;go()}
 /* حفظ */
-const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const local=()=>{if(KEY)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 async function push(i){
+  if(SITE){later();return}
   if(!col||busy[i]){dirty.add(i);return}
   busy[i]=1;dirty.delete(i);
   try{await col.doc(i).set({...st(i)});note('تقدمك محفوظ في حسابك.')}catch{note('تعذر الحفظ في حسابك الآن. تقدمك محفوظ على هذا الجهاز.')}
   busy[i]=0;if(dirty.has(i))push(i)
 }
+async function api(m,p,b){const r=await fetch(ACC+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+AU.token},body:b?JSON.stringify(b):undefined});if(!r.ok)throw Object.assign(new Error('http'),{status:r.status});return r.json()}
+let lt=null,run=false;const later=()=>{clearTimeout(lt);lt=setTimeout(sync,1200)};
+/* يقرأ نسخة الخادم، يأخذ الأحدث من كل كتاب، ويعيد الباقي (الدورات والشهادات) كما هو */
+async function sync(){
+  if(!inn())return;if(run){later();return}run=true;
+  try{const r=await api('GET','/api/me'),P=r.progress||{},srv=P.books||{};let up=false,down=false;
+    if(AU.user.id!==r.user.id)throw new Error('user');
+    for(const k in srv)if(srv[k]&&!(st(k).u>=srv[k].u)){S[k]=srv[k];down=true}
+    for(const k in S)if(!srv[k]||S[k].u>srv[k].u)up=true;
+    local();if(up)await api('PUT','/api/me/progress',{progress:{...P,books:S}});
+    if(down){list();status();if(document.activeElement!==$('note'))$('note').value=st(cur).note||''}
+    note('تقدمك محفوظ في حسابك.')
+  }catch(e){if(e.status===401){try{localStorage.removeItem('shahadati.auth')}catch{}AU=null;S={};account();list();lock(get(cur))}else note('تعذر الاتصال بحسابك الآن. تقدمك محفوظ على هذا الجهاز وسيُرسل لاحقاً.')}
+  run=false}
+function account(){if(!SITE)return;const a=$('accb');a.hidden=false;a.textContent=inn()?AU.user.name.split(' ')[0]:'دخول';a.href=inn()?'../#account':'../#login';$('tread').hidden=!inn();if(inn())$('gate').hidden=true;else{$('book').hidden=true}}
+function lock(b,go){$('gate').hidden=false;$('book').hidden=true;$('gt').textContent=go?'سجّل الدخول لتقرأ «'+b.t+'»':'سجّل الدخول لتبدأ القراءة';cur=b.id;press();status();if(go){to('gate');$('gt').focus({preventScroll:true})}}
+const back=()=>{try{sessionStorage.setItem('shahadati.next','maktabati/#'+cur)}catch{}};
+for(const i of['glog','gsig','accb'])$(i).addEventListener('click',()=>{if(!inn())back()});
 const put=(i,o)=>{S[i]={...st(i),...o,u:Date.now()};local();push(i)};
 const mark=(k,v)=>{put(cur,{[k]:v});status()};
 const days=()=>st('days').d||[];
@@ -138,7 +163,8 @@ function status(){
 function plan(){const b=get(cur),m=+$('min').value;$('mv').textContent=m;$('plan').textContent=b.plan||`حوالي ${b.pg} صفحة حسب الطبعة. بمعدل صفحتين كل 3 دقائق تنهيه في ${Math.ceil(b.pg*1.5/m)} يوماً تقريباً.`}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,to=e=>$(e).scrollIntoView({behavior:calm?'auto':'smooth'});
 function show(i,go){
-  cur=i;const b=get(i);$('cover').style.background=C[b.k];scene($('bpic'),b,'sb');
+  const b=get(i);if(!inn()){lock(b,go);return}
+  cur=i;$('cover').style.background=C[b.k];scene($('bpic'),b,'sb');
   $('meta').innerHTML=`<bdi>${esc(b.o)}</bdi>`;$('ttl').textContent=b.t;$('hook').textContent=b.h;$('idea').textContent=b.i;
   $('les').innerHTML=b.l.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('');
   $('act').textContent=b.a;$('q').textContent=b.q;$('say').textContent='';$('note').value=st(i).note||'';
@@ -162,8 +188,9 @@ $('words').onclick=e=>{const b=e.target.closest('button');if(b)b.querySelector('
 $('min').oninput=()=>{plan();try{localStorage.setItem('atawer-min',$('min').value)}catch{}};
 const fromHash=()=>{const h=location.hash.slice(1);return get(h)?h:null};
 addEventListener('hashchange',()=>{const h=fromHash();if(h&&h!==cur)show(h)});
-list();show(fromHash()||cur);
-note(SITE?'تقدمك محفوظ على هذا الجهاز. إن كان لك حساب في الأكاديمية، يُنقل إليه عند فتح صفحتها الرئيسية.':'تقدمك محفوظ على هذا الجهاز.');
+account();list();show(fromHash()||cur);if(fromHash()&&inn())to('book');
+note('تقدمك محفوظ على هذا الجهاز.');
+if(SITE&&inn())sync();
 if(!SITE)(async()=>{try{
   const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);if(!db||!user)return;
   const id=await user.id();if(!id)return;
