@@ -17,11 +17,16 @@ their progress and certificates are kept on the server and certificates can be v
 Passwords: PBKDF2-SHA256, 100k iterations. Tokens: random 256-bit, stored as SHA-256, 30 days.
 8 wrong passwords lock the account for 15 minutes.
 
+## خدماتي behind login (`src/gate.js`)
+`/khadamaty/` is served only to approved supervisors (`kind`), managers and the admin; everyone else gets a login page (401/403).
+`POST /khadamaty/session` with the bearer token sets an HttpOnly cookie for `/khadamaty`; it is the same session, so logout, password reset and suspension close it.
+The github.io copies redirect here, but the repository is public: move the files out of it before خدماتي holds real data.
+
 ## Run locally
 ```
 npm i -D wrangler
-npx wrangler dev --port 8787 --var ADMIN_EMAILS:boss@test.dz
-node test.mjs            # 28 end-to-end checks
+npx wrangler dev --port 8787 --var ADMIN_EMAILS:boss@test.dz --var ADMIN_SETUP_CODE:test-setup
+node test.mjs            # end-to-end checks
 ```
 Point the page at it: in the browser console `localStorage.setItem('shahadati.acc','http://localhost:8787')`.
 

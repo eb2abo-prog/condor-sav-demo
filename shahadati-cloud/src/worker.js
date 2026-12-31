@@ -12,6 +12,7 @@ const permsOf = u => u.role === 'admin' ? PERMS : u.role === 'manager' ? (u.perm
 const can = (u, p) => permsOf(u).includes(p);
 
 import { DurableObject } from 'cloudflare:workers';
+import { gate, isGated } from './gate.js';
 
 const SCHEMA = `CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -395,10 +396,14 @@ async function pages(req, env, u) {
 
 // Media (videos, posters) in R2. Upload needs an admin token, checked by the Durable Object.
 const MEDIA_TYPES = { mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+async function whoami(req, env, authorization) {
+  const who = await env.STORE.get(env.STORE.idFromName('main')).fetch(new Request(new URL('/api/me', req.url), { headers: { Authorization: authorization } }));
+  if (who.status >= 500) throw new Error('accounts unavailable');
+  return who.ok ? (await who.json()).user : null;
+}
 async function upload(req, env) {
   const h = cors(req, env);
-  const who = await env.STORE.get(env.STORE.idFromName('main')).fetch(new Request(new URL('/api/me', req.url), { headers: { Authorization: req.headers.get('Authorization') || '' } }));
-  const me = who.ok ? (await who.json()).user : null;
+  const me = await whoami(req, env, req.headers.get('Authorization') || '');
   if (!me || !(me.perms || []).includes('content')) return json({ error: me ? 'forbidden' : 'login_required' }, me ? 403 : 401, h);
   const ext = (new URL(req.url).searchParams.get('name') || '').toLowerCase().split('.').pop();
   if (!MEDIA_TYPES[ext]) return json({ error: 'bad_type' }, 400, h);
@@ -426,6 +431,7 @@ export default {
     if (u.pathname.startsWith('/media/') && env.MEDIA) return media(req, env, u);
     if (u.pathname === '/api/admin/media' && req.method === 'POST' && env.MEDIA) return upload(req, env);
     if (/^\/about(\/(en|fr))?$/.test(u.pathname)) return Response.redirect('https://' + u.hostname + u.pathname + '/' + u.search, 301);
+    if (isGated(u.pathname)) return gate(req, u, t => whoami(req, env, 'Bearer ' + t), () => pages(req, env, u));
     if (!u.pathname.startsWith('/api/')) return pages(req, env, u);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
     return env.STORE.get(env.STORE.idFromName('main')).fetch(req);

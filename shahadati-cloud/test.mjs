@@ -73,5 +73,18 @@ ok((await fetch(B + '/api/admin/media?name=x.mp4', { method: 'POST', headers: { 
 r = await call('POST', `/api/admin/users/${nm}`, { action: 'perms', perms: ['content'] }, A); ok(r.j.user.perms.join() === 'content', 'set perms');
 ok((await call('PUT', '/api/admin/content/settings', { value: { pass: 70 } }, NM2)).j.ok, 'manager with content perm edits');
 ok((await call('POST', `/api/admin/users/${su.id}`, { action: 'restore' }, NM2)).s === 403, 'manager without accounts perm blocked');
+// خدماتي: only supervisors, managers and the admin get the page
+const page = (p, cookie) => fetch(B + p, { redirect: 'manual', headers: cookie ? { Cookie: cookie } : {} });
+const enter = async token => { const x = await fetch(B + '/khadamaty/session', { method: 'POST', headers: token ? { Authorization: 'Bearer ' + token } : {} }); return { s: x.status, c: (x.headers.get('set-cookie') || '').split(';')[0], raw: x.headers.get('set-cookie') || '' }; };
+for (const p of ['/khadamaty/', '/khadamaty/index.html', '/khadamaty/staff.html', '/khadamaty/store.js', '/%6bhadamaty/index.html', '//khadamaty/', '/KHADAMATY/', '/about/..%2fkhadamaty/']) ok((await page(p)).status === 401, 'closed ' + p);
+ok((await page('/khadamaty')).headers.get('location') === '/khadamaty/', 'slash added');
+for (const p of ['/khadamaty/sw.js', '/khadamaty/icons/icon-192.png', '/brand/khadamaty.svg', '/maktabati/']) ok((await page(p)).status === 200, 'open ' + p);
+ok((await enter()).s === 401 && (await enter('x'.repeat(43))).s === 401, 'no or fake token refused');
+const kid = (await call('GET', '/api/admin/users?q=k' + sfx, null, A)).j.users[0].id; await call('POST', `/api/admin/users/${kid}`, { action: 'approve' }, A);
+const K = (await call('POST', '/api/login', { email: 'k' + sfx + '@t.dz', password: 'pass-word-1' })).j.token;
+for (const [w, t] of [['supervisor', K], ['manager', NM2], ['admin', A]]) { const e = await enter(t); ok(e.s === 200 && /HttpOnly; Secure; SameSite=Lax/.test(e.raw), w + ' session'); const g = await page('/khadamaty/staff.html', e.c); ok(g.status === 200 && /no-store/.test(g.headers.get('cache-control')) && (await g.text()).includes('store.js'), w + ' opens the page'); }
+const PE = 'p' + sfx + '@t.dz'; await call('POST', '/api/admin/users', { email: PE, name: 'Pro Moter', password: 'pass-word-1', role: 'seller', kind: 'promoter' }, A);
+const P = (await call('POST', '/api/login', { email: PE, password: 'pass-word-1' })).j.token; ok(P && (await enter(P)).s === 403, 'promoter refused'); ok((await page('/khadamaty/', 'khd=' + P)).status === 403, 'promoter cookie refused');
+const kc = (await enter(K)).c; await call('POST', `/api/admin/users/${kid}`, { action: 'suspend' }, A); ok((await page('/khadamaty/', kc)).status === 401, 'suspension closes the page');
 ok((await call('POST', `/api/admin/users/${nm}`, { action: 'delete' }, A)).j.deleted, 'delete user');
 console.log(`all ${n} checks passed`);
