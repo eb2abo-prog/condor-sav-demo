@@ -45,12 +45,13 @@ header::after{content:"";position:absolute;inset:0;background:radial-gradient(60
 .nm i{font:italic 13px "EB Garamond",serif;opacity:.85;display:block}
 nav.top{margin-inline-start:auto;display:flex;gap:6px;font-size:14px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px}
 nav.top a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;white-space:nowrap;opacity:.9}
-.apps{display:flex;gap:10px;padding-bottom:12px;position:relative;z-index:1}
-.apps a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:6px 16px 6px 8px;padding-inline:8px 18px;border-radius:16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);transition:background .2s,transform .2s;min-width:0}
-.apps a:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}.apps a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.apps img{width:40px;height:40px;flex:none}.apps b{display:block;font:700 15px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif}.apps small{display:block;font:500 12px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;color:#dbe7ff}
+.apps{padding-bottom:16px;position:relative;z-index:1}
+.apps a{display:flex;align-items:center;gap:16px;color:#12204d;text-decoration:none;padding:10px 12px;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(7,16,44,.28);transition:transform .2s}
+.apps a:hover{transform:translateY(-2px)}.apps a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.apps img{width:60px;height:60px;flex:none}.apps span{flex:1;min-width:0}.apps b{display:block;font:700 22px/1.35 "IBM Plex Sans Arabic",system-ui,sans-serif}.apps small{display:block;font:500 14px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;color:#4a5570}
+.apps i{flex:none;font:700 15px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;background:#f0a81c;color:#12204d;padding:11px 22px;border-radius:12px;transition:background .2s}.apps a:hover i{background:#ffc04a}
 body.exam-on .apps{display:none}
-@media(max-width:700px){.apps a{flex:1 1 0;padding-inline:7px 8px;gap:8px}.apps img{width:36px;height:36px}.apps b{font-size:14px}.apps small{font-size:11.5px}}
+@media(max-width:700px){.apps a{gap:12px;padding:10px}.apps img{width:52px;height:52px}.apps b{font-size:19px}.apps small{font-size:13px}.apps i{padding:10px 14px;font-size:14px}}
 nav.top a:hover{background:rgba(255,255,255,.14)}
 nav.top a.on{background:#fff;color:#0b2a6b;opacity:1;font-weight:600}
 main{padding-block:28px 64px}
@@ -750,6 +751,7 @@ header{view-transition-name:hdr}.tabbar{view-transition-name:tabs}
 ::view-transition-group(hdr),::view-transition-group(tabs){animation:none}
 @media(prefers-reduced-motion:reduce){.auorb,.audev img,.aust li,.uc,.bdg,.pring::before{animation:none!important;opacity:1;transform:none}}
 
+footer .fk{color:inherit;text-decoration:none}footer .fk:hover{text-decoration:underline}
 footer .fa{color:var(--bl);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* v11 admin */
@@ -820,7 +822,7 @@ footer .fa{color:var(--bl);font-weight:600;text-decoration:underline;text-underl
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog id="vdlg" class="vdlg" aria-label="فيديو"><div class="vdb"></div></dialog>
 <dialog id="dlg" aria-labelledby="dlgt"><form method="dialog"><h3 id="dlgt"></h3><p id="dlgp"></p><div class="row"><button class="btn" value="ok" id="dlgok">تأكيد</button><button class="btn o" value="cancel">إلغاء</button></div></form></dialog>
-<footer><div class="in"><span>كوندور أكاديمي ملتي ميديا · برنامج تكوين مستشاري بيع الهواتف والتابلت</span><a href="about/" id="aboutl" class="fa">حول المنصة</a><span class="fv">الإصدار 11 · <i>Condor Mobile · Condor Multimedia</i></span></div></footer>
+<footer><div class="in"><span>كوندور أكاديمي ملتي ميديا · برنامج تكوين مستشاري بيع الهواتف والتابلت</span><a href="about/" id="aboutl" class="fa">حول المنصة</a><a href="khadamaty/" id="khdl" class="fk">خدماتي</a><span class="fv">الإصدار 11 · <i>Condor Mobile · Condor Multimedia</i></span></div></footer>
 <script>
 //---------------------------------------------------------------------
 //
@@ -3464,8 +3466,8 @@ const NAV=[['home',tr('الدورات','Cours','Courses'),tr('الدورات','C
 const TITLES={home:NAV[0][1],tech:NAV[1][1],cert:NAV[2][1],certs:NAV[3][1],course:''};
 document.getElementById('nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" title="${n[1]}" data-nav>${n[2]}</a>`).join('');
 document.getElementById('tabbar').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${svg(n[3])}<span>${n[2]}</span></a>`).join('');
-/* مكتبتي and خدماتي are separate apps with their own logos, so they sit in their own strip and not among the sections */
-document.getElementById('apps').innerHTML=[['maktabati',tr('مكتبتي','Ma bibliothèque','My library'),tr('ملخصات الكتب','Résumés de livres','Book summaries')],['khadamaty',tr('خدماتي','Khadamaty','Khadamaty'),tr('ما بعد البيع · تجريبي','SAV · démo','After-sales · demo')]].map(a=>`<a class="${a[0]}" href="${a[0]}/"><img src="brand/${a[0]}.svg" alt="" width="40" height="40"><span><b>${a[1]}</b><small>${a[2]}</small></span></a>`).join('');document.getElementById('apps').setAttribute('aria-label',tr('تطبيقات أخرى','Autres applications','Other apps'));
+/* مكتبتي is a separate app and gets the whole strip under the header; خدماتي (staff only, behind a login) is just a quiet link in the footer */
+document.getElementById('apps').innerHTML=`<a href="maktabati/"><img src="brand/maktabati.svg" alt="" width="60" height="60"><span><b>${tr('مكتبتي','Ma bibliothèque','My library')}</b><small>${tr('ملخصات كتب، وكتاب جديد كل يوم','Résumés de livres, un nouveau chaque jour','Book summaries, a new one every day')}</small></span><i>${tr('تصفّح','Ouvrir','Open')}</i></a>`;document.getElementById('apps').setAttribute('aria-label',tr('مكتبتي','Ma bibliothèque','My library'));
 /* ---------- small UI helpers: toast, confirm dialog ---------- */
 let toastT=null;
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -4214,6 +4216,7 @@ addEventListener('hashchange',route);
  set('#offline',tr('','Vous êtes hors ligne. Les leçons et la bibliothèque fonctionnent, et les tests enregistrent leurs résultats sur cet appareil.','You are offline. Lessons and the library still work, and tests save their results on this device.'));
  set('#vdlg',tr('','Vidéo','Video'),'aria-label');set('#dlgok',tr('','Confirmer','Confirm'));set('#dlg [value=cancel]',tr('','Annuler','Cancel'));
  set('footer .in>span',tr('','Condor Academy Multimedia · programme de formation des conseillers de vente smartphones et tablettes','Condor Academy Multimedia · training programme for phone and tablet sales advisers'));
+ set('#khdl',tr('','Khadamaty','Khadamaty'));
  set('footer .fv',tr('','Version 11 · <i>Condor Mobile · Condor Multimedia</i>','Version 11 · <i>Condor Mobile · Condor Multimedia</i>'));
  set('meta[name=description]',tr('','Condor Academy Multimedia : cours courts, tests interactifs et certificat signé pour les conseillers de vente Condor.','Condor Academy Multimedia: short courses, interactive tests and a signed certificate for Condor sales advisers.'),'content');
 })();
